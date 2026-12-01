@@ -1,24 +1,32 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { computeStats, rootId, type Project } from '../domain/tree';
+import { AccountMenu, type AccountUi } from './account';
 import { Dialog, Icon, Progress, PromptDialog } from './parts';
 
 type Modal = { kind: 'create' } | { kind: 'rename'; project: Project } | { kind: 'delete'; project: Project } | null;
 
-export function ProjectList({ projects, onCreate, onRename, onDelete, onOpen }: {
+export function ProjectList({ projects, account, onCreate, onRename, onDelete, onOpen, onExport, onImport }: {
   projects: Record<string, Project>;
+  account: AccountUi;
+  onExport: () => void;
+  onImport: (file: File) => void;
   onCreate: (name: string, origin: string) => void;
   onRename: (id: string, name: string) => void;
   onDelete: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
   const [modal, setModal] = useState<Modal>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const list = useMemo(() => Object.values(projects).sort((a, b) => b.updatedAt - a.updatedAt), [projects]);
 
   return (
     <div className="page list-page">
       <header className="list-head">
-        <h1 className="brand">Carnegie's beard</h1>
-        <p className="lead">大きな課題を、できることになるまで分けていく。</p>
+        <div>
+          <h1 className="brand">Carnegie's beard</h1>
+          <p className="lead">大きな課題を、できることになるまで分けていく。</p>
+        </div>
+        <AccountMenu account={account} />
       </header>
 
       <div className="project-grid">
@@ -50,6 +58,14 @@ export function ProjectList({ projects, onCreate, onRename, onDelete, onOpen }: 
           <span>新しいプロジェクト</span>
         </button>
       </div>
+
+      {/* Backup: the whole data as one JSON file, and reading such a file back in. */}
+      <footer className="list-tools">
+        <button type="button" className="btn ghost small" onClick={onExport} disabled={list.length === 0}>JSON で書き出す</button>
+        <button type="button" className="btn ghost small" onClick={() => fileRef.current?.click()}>JSON を読み込む</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden
+          onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onImport(f); }} />
+      </footer>
 
       {modal?.kind === 'create' && <CreateDialog onClose={() => setModal(null)}
         onSubmit={(n, o) => { onCreate(n, o); setModal(null); }} />}

@@ -4,6 +4,7 @@ import {
   pathTo, rename, rootId, subtreeIds, toggleCheck, type NodeStats, type Project, type TreeNode,
 } from '../domain/tree';
 import { Checkbox, Dialog, EditableTitle, Icon, Progress, PromptDialog } from './parts';
+import { SyncBadge, type AccountUi } from './account';
 import { TreeMap } from './TreeMap';
 
 const MAP_KEY = 'carnegies-beard:map-open';
@@ -32,8 +33,9 @@ function saveMapWidth(w: number) {
   try { localStorage.setItem(MAP_W_KEY, String(w)); } catch { /* per-browser preference only */ }
 }
 
-export function Breakdown({ project, currentId, onChange, onNavigate, onExit }: {
+export function Breakdown({ project, currentId, account, onChange, onNavigate, onExit }: {
   project: Project;
+  account: AccountUi;
   currentId: string;
   onChange: (p: Project) => void;
   onNavigate: (nodeId: string) => void;
@@ -83,6 +85,7 @@ export function Breakdown({ project, currentId, onChange, onNavigate, onExit }: 
             <Progress done={total.doneLeaves} total={total.totalLeaves} />
             <span className="count">{total.doneLeaves}/{total.totalLeaves}</span>
           </div>
+          <SyncBadge account={account} />
           <button type="button" className={'btn ghost small' + (mapOpen ? ' active' : '')} aria-pressed={mapOpen}
             onClick={toggleMap}><Icon name="map" />マップ</button>
         </header>
