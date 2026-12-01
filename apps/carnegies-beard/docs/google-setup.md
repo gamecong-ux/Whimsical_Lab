@@ -4,7 +4,7 @@ Google でログインすると、データ（すべてのプロジェクト）�
 
 設定が終わるまでは、ログインのボタンは出ず、ゲスト（この端末に保存）だけで使えます。
 
-**現在の設定**：Google Cloud プロジェクト `carnegies-beard` に作成済み（ウェブ クライアント「Carnegie's beard Web」、生成元 `http://localhost:5185`、テストモード）。クライアント ID は `src/config.ts` に設定済み。公開 URL が決まったら生成元に追加する。
+**現在の設定**：Google Cloud プロジェクト `carnegies-beard` に作成済み（ウェブ クライアント「Carnegie's beard Web」、生成元 `http://localhost:5185` と `https://carnegies-beard.pages.dev`、テストモード）。クライアント ID は `src/config.ts` に設定済み。
 
 ## 1. Google Cloud プロジェクトを作る
 
