@@ -5,7 +5,7 @@
 // URL が空の項目は準備中として表示します。画面画像はすべて仮のビジュアルです。
 const works = [
   { name: '画像評価帳', nameEn: 'I like it', description: '気に入った画像を集めて、見比べて、残すための小さな道具。', url: 'https://i-like-it-dul.pages.dev/', symbol: '♡', color: '#f3b4c7', image: 'previews/i-like-it.png', icon: 'previews/i-like-it-icon.svg' },
-  { name: 'アプリ 01', description: '新しい作品を準備中です。', url: '', symbol: '✳', color: '#a7c1ff' },
+  { name: '黒水', nameEn: 'BLACK WATER', description: '黒い水槽を眺めながら、今日やることを整える。タスクを仕分けると、魚が少しずつ育つ。', url: 'https://black-water-2gb.pages.dev/', symbol: '≈', color: '#8fd3d6', image: 'previews/black-water.png', icon: 'previews/black-water-icon.svg' },
   { name: 'アプリ 02', description: '新しい作品を準備中です。', url: '', symbol: '◈', color: '#f1bb8f' },
   { name: 'アプリ 03', description: '新しい作品を準備中です。', url: '', symbol: '♫', color: '#c2b0fa' },
   { name: 'アプリ 04', description: '新しい作品を準備中です。', url: '', symbol: '☀', color: '#e9ca82' },
