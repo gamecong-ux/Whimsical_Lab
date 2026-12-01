@@ -4,7 +4,7 @@ Google でログインすると、データ（タスク・設定・魚）は Goo
 
 設定が終わるまでは、最初の画面に「ゲストで使う」だけが表示されます。
 
-**現在の設定（2026-12-01）**：Google Cloud プロジェクト `BLACK WATER`（ID `black-water-516409`）、OAuth クライアント「BLACK WATER Web」、公開ステータスは「テスト中」。承認済みの JavaScript 生成元は `http://localhost:5174`・`http://localhost:5173`（公開 URL は Cloudflare Pages の作成後に追加する）。
+**現在の設定（2026-12-01）**：Google Cloud プロジェクト `BLACK WATER`（ID `black-water-516409`）、OAuth クライアント「BLACK WATER Web」、公開ステータスは「テスト中」。承認済みの JavaScript 生成元は `http://localhost:5174`・`http://localhost:5173`・`https://black-water-2gb.pages.dev`（本番）・`https://dev-black-water.black-water-2gb.pages.dev`（開発ブランチの試し見）。
 
 ## 1. Google Cloud プロジェクトを作る
 
@@ -25,7 +25,8 @@ Google でログインすると、データ（タスク・設定・魚）は Goo
 
 - 承認済みの JavaScript 生成元に、アプリを開く URL のオリジンを追加する
   - 開発：`http://localhost:5173`（必要なら `http://localhost:5174` も）
-  - 公開先：例 `https://black-water-xxx.pages.dev`（公開 URL が決まったら追加）
+  - 公開先：`https://black-water-2gb.pages.dev`（Cloudflare Pages プロジェクト `black-water`）
+  - 開発ブランチの試し見：`https://dev-black-water.black-water-2gb.pages.dev`
 - リダイレクト URI は不要。
 
 ## 4. アプリに設定する
