@@ -31,4 +31,4 @@ src/
 - [x] フェーズ1：分解の基本（端末内に保存）
 - [x] フェーズ2：マップ（React Flow ＋ dagre）。分解画面の右に並べて表示、「マップ」ボタンで開閉
 - [x] フェーズ3：Google ログインとドライブ（appDataFolder）同期、JSON の書き出し・読み込み（Google Cloud 設定済み・開発用 `http://localhost:5185`。[docs/google-setup.md](docs/google-setup.md)）
-- [ ] フェーズ4：仕上げと公開（Cloudflare Pages）
+- [ ] フェーズ4：仕上げと公開（Cloudflare Pages）。公開済み：https://carnegies-beard.pages.dev （Pages プロジェクト `carnegies-beard`、ルート `apps/carnegies-beard`、出力 `dist`、監視パス `apps/carnegies-beard/*`）。残り：Hub 登録（分解樹）、見た目の仕上げ
