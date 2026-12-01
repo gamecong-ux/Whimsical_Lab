@@ -2,7 +2,7 @@
 node_modules/
 dist/
 
-# Music is not part of the source (licensing and size); see public/bgm/README.md
+# Music is not part of the source (licensing and size); see docs/bgm.md
 *.mp3
 
 # Local, per-machine Claude Code settings
