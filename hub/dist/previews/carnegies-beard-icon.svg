@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Carnegie's beard</title>
+  <!-- 分解樹：赤い基点から課題が枝分かれしていく木（アプリのファビコンと同じ図柄） -->
+  <rect width="512" height="512" rx="112" fill="#07090d"/>
+  <g stroke="#d9c9a8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M256 118v92"/>
+    <path d="M256 210L146 318"/>
+    <path d="M256 210l110 108"/>
+    <path d="M146 318v84"/>
+    <path d="M366 318l-48 84"/>
+    <path d="M366 318l48 84"/>
+  </g>
+  <circle cx="146" cy="402" r="16" fill="#d9c9a8"/>
+  <circle cx="318" cy="402" r="16" fill="#d9c9a8"/>
+  <circle cx="414" cy="402" r="16" fill="#d9c9a8"/>
+  <circle cx="256" cy="112" r="36" fill="#ff5a5f"/>
+</svg>
