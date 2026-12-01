@@ -6,7 +6,7 @@
 const works = [
   { name: '画像評価帳', nameEn: 'I like it', description: '気に入った画像を集めて、見比べて、残すための小さな道具。', url: 'https://i-like-it-dul.pages.dev/', symbol: '♡', color: '#f3b4c7', image: 'previews/i-like-it.png', icon: 'previews/i-like-it-icon.svg' },
   { name: '黒水', nameEn: 'BLACK WATER', description: '黒い水槽を眺めながら、今日やることを整える。魚は少しずつ育つ。', url: 'https://black-water-2gb.pages.dev/', symbol: 'fish', color: '#8fd3d6', image: 'previews/black-water.png', icon: 'previews/black-water-icon.svg' },
-  { name: '分解樹', nameEn: "Carnegie's beard", description: '大きな課題を、できることになるまで枝分かれさせていく。', url: 'https://carnegies-beard.pages.dev/', symbol: 'tree', color: '#d9c9a8', image: 'previews/carnegies-beard.png', icon: 'previews/carnegies-beard-icon.svg' },
+  { name: '分解樹', nameEn: "Carnegie's beard", description: '大きな悩みは、枝分かれした小さな問題。', url: 'https://carnegies-beard.pages.dev/', symbol: 'tree', color: '#d9c9a8', image: 'previews/carnegies-beard.png', icon: 'previews/carnegies-beard-icon.svg' },
   { name: 'アプリ 03', description: '新しい作品を準備中です。', url: '', symbol: '♫', color: '#c2b0fa' },
   { name: 'アプリ 04', description: '新しい作品を準備中です。', url: '', symbol: '☀', color: '#e9ca82' },
   { name: 'アプリ 05', description: '新しい作品を準備中です。', url: '', symbol: '✿', color: '#a8d8bc' },
