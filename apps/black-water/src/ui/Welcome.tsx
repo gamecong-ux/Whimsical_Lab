@@ -36,6 +36,7 @@ export function Welcome({ googleReady, busy, error, onGoogle, onGuest }: Props) 
             ? 'Google でログインすると、タスクと魚が Google ドライブのこのアプリ専用の領域に保存され、ほかの端末でも続きから使えます。ほかのドライブ内ファイルにはアクセスしません。ゲストはこの端末のブラウザにだけ保存します。'
             : 'この環境では Google ログインを使えません。ゲストとして、この端末のブラウザに保存して使えます。'}
         </p>
+        <a className="welcome-privacy" href="privacy.html">プライバシーポリシー</a>
       </main>
     </>
   );

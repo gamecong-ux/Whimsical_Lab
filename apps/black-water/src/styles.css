@@ -253,6 +253,8 @@ button { cursor: pointer; }
 .welcome-actions button:disabled { opacity: .6; cursor: default; }
 .welcome-error { margin: 0; color: #f0b4b4; font-size: 13px; max-width: 340px; }
 .welcome-note { margin: 8px 0 0; color: var(--dim); font-size: 11px; line-height: 1.8; max-width: 360px; }
+.welcome-privacy { color: var(--dim); font-size: 11px; letter-spacing: .08em; opacity: .7; text-underline-offset: 3px; }
+.welcome-privacy:hover { opacity: 1; }
 .icon.sync { font-size: 13px; }
 .icon.sync[aria-disabled="true"] { cursor: default; }
 .icon.sync.sync-needsConnect, .icon.sync.sync-error { color: #f0c27a; border-color: rgba(240, 194, 122, .5); }
