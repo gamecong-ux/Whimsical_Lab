@@ -10,11 +10,11 @@ interface Rib { x: number; y: number; nx: number; ny: number; w: number }
 /**
  * A grain of the fish, positioned relative to the body so it bends with it.
  * Body grains sit between ribs i and i+1 (at `fr`), `v` across the width (-1..1);
- * fin grains sit inside one pectoral fin's ellipse (`u`, `v`).
+ * fin grains sit inside one pectoral fin's ellipse (`u`, `v`); tail grains (fin 2) sit in the\n * tail fin, `u` from its root (0) to its trailing edge (1), `v` across it (-1..1).
  * `edge` (0 centre .. 1 rim) decides when it comes loose: the rim goes first.
  */
 interface Grain {
-  fin: 0 | 1 | -1; i: number; fr: number; u: number; v: number; edge: number;
+  fin: 0 | 1 | -1 | 2; i: number; fr: number; u: number; v: number; edge: number;
   dir: number; reach: number; phase: number; lag: number; twinkle: number; size: number; alpha: number;
 }
 
@@ -36,6 +36,10 @@ function makeGrains(): Grain[] {
   for (let j = 0; j < 80; j++) {
     const u = Math.random() * 2 - 1, v = (Math.random() * 2 - 1) * Math.sqrt(1 - u * u);
     grains.push({ fin: j % 2 ? 1 : -1, i: PECTORAL, fr: 0, u, v, edge: 1, size: 1 + Math.random() * 0.8, alpha: 0.5, ...extra() });
+  }
+  // Tail fin: denser toward its trailing edge, which is wider.
+  for (let j = 0; j < 220; j++) {
+    grains.push({ fin: 2, i: SEGMENTS - 1, fr: 0, u: Math.sqrt(Math.random()), v: Math.random() * 2 - 1, edge: 1, size: 1.1 + Math.random(), alpha: 0.65, ...extra() });
   }
   return grains;
 }
@@ -213,6 +217,16 @@ export class Fish {
     };
   }
 
+  /** A point in the tail fin behind the last rib: `along` 0 root .. 1 trailing edge, `side` -1..1. */
+  private tailPoint(ribs: Rib[], along: number, side: number) {
+    const r = ribs[SEGMENTS - 1], fin = this.size * 0.2;
+    const tx = r.ny, ty = -r.nx; // toward the head
+    const flap = Math.sin(this.phase - SEGMENTS * 0.55) * 0.35;
+    const back = fin * along * (1 - 0.15 * Math.abs(side));
+    const across = fin * 0.8 * along * side + fin * flap * along * along;
+    return { x: r.x - tx * back + r.nx * across, y: r.y - ty * back + r.ny * across };
+  }
+
   /**
    * Draws the fish as one whole shape that, as `scatter` grows, fades while its grains
    * come loose (rim first), drift outward, trail behind where it swam and shimmer.
@@ -237,6 +251,19 @@ export class Fish {
         ctx.lineTo(r.x - r.nx * r.w, r.y - r.ny * r.w);
       }
       ctx.closePath();
+      ctx.fill();
+      // Tail fin: two flapping lobes with a shallow notch between them.
+      const tip = (side: number) => this.tailPoint(ribs, 1, side), root = ribs[SEGMENTS - 1];
+      const curve = (side: number) => this.tailPoint(ribs, 0.75, side * 0.9);
+      const notch = this.tailPoint(ribs, 0.85, 0);
+      ctx.fillStyle = `rgba(${rgb},${alpha * 0.6 * whole})`;
+      ctx.beginPath();
+      ctx.moveTo(root.x, root.y);
+      const c1 = curve(1), t1 = tip(1), t2 = tip(-1), c2 = curve(-1);
+      ctx.quadraticCurveTo(c1.x, c1.y, t1.x, t1.y);
+      ctx.lineTo(notch.x, notch.y);
+      ctx.lineTo(t2.x, t2.y);
+      ctx.quadraticCurveTo(c2.x, c2.y, root.x, root.y);
       ctx.fill();
       ctx.fillStyle = `rgba(${rgb},${alpha * 0.45 * whole})`;
       for (const side of [1, -1]) {
@@ -269,8 +296,10 @@ export class Fish {
         const w = a.w + (b.w - a.w) * f;
         x = a.x + (b.x - a.x) * f + (a.nx + (b.nx - a.nx) * f) * w * g.v;
         y = a.y + (b.y - a.y) * f + (a.ny + (b.ny - a.ny) * f) * w * g.v;
+      } else if (g.fin === 2) {
+        ({ x, y } = this.tailPoint(past, g.u, g.v));
       } else {
-        const p = this.finPose(past, g.fin), ex = g.u * this.size * 0.09, ey = g.v * this.size * 0.03;
+        const p = this.finPose(past, g.fin as 1 | -1), ex = g.u * this.size * 0.09, ey = g.v * this.size * 0.03;
         x = p.x + ex * Math.cos(p.rot) - ey * Math.sin(p.rot);
         y = p.y + ex * Math.sin(p.rot) + ey * Math.cos(p.rot);
       }
