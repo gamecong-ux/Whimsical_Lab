@@ -24,7 +24,7 @@ export function ProjectList({ projects, account, onCreate, onRename, onDelete, o
       <header className="list-head">
         <div>
           <h1 className="brand">Carnegie's beard</h1>
-          <p className="lead">大きな課題を、できることになるまで分けていく。</p>
+          <p className="lead">大きな悩みは、枝分かれした小さな問題。</p>
         </div>
         <AccountMenu account={account} />
       </header>
