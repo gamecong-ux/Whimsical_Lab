@@ -135,12 +135,45 @@ const isDemo = () => store?.kind === 'demo';
 
 function init() {
   document.title = CONFIG.appName;
-  // 1時間以内にログインしていれば、そのままログインした状態で開く
+  // 前回ログインしていたら、最初のタップで Google ドライブにつなぎ直して記録を開く
+  // （鍵はブラウザーに保存していないので、開くたびに Google から受け取り直す。ポップアップには利用者の操作が要る）
   const saved = CONFIG.googleClientId && GoogleAuth.restore(CONFIG.googleClientId);
   if (!saved) { startDemo(); return; }
   auth = saved;
   store = new DriveStore(auth);
-  startApp({ restoring: true });
+  showResume();
+}
+
+function showResume() {
+  let busy = false;
+  const stop = () => ['pointerdown', 'pointerup', 'keydown'].forEach((t) => window.removeEventListener(t, onAct, true));
+  const resume = async () => {
+    if (busy) return;
+    busy = true;
+    stop();
+    try {
+      await auth.reconnect();
+    } catch (e) {
+      busy = false;
+      toast(e.message, 'error');
+      return;
+    }
+    startApp({ restoring: true });
+  };
+  // マウスは押した瞬間、指は離した瞬間（タップと判定されたとき）がポップアップを開ける操作になる
+  function onAct(e) {
+    if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+    if (e.type === 'pointerup' && e.pointerType === 'mouse') return;
+    if (e.target?.closest?.('[data-no-resume]')) return;
+    resume();
+  }
+  ['pointerdown', 'pointerup', 'keydown'].forEach((t) => window.addEventListener(t, onAct, true));
+  root.replaceChildren(h('div', { class: 'loading' },
+    h('p', null, 'Google ドライブの記録を開きます'),
+    h('p', { class: 'muted' }, `${auth.user?.email || ''}　画面のどこかをタップするとつながります`),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', onclick: resume }, 'つなぐ'),
+      h('button', { class: 'btn', 'data-no-resume': '', onclick: () => { stop(); auth?.signOut(); startDemo(); } }, 'ログアウトしてデモで使う'))));
 }
 
 function startDemo() {

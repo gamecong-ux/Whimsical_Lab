@@ -38,7 +38,8 @@ export function AccountMenu({ account }: { account: AccountUi }) {
         <button type="button" className="btn small" disabled={account.busy} onClick={account.onLogin}>
           <GoogleMark />{account.busy ? 'ログイン中…' : 'Google でログイン'}
         </button>
-        <p className="account-note">{account.error ?? 'ログインすると Google ドライブに保存され、ほかの端末でも使えます'}</p>
+        <p className="account-note">{account.error ?? 'ログインすると Google ドライブに保存され、ほかの端末でも使えます'}
+          {' '}<a className="account-link" href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p>
       </div>
     );
   }

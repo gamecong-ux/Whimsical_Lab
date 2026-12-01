@@ -49,27 +49,29 @@ export class GoogleAuth {
 
   get valid() { return !!this.token && Date.now() < this.expiresAt - 60_000; }
 
-  // 再読み込みしてもログインを保つため、有効期限（約1時間）内のトークンをブラウザーに保存する
+  // 再読み込みしたとき誰のアカウントだったかだけを覚えておく。
+  // 鍵（アクセストークン）はブラウザーに保存しない：万一ページに悪いスクリプトが入っても持ち出されないように、メモリにだけ持つ。
   static restore(clientId) {
     try {
       const s = JSON.parse(lsGet(SESSION_KEY) || 'null');
-      if (!s?.token || !s.user?.email) return null;
+      if (!s?.user?.email) { lsSet(SESSION_KEY, null); return null; }
+      const { email, name, picture } = s.user;
       const a = new GoogleAuth(clientId);
-      Object.assign(a, { token: s.token, expiresAt: Number(s.expiresAt) || 0, user: s.user });
-      if (!a.valid) { lsSet(SESSION_KEY, null); return null; }
+      a.user = { email, name, picture };
+      if (s.token) a.saveSession(); // 以前の版が保存した鍵を消す
       return a;
     } catch { lsSet(SESSION_KEY, null); return null; }
   }
 
   saveSession() {
-    if (!this.token || !this.user) return;
+    if (!this.user) return;
     const { email, name, picture } = this.user;
-    lsSet(SESSION_KEY, JSON.stringify({ token: this.token, expiresAt: this.expiresAt, user: { email, name, picture } }));
+    lsSet(SESSION_KEY, JSON.stringify({ user: { email, name, picture } }));
   }
 
   dropToken() {
     this.token = null;
-    lsSet(SESSION_KEY, null);
+    this.expiresAt = 0;
   }
 
   async requestToken(prompt) {
