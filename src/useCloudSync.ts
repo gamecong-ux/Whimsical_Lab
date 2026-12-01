@@ -166,7 +166,38 @@ export function useCloudSync(cloud: GoogleSession | null, storageKey: string, da
     }
   }, [cloud, fail, pull]);
 
-  return { status, error, reconnect };
+  // 未接続のとき（開き直した直後や、1時間たって切れたとき）は、次に画面のどこかを
+  // タップ・クリック・キー入力した瞬間に裏で接続し直す。ブラウザは利用者の操作の中でしか
+  // ログイン用の小窓を開かせないため。許可済みなら小窓は一瞬で閉じる。
+  // 自動で試すのは未接続になるたびに1回だけ。失敗したら案内を出し、ボタンから試してもらう。
+  const [autoPending, setAutoPending] = useState(true);
+  useEffect(() => {
+    if (status === 'saved') setAutoPending(true);
+  }, [status]);
+  useEffect(() => {
+    if (!cloud || status !== 'needsConnect' || !autoPending) return;
+    const opts = { capture: true };
+    const onInput = (e: Event) => {
+      // ブラウザが「利用者の操作」と認める種類の入力だけで試す
+      if (e instanceof PointerEvent && (e.type === 'pointerdown') !== (e.pointerType === 'mouse')) return;
+      if (e instanceof KeyboardEvent && e.key === 'Escape') return;
+      setAutoPending(false);
+      void reconnect();
+    };
+    window.addEventListener('pointerdown', onInput, opts);
+    window.addEventListener('pointerup', onInput, opts);
+    window.addEventListener('keydown', onInput, opts);
+    return () => {
+      window.removeEventListener('pointerdown', onInput, opts);
+      window.removeEventListener('pointerup', onInput, opts);
+      window.removeEventListener('keydown', onInput, opts);
+    };
+  }, [cloud, status, autoPending, reconnect]);
+
+  /** 自動の再接続を待っているあいだは、案内を出さずに静かにしておく。 */
+  const waitingForTap = status === 'needsConnect' && autoPending;
+
+  return { status, error, reconnect, waitingForTap };
 }
 
 function readMeta(key: string): SyncMeta {

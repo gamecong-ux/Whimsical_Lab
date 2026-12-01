@@ -256,6 +256,8 @@ button { cursor: pointer; }
 .icon.sync { font-size: 13px; }
 .icon.sync[aria-disabled="true"] { cursor: default; }
 .icon.sync.sync-needsConnect, .icon.sync.sync-error { color: #f0c27a; border-color: rgba(240, 194, 122, .5); }
-.sync-warning { position: fixed; z-index: 21; top: 0; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; background: #2b2412; color: #f0dcb4; text-align: center; padding: 6px 12px; font-size: 13px; }
-.sync-warning button { border-radius: 999px; border: 1px solid rgba(240, 194, 122, .6); background: transparent; padding: 2px 12px; color: #f8dca8; }
+.icon.sync.waiting { opacity: .45; }
+.sync-warning { position: fixed; z-index: 21; top: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; background: rgba(10, 20, 24, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(180, 210, 220, .14); border-radius: 16px; color: rgba(214, 228, 232, .82); text-align: center; padding: 8px 12px 8px 16px; font-size: 12px; animation: sync-warning-in .6s ease-out; }
+.sync-warning button { border-radius: 999px; border: 1px solid rgba(180, 210, 220, .35); background: transparent; padding: 2px 12px; color: rgba(226, 238, 242, .92); }
+@keyframes sync-warning-in { from { opacity: 0; transform: translate(-50%, -6px); } }
 .panel-foot .account .account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; color: var(--text); }

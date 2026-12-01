@@ -156,7 +156,7 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
               ♪
             </button>
           </div>
-          {cloud && <SyncBadge status={sync.status} onReconnect={sync.reconnect} />}
+          {cloud && <SyncBadge status={sync.status} waiting={sync.waitingForTap} onReconnect={sync.reconnect} />}
           <span className="time-indicator" title={night ? '夜' : '朝'} aria-label={night ? '現在は夜' : '現在は朝'}>{night ? '☾' : '☀'}</span>
           <button className="icon" aria-label="整理画面を開く" title="整理画面" onClick={() => setPanelOpen(true)}>≡</button>
         </div>
@@ -269,12 +269,12 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
 
       <Toast event={state.event} onUndo={(undo) => dispatch({ type: 'undo', undo, now: Date.now() })} />
       {saveFailed && <div className="save-warning" role="alert">保存できませんでした。ブラウザの保存領域を確認してください。</div>}
-      {cloud && (sync.status === 'needsConnect' || sync.status === 'error') && (
-        <div className="sync-warning" role="alert">
+      {cloud && !sync.waitingForTap && (sync.status === 'needsConnect' || sync.status === 'error') && (
+        <div className="sync-warning" role="status">
           <span>
-            {sync.error ?? 'Google ドライブへの接続が切れています。変更はこの端末に保存されていて、再接続するとドライブにも保存されます。'}
+            {sync.error ?? 'Google ドライブとつながっていません。変更はこの端末に保存されています。'}
           </span>
-          <button onClick={sync.reconnect}>{sync.status === 'error' ? 'もう一度試す' : '再接続'}</button>
+          <button onClick={sync.reconnect}>{sync.status === 'error' ? 'もう一度試す' : 'つなぐ'}</button>
         </div>
       )}
     </>
@@ -285,22 +285,23 @@ const SYNC_LABEL: Record<SyncStatus, string> = {
   connecting: 'Google に接続中',
   syncing: 'Google ドライブに保存中',
   saved: 'Google ドライブに保存済み',
-  needsConnect: 'Google ドライブに未接続（押して再接続）',
+  needsConnect: 'Google ドライブに未接続（押してつなぐ）',
   error: '保存できませんでした（押して再試行）',
 };
 
 /** ドライブとの同期の状態。未接続・失敗のときは押すと再接続する。 */
-function SyncBadge({ status, onReconnect }: { status: SyncStatus; onReconnect: () => void }) {
+function SyncBadge({ status, waiting, onReconnect }: { status: SyncStatus; waiting: boolean; onReconnect: () => void }) {
   const actionable = status === 'needsConnect' || status === 'error';
+  const label = waiting ? '画面に触れると Google ドライブにつなぎます' : SYNC_LABEL[status];
   return (
     <button
-      className={`icon sync sync-${status}`}
-      title={SYNC_LABEL[status]}
-      aria-label={SYNC_LABEL[status]}
+      className={`icon sync sync-${status}${waiting ? ' waiting' : ''}`}
+      title={label}
+      aria-label={label}
       onClick={actionable ? onReconnect : undefined}
       aria-disabled={!actionable}
     >
-      {status === 'saved' ? '☁' : status === 'syncing' || status === 'connecting' ? '⋯' : '!'}
+      {status === 'saved' || waiting ? '☁' : status === 'syncing' || status === 'connecting' ? '⋯' : '!'}
     </button>
   );
 }
