@@ -5,7 +5,7 @@
 // URL が空の項目は準備中として表示します。画面画像はすべて仮のビジュアルです。
 const works = [
   { name: '画像評価帳', nameEn: 'I like it', description: '気に入った画像を集めて、見比べて、残すための小さな道具。', url: 'https://i-like-it-dul.pages.dev/', symbol: '♡', color: '#f3b4c7', image: 'previews/i-like-it.png', icon: 'previews/i-like-it-icon.svg' },
-  { name: '黒水', nameEn: 'BLACK WATER', description: '黒い水槽を眺めながら、今日やることを整える。タスクを仕分けると、魚が少しずつ育つ。', url: 'https://black-water-2gb.pages.dev/', symbol: '≈', color: '#8fd3d6', image: 'previews/black-water.png', icon: 'previews/black-water-icon.svg' },
+  { name: '黒水', nameEn: 'BLACK WATER', description: '黒い水槽を眺めながら、今日やることを整える。魚は少しずつ育つ。', url: 'https://black-water-2gb.pages.dev/', symbol: 'fish', color: '#8fd3d6', image: 'previews/black-water.png', icon: 'previews/black-water-icon.svg' },
   { name: 'アプリ 02', description: '新しい作品を準備中です。', url: '', symbol: '◈', color: '#f1bb8f' },
   { name: 'アプリ 03', description: '新しい作品を準備中です。', url: '', symbol: '♫', color: '#c2b0fa' },
   { name: 'アプリ 04', description: '新しい作品を準備中です。', url: '', symbol: '☀', color: '#e9ca82' },
@@ -22,6 +22,8 @@ const kind = document.querySelector('#work-kind');
 const action = document.querySelector('#open-app');
 const screenShot = document.querySelector('#screen-shot');
 const screenShotLink = document.querySelector('#screen-shot-link');
+const shotCard = document.querySelector('#shot-card');
+const screenContent = document.querySelector('.screen-content');
 const counter = document.querySelector('#counter');
 const detailNumber = document.querySelector('#detail-number');
 const stage = document.querySelector('.stage');
@@ -34,20 +36,20 @@ const DIAL_RADIUS = 0.5;
 const dots = [];
 let selected = -1;
 
+// 文字では表せない記号は、線の絵（SVG）で描く。works の symbol にここの名前を書くと使われる
+const SYMBOL_SVGS = {
+  // 2本の弧が尾で交差する、線だけの魚（黒水）
+  fish: '<svg class="dial-svg" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 12C12 2.5 27 1 44 20.5"/><path d="M3 12C12 21.5 27 23 44 3.5"/></svg>',
+};
 const buttons = works.map((entry, index) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'dial-item';
-  const angle = index * 2 * Math.PI / works.length;
-  // 位置は CSS で「中心 + 向き(--cos, --sin) × 半径(--r)」として決める。選択中かどうかで --r が変わる
-  button.style.setProperty('--cos', Math.cos(angle).toFixed(5));
-  button.style.setProperty('--sin', Math.sin(angle).toFixed(5));
+  // 位置（--cos, --sin）は placeDialItems() が決める。選択中かどうかで半径 --r が変わる
   // 円盤の縁に置く小さな点（アイコンの位置の目印）
   const dot = document.createElement('span');
   dot.className = 'dial-dot';
   dot.setAttribute('aria-hidden', 'true');
-  dot.style.setProperty('--cos', Math.cos(angle).toFixed(5));
-  dot.style.setProperty('--sin', Math.sin(angle).toFixed(5));
   items.append(dot);
   dots.push(dot);
   button.style.setProperty('--item-color', entry.color);
@@ -55,12 +57,29 @@ const buttons = works.map((entry, index) => {
   button.title = entry.name;
   const symbol = document.createElement('span');
   symbol.setAttribute('aria-hidden', 'true');
-  symbol.textContent = entry.symbol;
+  if (SYMBOL_SVGS[entry.symbol]) symbol.innerHTML = SYMBOL_SVGS[entry.symbol];
+  else symbol.textContent = entry.symbol;
   button.append(symbol);
   button.addEventListener('click', () => select(index));
   items.append(button);
   return button;
 });
+
+// 円盤の上のアイコンと点の位置。選ばれた作品が来る位置は、PC（円盤が右）では円盤の左端、
+// スマホ（円盤を -90° 回して下に置く）では上端になるように、角度を半周ずらす
+function placeDialItems() {
+  const offset = window.matchMedia('(max-width: 700px)').matches ? 0 : Math.PI;
+  buttons.forEach((button, index) => {
+    // 作品は反時計回りに並べる（番号が増えるほど角度が減る）
+    const angle = offset - index * 2 * Math.PI / works.length;
+    for (const el of [button, dots[index]]) {
+      el.style.setProperty('--cos', Math.cos(angle).toFixed(5));
+      el.style.setProperty('--sin', Math.sin(angle).toFixed(5));
+    }
+  });
+}
+placeDialItems();
+window.matchMedia('(max-width: 700px)').addEventListener('change', placeDialItems);
 
 function validUrl(value) {
   try {
@@ -92,14 +111,16 @@ function render() {
   detailNumber.textContent = String(selected + 1).padStart(2, '0');
   // スクリーンに映す作品の画面画像
   // 写真を押すとアプリへ移動する（公開URLがある作品だけ）
+  // 画面画像がある作品は、光のスクリーン（screen.webp）を出さず、分光を画面画像に直接当てる
+  stage.classList.toggle('has-photo', !!work.image);
   if (work.image) {
     screenShot.src = work.image;
     screenShot.alt = destination ? `${work.name}を開く` : `${work.name}の画面`;
-    screenShotLink.hidden = false;
+    shotCard.hidden = false;
     if (destination) screenShotLink.href = destination;
     else screenShotLink.removeAttribute('href');
   } else {
-    screenShotLink.hidden = true;
+    shotCard.hidden = true;
     screenShotLink.removeAttribute('href');
     screenShot.removeAttribute('src');
     screenShot.alt = '';
@@ -113,6 +134,15 @@ function render() {
     dots[index].classList.toggle('is-selected', index === selected);
   });
   colorLight(work.color);
+  placeCaption();
+  layoutLight();
+}
+
+// 画面画像がある作品では、説明文と「アプリを開く」を枠の下の余白に入れる。それ以外はスクリーンの中に置く
+function placeCaption() {
+  const inCard = stage.classList.contains('has-photo');
+  const parent = inCard ? shotCard : preview;
+  if (screenContent.parentElement !== parent) parent.append(screenContent);
 }
 
 // ───────── ダイヤルの回転 ─────────
@@ -128,7 +158,8 @@ let snapTimer;
 function applyRotation(value) {
   dial.style.setProperty('--rotation', `${value}deg`);
   dial.style.setProperty('--counter-rotation', `${-value}deg`);
-  const next = ((Math.round(-value / step) % works.length) + works.length) % works.length;
+  // 作品 i は角度 -i×step に置いてあるので、円盤を +i×step 回すと選択位置に来る
+  const next = ((Math.round(value / step) % works.length) + works.length) % works.length;
   if (next !== selected) { selected = next; render(); }
 }
 
@@ -141,7 +172,6 @@ const easeInOut = t => (1 - Math.cos(Math.PI * t)) / 2;
 // 回転中（アニメーション中・ドラッグ中・ホイールで傾けている間）は、光線・分光・アイコンの光を消す
 function refreshLight() {
   const rotating = !!frame || !!drag?.moved || wheelBase !== null;
-  if (rotating && !stage.classList.contains('is-rotating') && typeof resetPhoto === 'function') resetPhoto();
   stage.classList.toggle('is-rotating', rotating);
 }
 
@@ -210,7 +240,7 @@ function select(index) {
   wheelBase = null;
   const normalized = ((index % works.length) + works.length) % works.length;
   // 現在の向きから最短の回り方で目的の作品へ
-  let goal = -normalized * step;
+  let goal = normalized * step;
   goal += Math.round((target - goal) / 360) * 360;
   glideTo(goal);
 }
@@ -332,6 +362,8 @@ const PRISM_EXIT = { x: 0.649, y: 0.502 };
 // 上から下へ並ぶ光の帯。作品の色を一定の割合で混ぜる
 const BANDS = ['#ff7eb6', '#b28cff', '#7fb6ff', '#f4f1ff', '#ffd27a', '#ff9a6b'];
 const ACCENT_MIX = 0.35;
+// 画面画像がある作品で、光線のどこにプリズムを置くか（0＝円盤、1＝画像の左端）。大きいほど虹の部分が短い
+const PHOTO_PRISM_AT = 0.62;
 
 const svgEl = (name, attrs = {}) => {
   const node = document.createElementNS(SVG_NS, name);
@@ -415,32 +447,38 @@ function layoutLight() {
   const itemSize = buttons[0].offsetWidth || 47;
   // スマホ幅は縦の構図：円盤は画面下（指で回しやすい位置）、選択位置は円盤の上端。光は上へ進み、プリズムで分かれて写真の下端へ入る
   if (window.matchMedia('(max-width: 700px)').matches) {
-    const shotBox = screenShotLink.hidden ? null : rel(screenShotLink.getBoundingClientRect());
+    const shotBox = shotCard.hidden ? null : rel(shotCard.getBoundingClientRect());
     layoutLightVertical({ box, dialBox, pvBox: shotBox || pvBox, itemSize, toPhoto: !!shotBox });
     return;
   }
 
-  // 光の出発点：円盤の選択位置（右端、水平方向）にある記号のすぐ右
-  const start = { x: dialBox.left + dialBox.width * (0.5 + DIAL_RADIUS) + itemSize * 0.55, y: dialBox.top + dialBox.height / 2 };
+  // PC は円盤が右にあり、光は左へ進む。光の出発点：円盤の選択位置（左端、水平方向）にある記号のすぐ左
+  const start = { x: dialBox.left + dialBox.width * (0.5 - DIAL_RADIUS) - itemSize * 0.55, y: dialBox.top + dialBox.height / 2 };
 
-  // 分光の行き先：光のスクリーンの左端。分光はスクリーンの左端の縦幅いっぱいに広がり、スクリーンの中へ溶け込む。
-  // スクリーンは右へ向かって手前に回した台形なので、左端の高さは回転前の高さ（offsetHeight）のまま
+  // 光のスクリーン（screen.webp を左右反転して表示）の右端。半透明になる位置は幅の約6%、縦の範囲は高さの 29%〜75%
   const pvLocal = { left: pvBox.left, right: pvBox.left + pvBox.width, top: pvBox.top, bottom: pvBox.top + pvBox.height };
-  const towardPreview = pvLocal.left > start.x + 120;
-  // screen.webp（端がぼけた画像）の左端：半透明になる位置は幅の約6%、そこでの縦の範囲は高さの 29%〜75%。分光の幅をここに合わせる
-  const far = towardPreview
-    ? { left: pvLocal.left + pv.width * 0.06, right: Math.min(pvLocal.left + pv.width * 0.32, box.width), top: pvLocal.top + pv.height * 0.29, bottom: pvLocal.top + pv.height * 0.75 }
-    : { left: box.width * 0.85, right: box.width, top: start.y - 140, bottom: start.y + 140 };
+  const towardPreview = pvLocal.right < start.x - 120;
+  const screenNear = pvLocal.right - pv.width * 0.06;
+  // 画面画像がある作品：分光は画面画像の枠の右端（光の来る側）の縦幅いっぱいに当て、枠の縁で消える
+  const photoBox = stage.classList.contains('has-photo') && !shotCard.hidden ? rel(shotCard.getBoundingClientRect()) : null;
+  const into = 0.1; // 分光が枠の中へ入り込む長さ（枠の幅に対する割合）。枠は光より手前なので、隠れた分は見えない
+  // near：分光が広がりきる位置（行き先の端）、deep：そこから先へ溶けて消える位置
+  const far = photoBox
+    ? { near: photoBox.left + photoBox.width - 2, deep: photoBox.left + photoBox.width * (1 - into), top: photoBox.top + photoBox.height * 0.04, bottom: photoBox.top + photoBox.height * 0.96 }
+    : towardPreview
+    ? { near: screenNear, deep: Math.max(pvLocal.right - pv.width * 0.32, 0), top: pvLocal.top + pv.height * 0.29, bottom: pvLocal.top + pv.height * 0.75 }
+    : { near: box.width * 0.15, deep: 0, top: start.y - 140, bottom: start.y + 140 };
 
-  // プリズム：左面の中点が光線の高さに来るように置く
+  // プリズム：どの作品でも同じ位置（光のスクリーンを基準に決める）。画像は元の向きのまま、
+  // 光は右側の面（元の出口）から入り、左側の面（元の入口）から出る。入る点が光線の高さに来るように置く
   const pw = prism.offsetWidth;
   const ph = prism.offsetHeight;
-  const entryX = start.x + (far.left - start.x) * (towardPreview ? 0.36 : 0.3);
-  const prismLeft = entryX - pw * PRISM_ENTRY.x;
-  const prismTop = start.y - ph * PRISM_ENTRY.y;
+  const entryX = start.x - (start.x - (towardPreview ? screenNear : far.near)) * (towardPreview ? 0.36 : 0.3);
+  const prismLeft = entryX - pw * PRISM_EXIT.x;
+  const prismTop = start.y - ph * PRISM_EXIT.y;
   prism.style.left = `${prismLeft}px`;
   prism.style.top = `${prismTop}px`;
-  const exit = { x: prismLeft + pw * PRISM_EXIT.x, y: prismTop + ph * PRISM_EXIT.y };
+  const exit = { x: prismLeft + pw * PRISM_ENTRY.x, y: prismTop + ph * PRISM_ENTRY.y };
 
   for (const line of [rayGlow, rayCore]) {
     line.setAttribute('x1', start.x);
@@ -451,7 +489,7 @@ function layoutLight() {
   exitGlow.setAttribute('cx', exit.x);
   exitGlow.setAttribute('cy', exit.y);
 
-  // 帯ごとに、出口の細い幅から行き先の縦幅を分け合う扇形をつくる
+  // 帯ごとに、出口の細い幅から行き先の縦幅を分け合う扇形をつくる（左向き）
   const n = BANDS.length;
   const span = far.bottom - far.top;
   const origin = 3; // 出口での1本あたりの幅
@@ -460,22 +498,18 @@ function layoutLight() {
     const y1 = y0 + origin;
     const ty0 = far.top + span * i / n;
     const ty1 = far.top + span * (i + 1) / n;
-    // プリズムの内側から始め、スクリーンの左端でちょうど左端の高さいっぱいに広がり、
-    // そこから先はスクリーンの中へまっすぐ入って溶ける（分光とスクリーンの幅を合わせる）
-    const points = `${exit.x - 6},${y0} ${far.left},${ty0} ${far.right},${ty0} ${far.right},${ty1} ${far.left},${ty1} ${exit.x - 6},${y1}`;
-    beamBands[i].setAttribute('points', points);
-    // ぼかした層は、左端の範囲から大きくはみ出さない程度に少しだけ太くする
+    beamBands[i].setAttribute('points', `${exit.x + 6},${y0} ${far.near},${ty0} ${far.deep},${ty0} ${far.deep},${ty1} ${far.near},${ty1} ${exit.x + 6},${y1}`);
     const pad = span * 0.03;
-    softBands[i].setAttribute('points', `${exit.x - 10},${y0 - 4} ${far.left},${ty0 - pad} ${far.right},${ty0 - pad} ${far.right},${ty1 + pad} ${far.left},${ty1 + pad} ${exit.x - 10},${y1 + 4}`);
+    softBands[i].setAttribute('points', `${exit.x + 10},${y0 - 4} ${far.near},${ty0 - pad} ${far.deep},${ty0 - pad} ${far.deep},${ty1 + pad} ${far.near},${ty1 + pad} ${exit.x + 10},${y1 + 4}`);
   });
 
-  // スクリーンの左端（s）までは明るく、そこから先はスクリーンの光へ溶け込むように消す
-  const s = Math.min(0.95, Math.max(0.3, (far.left - exit.x) / (far.right - exit.x)));
+  // 行き先の端（s）までは明るく、そこから先は溶け込むように消す
+  const s = Math.min(0.95, Math.max(0.3, (exit.x - far.near) / (exit.x - far.deep)));
   setStops(fadeBeam, [['0', 1], [String(s * 0.7), 0.85], [String(s), 0.55], ['1', 0]]);
   setStops(fadeSoft, [['0', 0.8], [String(s), 0.95], ['1', 0]]);
   for (const [gradient, rect] of [[fadeBeam, beamMaskRect], [fadeSoft, softMaskRect]]) {
     gradient.setAttribute('x1', exit.x);
-    gradient.setAttribute('x2', far.right);
+    gradient.setAttribute('x2', far.deep);
     gradient.setAttribute('y1', 0);
     gradient.setAttribute('y2', 0);
     // ぼかしがはみ出す分まで覆い、マスクの端で光が切れないようにする
@@ -493,7 +527,7 @@ function layoutLightVertical({ box, dialBox, pvBox, itemSize, toPhoto }) {
   const start = { x: cx, y: dialBox.top - itemSize * 0.55 };
   // 写真の下端（横幅いっぱい）に当て、写真の下半分へ溶け込ませる。写真がなければスクリーンの下端に当てる
   const far = toPhoto
-    ? { near: pvBox.top + pvBox.height - 4, end: pvBox.top + pvBox.height * 0.55, left: pvBox.left + pvBox.width * 0.04, right: pvBox.left + pvBox.width * 0.96 }
+    ? { near: pvBox.top + pvBox.height - 4, end: pvBox.top + pvBox.height * (0.9), left: pvBox.left + pvBox.width * 0.04, right: pvBox.left + pvBox.width * 0.96 }
     : { near: pvBox.top + pvBox.height * 0.94, end: pvBox.top + pvBox.height * 0.68, left: pvBox.left + pvBox.width * 0.25, right: pvBox.left + pvBox.width * 0.71 };
   const pw = prism.offsetWidth;
   const ph = prism.offsetHeight;
@@ -570,56 +604,3 @@ function fitCanvas() {
 window.addEventListener('resize', fitCanvas);
 scaledLayout.addEventListener('change', fitCanvas);
 fitCanvas();
-
-// ───────── 写真の歪み ─────────
-// ふだんは光の残像のように歪み、カーソルを合わせる（キーボードで選ぶ）と1.8秒かけて歪みが弱まって実体化する（揺れと少しの歪みは残す）
-const warpMap = document.querySelector('#photo-warp-map');
-const WARP_SCALE = 14;
-const WARP_HOVER = 3; // カーソルを合わせても少しだけ歪みを残す
-let warpValue = WARP_SCALE;
-let warpFrame = 0;
-function warpTo(goal) {
-  cancelAnimationFrame(warpFrame);
-  const from = warpValue;
-  const start = performance.now();
-  // 合わせたとき：1.8秒、最初はゆっくり後半で速く。外したとき：2.5秒でなめらかに戻る（CSS の透明度・ぼかしと同じ時間）
-  const entering = goal < from;
-  const duration = entering ? 1800 : 2500;
-  const ease = entering ? t => t * t * t : t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-  const step = now => {
-    const t = Math.min(1, (now - start) / duration);
-    warpValue = from + (goal - from) * ease(t);
-    warpMap.setAttribute('scale', warpValue.toFixed(2));
-    if (t < 1) warpFrame = requestAnimationFrame(step);
-  };
-  warpFrame = requestAnimationFrame(step);
-}
-// 一度実体化したら、カーソルが離れても5秒そのまま保ち、それから残像へ戻る（その間にまた合わせれば保ち続ける）
-const SOLID_HOLD = 5000;
-let solidTimer;
-function solidify() {
-  clearTimeout(solidTimer);
-  if (!screenShotLink.classList.contains('is-solid')) {
-    screenShotLink.classList.add('is-solid');
-    warpTo(WARP_HOVER);
-  }
-}
-function releaseLater() {
-  clearTimeout(solidTimer);
-  solidTimer = setTimeout(() => {
-    screenShotLink.classList.remove('is-solid');
-    warpTo(WARP_SCALE);
-  }, SOLID_HOLD);
-}
-screenShotLink.addEventListener('pointerenter', solidify);
-screenShotLink.addEventListener('focus', solidify);
-screenShotLink.addEventListener('pointerleave', releaseLater);
-screenShotLink.addEventListener('blur', releaseLater);
-// 円盤が回り始めたら、次の作品の写真は残像から始める
-function resetPhoto() {
-  clearTimeout(solidTimer);
-  cancelAnimationFrame(warpFrame);
-  screenShotLink.classList.remove('is-solid');
-  warpValue = WARP_SCALE;
-  warpMap.setAttribute('scale', String(WARP_SCALE));
-}

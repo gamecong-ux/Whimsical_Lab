@@ -48,49 +48,55 @@ footer{position:relative;z-index:4;display:flex;align-items:center;justify-conte
 .stage.is-rotating .dial-item.is-selected{--r:.54}
 .stage.is-rotating .dial-dot.is-selected{opacity:.8}
 /* スクリーンに置く作品の画面：白い余白のあるチェキ（インスタント写真）のように、下の余白を広めにとって少し傾ける */
-.screen-shot{position:absolute;left:33%;pointer-events:auto;top:28%;width:38%;display:block;padding:.9% .9% 3%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E") 0 0/160px 160px,#fbfaf84d;-webkit-backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);border-radius:9px;transform:rotate(-3deg);transform-origin:50% 50%;box-shadow:-1.5px -1.2px 0 #ff2a5a73,1.5px 1.2px 0 #2a6bff73,inset 1.5px 1.2px 0 #ff2a5a4d,inset -1.5px -1.2px 0 #2a6bff4d,inset 0 0 0 1px #ffffff40,0 0 18px 4px #ffffff33,0 0 46px 14px #ffffff1f;text-decoration:none}.screen-shot{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.1%,#000 97.9%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3.6%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 2.1%,#000 97.9%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3.6%,#000 93%,transparent 100%);mask-composite:intersect}.screen-shot img{display:block;width:100%;height:auto;border-radius:5px;filter:url(#rgb-shift)}.screen-shot[href]{cursor:pointer;transition:transform .3s ease,opacity 0s .2s}.screen-shot[href]:hover{transform:rotate(-2deg) translateY(-6px) scale(1.02)}.screen-shot:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.screen-shot{position:absolute;left:33%;pointer-events:auto;top:28%;width:38%;display:block;padding:.9% .9% 3%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E") 0 0/160px 160px,#fbfaf84d;-webkit-backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);border-radius:9px;transform:rotate(-3deg);transform-origin:50% 50%;box-shadow:-1.5px -1.2px 0 #ff2a5a73,1.5px 1.2px 0 #2a6bff73,inset 1.5px 1.2px 0 #ff2a5a4d,inset -1.5px -1.2px 0 #2a6bff4d,inset 0 0 0 1px #ffffff40,0 0 18px 4px #ffffff33,0 0 46px 14px #ffffff1f;text-decoration:none}.screen-shot{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.1%,#000 97.9%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3.6%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 2.1%,#000 97.9%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3.6%,#000 93%,transparent 100%);mask-composite:intersect}.screen-shot img{display:block;width:100%;height:auto;border-radius:5px;filter:url(#rgb-shift)}.screen-shot[href]{cursor:pointer}.screen-shot[href]:hover img{filter:url(#rgb-shift) brightness(1.08)}.screen-shot:focus-visible{outline:2px solid #fff;outline-offset:6px}
 
 /* チェキはスクリーンのゆらぎ・ぼかしの外に置き、スクリーンと同じタイミングで消える・現れる */
-.screen-shot{transition:opacity 0s .2s}.stage.is-rotating .screen-shot{opacity:0;pointer-events:none;transition:opacity .2s ease .06s}
-.screen-shot[hidden]{display:none}
-/* 写真の演出：ふだんは光の残像のように、ぼやけて明るく、ゆらゆら揺れながら歪む（歪みの強さは apps.js が #photo-warp を操作）。
-   カーソルを合わせる（キーボードで選ぶ）と、光が実体化して、くっきりした画像として見える */
-
-
-@keyframes ghost-sway{0%{translate:0 0;rotate:0deg}50%{translate:-3px 2px;rotate:.45deg}100%{translate:2px -2px;rotate:-.35deg}}
-
-
-
-/* ホバーできない端末（スマホなど）と、動きを減らす設定では、最初から実体化した状態で表示する */
-
-
-/* カーソルを合わせている間、実体化（2秒）のあとも透明度がゆっくり揺らぐ（全体で約60〜76%、平均70%前後） */
-@keyframes photo-breathe{0%,100%{opacity:1}50%{opacity:.8}}
-/* 写真の歪みは外側の層（.shot-warp）だけにかける。透明度・ぼかしの filter に SVG フィルターが混ざると、
-   ブラウザが途中の値を補間できず一気に切り替わってしまうため、層を分けている */
-.shot-warp{position:absolute;inset:0;z-index:6;pointer-events:none;filter:url(#photo-warp)}
-/* ふだん：光の残像（不透明度10%、強いぼかし、明るく淡く）。カーソルを外したときは 2.5 秒かけてゆっくり戻る */
-.screen-shot{filter:blur(4px) brightness(1.3) saturate(.8) opacity(.1);animation:ghost-sway 6s ease-in-out infinite alternate}
-.screen-shot[href]{transition:transform 1.6s ease,filter 2.5s cubic-bezier(.3,.1,.3,1),opacity 0s .2s}
-/* カーソルを合わせる（.is-solid、apps.js が付け外し）：1.8 秒かけて、最初はゆっくり・後半で速く実体化（約70%）。その後も透明度がゆっくり揺らぐ */
-.screen-shot.is-solid{filter:blur(0) brightness(1) saturate(1) opacity(.76);transition:transform 1.6s ease,filter 1.8s cubic-bezier(.65,0,.85,.35),opacity 0s .2s}
-.screen-shot.is-solid img{animation:photo-breathe 5s ease-in-out 1.8s infinite}
-/* ホバーできない端末では最初から実体化、動きを減らす設定では揺れを止める */
-@media(hover:none){.screen-shot{filter:opacity(.85);animation:none}}
-@media(prefers-reduced-motion:reduce){.screen-shot{animation:none}.screen-shot.is-solid img{animation:none}}
+.shot-card{position:absolute;z-index:6;left:33%;top:28%;width:38%;transition:opacity 0s .2s}.stage.is-rotating .shot-card{opacity:0;pointer-events:none;transition:opacity .2s ease .06s}
+.shot-card[hidden]{display:none}
+/* 写真そのもの（リンク）は枠の中に置く。位置と大きさは .shot-card が決める */
+.screen-shot{position:relative;left:auto;top:auto;width:auto;transform:none}
 /* 見出しの左のアプリアイコン。ノイズ（.stage-grain、z-index:5）より奥に置き、粒子がかかるようにする */
 .title-row{display:flex;align-items:center;gap:22px;margin:22px 0 32px}.title-row h1{margin:0}.work-icon{position:relative;z-index:4;width:62px;height:62px;flex:none;border-radius:14px;box-shadow:0 0 22px #f3b4c733}.work-icon[hidden]{display:none}
 @media(max-width:700px){.title-row{gap:12px;margin:12px 0 17px}.work-icon{width:40px;height:40px;border-radius:9px}}
 /* スマホ：スクリーン内は写真を上、説明と「アプリを開く」を下に分けて重ならないようにする */
-@media(max-width:700px){.screen-shot{left:24%;top:20%;width:54%}.screen-content{left:12%;right:12%;bottom:12%;gap:8px}.screen-content p{font-size:10px}.open-app{align-self:flex-start}}
+@media(max-width:700px){.shot-card{left:24%;top:20%;width:54%}.screen-content{left:12%;right:12%;bottom:12%;gap:8px}.screen-content p{font-size:10px}.open-app{align-self:flex-start}}
 /* スマホ：ヘッダーは中央。スクリーンの画像は出さず、分光が写真に直接当たる。説明文と「アプリを開く」は白い文字で写真の下に置く */
+/* 画面画像は前に出し（粒子の上）、いつもくっきり表示する */
+.screen-shot{z-index:6}
+.screen-shot img{aspect-ratio:1920/986;object-fit:cover;object-position:top}
 @media(max-width:700px){
 .site-header{justify-content:center;flex-direction:column;gap:6px;text-align:center}.header-counter{border-left:0;padding-left:0}
 .stage{min-height:740px}
 .screen{aspect-ratio:auto;display:flex;flex-direction:column;gap:16px;margin:0 0 18px}
 .screen-light{display:none}
-.shot-warp{position:relative;inset:auto}
-.screen-shot{position:relative;left:auto;top:auto;width:100%}
+.shot-card{position:relative;left:auto;top:auto;width:100%}
 .screen-content{position:static;order:-1;color:#f3eff2}.screen-content p{color:#d9d3dc;font-size:11px}
 .open-app{color:#f3eff2;align-self:flex-start}.open-app:hover{color:var(--accent)}
+}
+
+/* ───────── 画面画像がある作品（.has-photo）：光のスクリーン画像は出さず、分光を画面画像の枠に直接当てる。
+   枠はすりガラスのチェキ風。傾けず、下の余白を広くとって、その中に説明文と「アプリを開く」を入れる ───────── */
+.stage.has-photo .screen-light{display:none}
+@media(min-width:701px){.stage.has-photo .shot-card{left:26%;top:21%;width:66%}}
+.stage.has-photo .shot-card{padding:12px 12px 0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E") 0 0/160px 160px,#fbfaf84d;-webkit-backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);backdrop-filter:blur(14px) saturate(1.25) brightness(1.08);box-shadow:-1.5px -1.2px 0 #ff2a5a73,1.5px 1.2px 0 #2a6bff73,inset 1.5px 1.2px 0 #ff2a5a4d,inset -1.5px -1.2px 0 #2a6bff4d,inset 0 0 0 1px #ffffff40,0 0 18px 4px #ffffff33,0 0 46px 14px #ffffff1f}
+.stage.has-photo .screen-shot{padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:5px;-webkit-mask-image:none;mask-image:none}
+/* 余白の文字：すりガラス越しに光や背景が透けても読めるよう、白い文字に暗い影をつける */
+.stage.has-photo .shot-card .screen-content{position:static;inset:auto;width:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:40px;padding:26px 14px 30px;color:#fff;text-shadow:0 1px 2px #000000b3,0 0 10px #00000080}
+.stage.has-photo .shot-card .screen-content p{color:#fff;max-width:480px;font-size:14px}
+.stage.has-photo .shot-card .open-app{color:#fff;flex:none}.stage.has-photo .shot-card .open-app:hover{color:color-mix(in srgb,var(--accent),#fff 40%)}
+.stage.has-photo .shot-card .screen-content :focus-visible{outline-color:#fff}
+@media(max-width:700px){.stage.has-photo .shot-card{padding:8px 8px 0}.stage.has-photo .shot-card .screen-content{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 8px 18px}.stage.has-photo .shot-card .screen-content p{font-size:11px}}
+/* 線の絵の記号（魚など）：文字の記号と同じ大きさ・光り方にそろえる */
+.dial-svg{display:block;width:1.45em;height:auto;overflow:visible;filter:drop-shadow(0 0 6px #ffcae180)}
+.dial-item.is-selected .dial-svg{filter:drop-shadow(0 0 5px #fff)}
+
+/* ───────── PC：円盤を右に置き、光は左へ進む（マウスで右手側から回しやすいように） ───────── */
+@media(min-width:701px){
+.dial-area{left:auto;right:calc(-1 * var(--edge) - 410px)}
+.detail{left:0;right:49%}
+.screen{margin:calc(-9% - 76px) -7% 0 -24%}
+/* 光のスクリーン画像は左右反転。回転中に縮む向きも右端を基準にする */
+.screen-light{transform-origin:0 50%;transform:translateX(100%) scaleX(-1)}
+.stage.is-rotating .screen-light{transform:translateX(100%) scale(-.12,.55)}
+.screen-content{left:69%;right:12%}
 }
