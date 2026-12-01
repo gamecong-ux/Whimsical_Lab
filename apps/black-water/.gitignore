@@ -1,0 +1,12 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Music is not part of the source (licensing and size); see docs/bgm.md
+*.mp3
+
+# Local, per-machine Claude Code settings
+.claude/settings.local.json
+
+# Archives made from this repo
+*.zip
