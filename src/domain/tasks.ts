@@ -1,5 +1,5 @@
 import { logicalDay, nextDay, DAY_BOUNDARY_HOUR, type ThemeMode } from './day';
-import { ageFish, initialFish, popBubble, type FishState } from './fish';
+import { ageFish, initialFish, popBubble, touchFish, type FishState } from './fish';
 
 export type Bucket = 'inbox' | 'today' | 'later';
 
@@ -70,6 +70,7 @@ export type Action =
   | { type: 'settings'; settings: Partial<Settings> }
   /** `archive`: the tasks the bubble sweeps away (see pickHalf); only used if a bubble was actually waiting. */
   | { type: 'popBubble'; now: number; archive?: string[] }
+  | { type: 'touchFish'; now: number }
   | { type: 'replace'; data: Data };
 
 const nextOrder = (tasks: Task[], bucket: Bucket) =>
@@ -189,6 +190,10 @@ export function reducer(state: AppState, action: Action): AppState {
         { ...reset, lastResetDay: today },
         aged.died || !sorted ? ev : event('新しい一日。整理をリセットしました', { kind: 'reset', buckets, lastResetDay: today }),
       );
+    }
+    case 'touchFish': {
+      const fish = touchFish(data.fish, logicalDay(action.now));
+      return fish === data.fish ? state : set({ ...data, fish });
     }
     case 'popBubble': {
       const fish = popBubble(data.fish, logicalDay(action.now));

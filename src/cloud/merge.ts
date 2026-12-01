@@ -38,5 +38,6 @@ function mergeFish(a: FishState, b: FishState): FishState {
     bornDay: a.bornDay,
     lastPopDay: laterDay(a.lastPopDay, b.lastPopDay),
     lastClaimDay: laterDay(a.lastClaimDay, b.lastClaimDay),
+    lastTouchDay: laterDay(a.lastTouchDay, b.lastTouchDay),
   };
 }

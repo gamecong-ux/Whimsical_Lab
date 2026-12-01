@@ -58,6 +58,7 @@ function toFish(v: unknown): FishState {
     bornDay: day(f.bornDay),
     lastPopDay: day(f.lastPopDay),
     lastClaimDay: day(f.lastClaimDay),
+    lastTouchDay: day(f.lastTouchDay),
   };
 }
 

@@ -10,7 +10,14 @@ interface Props {
   fishScale: number;
   /** Identifies the current fish (its birth day). A change means it died and a newborn replaces it. */
   fishLife: string | null;
+  /** How far the fish has come apart, 0..1 (days since it was last tapped). */
+  fishScatter: number;
+  /** Called when the user taps the fish itself. */
+  onFishTap: () => void;
 }
+
+// Presses on these belong to the task screen, not to a fish swimming behind it.
+const UI = '.card, button, input, textarea, select, .panel, .toast, .tray-label, .daily-bubble';
 
 const NEWBORN_SIZE = 52;
 
@@ -19,7 +26,7 @@ const PALETTE = {
   night: { top: '#05070c', bottom: '#000000', fish: [120, 135, 165], ripple: [130, 150, 190] },
 };
 
-export function Aquarium({ night, fishScale, fishLife }: Props) {
+export function Aquarium({ night, fishScale, fishLife, fishScatter, onFishTap }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nightRef = useRef(night);
   nightRef.current = night;
@@ -27,6 +34,10 @@ export function Aquarium({ night, fishScale, fishLife }: Props) {
   scaleRef.current = fishScale;
   const lifeRef = useRef(fishLife);
   lifeRef.current = fishLife;
+  const scatterRef = useRef(fishScatter);
+  scatterRef.current = fishScatter;
+  const tapRef = useRef(onFishTap);
+  tapRef.current = onFishTap;
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -53,6 +64,7 @@ export function Aquarium({ night, fishScale, fishLife }: Props) {
     const newborn = (opacity: number) => {
       const f = createFish(w, h, 0.85, NEWBORN_SIZE);
       f.scale = f.targetScale = scaleRef.current;
+      f.scatter = f.targetScatter = scatterRef.current;
       f.opacity = opacity;
       return f;
     };
@@ -98,7 +110,12 @@ export function Aquarium({ night, fishScale, fishLife }: Props) {
       pointer.lastY = pointer.y;
       addRipple(pointer.x, pointer.y, 0.12);
     };
-    const onDown = (e: PointerEvent) => addRipple(e.clientX, e.clientY, 1);
+    const onDown = (e: PointerEvent) => {
+      addRipple(e.clientX, e.clientY, 1);
+      // Tapping the fish itself pulls it back together.
+      if ((e.target as Element).closest?.(UI)) return;
+      if (fish.some((f) => !f.dying && f.hits(e.clientX, e.clientY))) tapRef.current();
+    };
     const onLeave = () => { pointer.x = pointer.y = -9999; };
 
     resize();
@@ -157,7 +174,10 @@ export function Aquarium({ night, fishScale, fishLife }: Props) {
         birthPending = false;
       }
       for (const f of fish) {
-        if (!f.dying) f.targetScale = scaleRef.current;
+        if (!f.dying) {
+          f.targetScale = scaleRef.current;
+          f.targetScatter = scatterRef.current;
+        }
         f.update(dt * speedScale, w, h, pointer.x, pointer.y);
         f.draw(ctx, fishRgb);
       }

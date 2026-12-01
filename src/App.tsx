@@ -1,7 +1,7 @@
 import { createRef, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { Aquarium } from './scene/Aquarium';
 import { isNight, logicalDay } from './domain/day';
-import { fishScale, pendingBubbles } from './domain/fish';
+import { fishScale, fishScatter, pendingBubbles } from './domain/fish';
 import { DailyBubble } from './ui/DailyBubble';
 import { TITLE_MAX, pickHalf, type AppEvent, type Bucket, type Task, type Undo } from './domain/tasks';
 import { useBlackWater, newId } from './useBlackWater';
@@ -119,7 +119,13 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
 
   return (
     <>
-      <Aquarium night={night} fishScale={fishScale(data.fish)} fishLife={data.fish.bornDay} />
+      <Aquarium
+        night={night}
+        fishScale={fishScale(data.fish)}
+        fishLife={data.fish.bornDay}
+        fishScatter={fishScatter(data.fish, logicalDay(now))}
+        onFishTap={() => dispatch({ type: 'touchFish', now: Date.now() })}
+      />
       <DailyBubble
         pending={pendingBubbles(data.fish, logicalDay(now))}
         today={logicalDay(now)}

@@ -1,5 +1,44 @@
 const SEGMENTS = 12;
 const TAU = Math.PI * 2;
+const PECTORAL = 3; // spine index the pectoral fins hang from
+/** Frames of body shape kept, so loose particles can trail where the fish was. */
+const HISTORY = 60;
+
+/** One spine point with its sway applied: centre, unit normal and half-width. */
+interface Rib { x: number; y: number; nx: number; ny: number; w: number }
+
+/**
+ * A grain of the fish, positioned relative to the body so it bends with it.
+ * Body grains sit between ribs i and i+1 (at `fr`), `v` across the width (-1..1);
+ * fin grains sit inside one pectoral fin's ellipse (`u`, `v`).
+ * `edge` (0 centre .. 1 rim) decides when it comes loose: the rim goes first.
+ */
+interface Grain {
+  fin: 0 | 1 | -1; i: number; fr: number; u: number; v: number; edge: number;
+  dir: number; reach: number; phase: number; lag: number; twinkle: number; size: number; alpha: number;
+}
+
+const bodyWidth = (t: number) => 0.11 * (0.45 + 0.55 * Math.sin(Math.PI * Math.pow(t, 0.55))) * (1 - t * 0.75);
+
+function makeGrains(): Grain[] {
+  const grains: Grain[] = [];
+  const extra = () => ({
+    dir: Math.random() * TAU, reach: 0.25 + Math.random() * 0.75, phase: Math.random() * TAU,
+    lag: Math.random(), twinkle: 0.8 + Math.random() * 1.6,
+  });
+  // Body: denser where it is wider.
+  while (grains.length < 760) {
+    const at = Math.random() * (SEGMENTS - 1), t = at / (SEGMENTS - 1);
+    if (Math.random() >= (bodyWidth(t) / 0.11) * 1.6) continue;
+    const v = Math.random() * 2 - 1, i = Math.floor(at);
+    grains.push({ fin: 0, i, fr: at - i, u: 0, v, edge: Math.abs(v), size: 1.3 + Math.random() * 1.2, alpha: 1, ...extra() });
+  }
+  for (let j = 0; j < 80; j++) {
+    const u = Math.random() * 2 - 1, v = (Math.random() * 2 - 1) * Math.sqrt(1 - u * u);
+    grains.push({ fin: j % 2 ? 1 : -1, i: PECTORAL, fr: 0, u, v, edge: 1, size: 1 + Math.random() * 0.8, alpha: 0.5, ...extra() });
+  }
+  return grains;
+}
 
 const angleDiff = (a: number, b: number) => {
   let d = (b - a) % TAU;
@@ -31,6 +70,15 @@ export class Fish {
   opacity = 1;
   /** Set when the fish dies: it stops swimming, sinks and fades. */
   dying = false;
+  /**
+   * 0 = one whole fish, 1 = scattered into drifting grains (days since it was last tapped).
+   * Eases toward `targetScatter`: slowly apart, quickly back together.
+   */
+  scatter = 0;
+  targetScatter = 0;
+  private readonly grains = makeGrains();
+  private history: Rib[][] = [];
+  private body: Rib[] = [];
 
   constructor(x: number, y: number, readonly baseSize: number, readonly depth: number) {
     this.spine = Array.from({ length: SEGMENTS }, (_, i) => ({
@@ -52,9 +100,15 @@ export class Fish {
     this.targetSpeed = 60 + 110 * strength;
   }
 
+  /** True when (x, y) is on the fish, generously, and more so the further it has scattered. */
+  hits(x: number, y: number) {
+    return this.body.some((r) => Math.hypot(x - r.x, y - r.y) < r.w + 24 + this.scatter * 90);
+  }
+
   update(dt: number, w: number, h: number, px: number, py: number) {
     this.t += dt;
     this.scale += (this.targetScale - this.scale) * Math.min(1, dt * 1.5);
+    this.scatter += (this.targetScatter - this.scatter) * Math.min(1, dt * (this.targetScatter < this.scatter ? 3 : 1.2));
     const head = this.spine[0];
 
     if (this.dying) {
@@ -127,13 +181,11 @@ export class Fish {
     }
   }
 
-  draw(ctx: CanvasRenderingContext2D, rgb: number[]) {
+  /** The body for this frame: each spine point with the swimming sway applied. */
+  private ribs(): Rib[] {
     const n = SEGMENTS;
-    const left: [number, number][] = [];
-    const right: [number, number][] = [];
     const amp = this.size * 0.06 * (0.6 + Math.min(1, this.speed / 60));
-    let tail = { x: 0, y: 0, nx: 0, ny: 0, tx: 0, ty: 0 };
-
+    const ribs: Rib[] = [];
     for (let i = 0; i < n; i++) {
       const p = this.spine[i];
       const q = this.spine[Math.max(0, i - 1)], r = this.spine[Math.min(n - 1, i + 1)];
@@ -144,50 +196,93 @@ export class Fish {
       const t = i / (n - 1);
       // Undulation travels toward the tail and grows along the body.
       const sway = Math.sin(this.phase - i * 0.55) * amp * t * t;
-      const x = p.x + nx * sway, y = p.y + ny * sway;
-      const width = this.size * 0.11 * (0.45 + 0.55 * Math.sin(Math.PI * Math.pow(t, 0.55))) * (1 - t * 0.75);
-      left.push([x + nx * width, y + ny * width]);
-      right.push([x - nx * width, y - ny * width]);
-      if (i === n - 1) tail = { x, y, nx, ny, tx, ty };
+      ribs.push({ x: p.x + nx * sway, y: p.y + ny * sway, nx, ny, w: this.size * bodyWidth(t) });
     }
+    return ribs;
+  }
 
-    const alpha = (0.25 + this.depth * 0.4) * this.opacity;
-    ctx.fillStyle = `rgba(${rgb},${alpha})`;
-    ctx.beginPath();
-    ctx.moveTo(left[0][0], left[0][1]);
-    for (let i = 1; i < n; i++) ctx.lineTo(left[i][0], left[i][1]);
-    for (let i = n - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
-    ctx.closePath();
-    ctx.fill();
-
-    // Tail fin
-    const fin = this.size * 0.2;
-    const flap = Math.sin(this.phase - n * 0.55) * 0.35;
-    const bx = tail.x - tail.tx * fin, by = tail.y - tail.ty * fin;
-    ctx.fillStyle = `rgba(${rgb},${alpha * 0.6})`;
-    ctx.beginPath();
-    ctx.moveTo(tail.x, tail.y);
-    ctx.quadraticCurveTo(bx + tail.nx * fin * (0.7 + flap), by + tail.ny * fin * (0.7 + flap), bx + tail.nx * fin * 0.8, by + tail.ny * fin * 0.8);
-    ctx.lineTo(bx - tail.nx * fin * 0.1, by - tail.ny * fin * 0.1);
-    ctx.lineTo(bx - tail.nx * fin * 0.8, by - tail.ny * fin * 0.8);
-    ctx.quadraticCurveTo(bx - tail.nx * fin * (0.7 - flap), by - tail.ny * fin * (0.7 - flap), tail.x, tail.y);
-    ctx.fill();
-
-    // Pectoral fins
-    const k = 3;
-    const p = this.spine[k], q = this.spine[k + 1];
+  /** Centre, angle and tilt of one pectoral fin (side 1 or -1). */
+  private finPose(ribs: Rib[], side: number) {
+    const p = this.spine[PECTORAL], q = this.spine[PECTORAL + 1], c = ribs[PECTORAL];
     const a = Math.atan2(p.y - q.y, p.x - q.x);
     const beat = 0.6 + Math.sin(this.phase * 0.7) * 0.25;
-    ctx.fillStyle = `rgba(${rgb},${alpha * 0.45})`;
-    for (const side of [1, -1]) {
+    return {
+      x: c.x + Math.cos(a + side * 1.9) * this.size * 0.1,
+      y: c.y + Math.sin(a + side * 1.9) * this.size * 0.1,
+      rot: a + side * beat * 2.2,
+    };
+  }
+
+  /**
+   * Draws the fish as one whole shape that, as `scatter` grows, fades while its grains
+   * come loose (rim first), drift outward, trail behind where it swam and shimmer.
+   * At 0 only the plain shape is drawn, so a whole fish costs nothing extra.
+   */
+  draw(ctx: CanvasRenderingContext2D, rgb: number[]) {
+    const ribs = this.ribs();
+    this.body = ribs;
+    const e = this.scatter;
+    const alpha = (0.25 + this.depth * 0.4) * this.opacity;
+
+    const whole = Math.max(0, 1 - e * 1.25);
+    if (whole > 0.005) {
+      ctx.fillStyle = `rgba(${rgb},${alpha * whole})`;
       ctx.beginPath();
-      ctx.ellipse(
-        (left[k][0] + right[k][0]) / 2 + Math.cos(a + side * 1.9) * this.size * 0.1,
-        (left[k][1] + right[k][1]) / 2 + Math.sin(a + side * 1.9) * this.size * 0.1,
-        this.size * 0.09, this.size * 0.03, a + side * beat * 2.2, 0, TAU,
-      );
+      for (let i = 0; i < SEGMENTS; i++) {
+        const r = ribs[i];
+        ctx[i ? 'lineTo' : 'moveTo'](r.x + r.nx * r.w, r.y + r.ny * r.w);
+      }
+      for (let i = SEGMENTS - 1; i >= 0; i--) {
+        const r = ribs[i];
+        ctx.lineTo(r.x - r.nx * r.w, r.y - r.ny * r.w);
+      }
+      ctx.closePath();
       ctx.fill();
+      ctx.fillStyle = `rgba(${rgb},${alpha * 0.45 * whole})`;
+      for (const side of [1, -1]) {
+        const f = this.finPose(ribs, side);
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, this.size * 0.09, this.size * 0.03, f.rot, 0, TAU);
+        ctx.fill();
+      }
     }
+
+    if (e <= 0.004) {
+      this.history.length = 0;
+      return;
+    }
+    this.history.unshift(ribs);
+    if (this.history.length > HISTORY) this.history.pop();
+
+    const spread = Math.pow(e, 1.4);
+    const k = this.size / 96; // distances were tuned on a 96px fish
+    const grainAlpha = (0.25 + this.depth * 0.4) / 0.59 * this.opacity * (0.7 - e * 0.3);
+    ctx.fillStyle = `rgb(${rgb})`;
+    for (const g of this.grains) {
+      const loose = Math.min(1, Math.max(0, e * 1.6 - (1 - g.edge) * 0.6));
+      if (loose <= 0) continue;
+      const s = spread * loose;
+      const past = this.history[Math.min(this.history.length - 1, Math.floor(g.lag * s * 55))];
+      let x: number, y: number;
+      if (g.fin === 0) {
+        const a = past[g.i], b = past[g.i + 1], f = g.fr;
+        const w = a.w + (b.w - a.w) * f;
+        x = a.x + (b.x - a.x) * f + (a.nx + (b.nx - a.nx) * f) * w * g.v;
+        y = a.y + (b.y - a.y) * f + (a.ny + (b.ny - a.ny) * f) * w * g.v;
+      } else {
+        const p = this.finPose(past, g.fin), ex = g.u * this.size * 0.09, ey = g.v * this.size * 0.03;
+        x = p.x + ex * Math.cos(p.rot) - ey * Math.sin(p.rot);
+        y = p.y + ex * Math.sin(p.rot) + ey * Math.cos(p.rot);
+      }
+      const reach = s * 150 * g.reach * k, jitter = s * 12 * k;
+      x += Math.cos(g.dir) * reach + Math.sin(this.t * 0.9 * g.twinkle + g.phase) * jitter;
+      y += Math.sin(g.dir) * reach + Math.cos(this.t * 0.7 * g.twinkle + g.phase) * jitter - s * g.lag * 18 * k;
+      const shimmer = 1 - 0.15 * e * (1 + Math.sin(this.t * 2.4 * g.twinkle + g.phase * 3)) / 2;
+      ctx.globalAlpha = Math.max(0.05, grainAlpha * g.alpha * shimmer * Math.min(1, loose * 2));
+      const z = g.size * (1 + e * 0.6) * Math.max(0.6, k);
+      ctx.fillRect(x - z / 2, y - z / 2, z, z);
+    }
+    ctx.globalAlpha = 1;
   }
 }
 

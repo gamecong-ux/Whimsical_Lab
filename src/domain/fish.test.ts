@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ageFish, daysBetween, fishScale, initialFish, MAX_POPS, pendingBubbles, popBubble, prevDay } from './fish';
+import { ageFish, daysBetween, fishScale, fishScatter, initialFish, MAX_POPS, pendingBubbles, popBubble, prevDay } from './fish';
+import { logicalDay } from './day';
 import { parse } from './storage';
 import { initialData, pickHalf, reducer, type AppState } from './tasks';
 
@@ -81,9 +82,44 @@ describe('two weeks without a pop', () => {
   });
 
   it('ageFish leaves a healthy fish untouched', () => {
-    const f = { pops: 3, bornDay: '2026-11-01', lastPopDay: '2026-11-05', lastClaimDay: '2026-11-05' };
+    const f = { pops: 3, bornDay: '2026-11-01', lastPopDay: '2026-11-05', lastClaimDay: '2026-11-05', lastTouchDay: '2026-11-05' };
     expect(ageFish(f, '2026-11-10').fish).toBe(f);
     expect(popBubble(f, '2026-11-05')).toBe(f);
+  });
+});
+
+describe('scattering until the fish is tapped', () => {
+  it('a newborn starts whole and comes apart over 14 days, then stays fully scattered', () => {
+    let s = start(); // born 2026-11-02
+    expect(fishScatter(s.data.fish, '2026-11-02')).toBe(0);
+    expect(fishScatter(s.data.fish, '2026-11-09')).toBeCloseTo(0.5);
+    // 3:59 on the 16th still counts as the 15th: 13 days.
+    s = reducer(s, { type: 'dailyCheck', now: at(2026, 11, 16, 3, 59) });
+    expect(fishScatter(s.data.fish, logicalDay(at(2026, 11, 16, 3, 59)))).toBeCloseTo(13 / 14);
+    expect(fishScatter({ ...s.data.fish, lastTouchDay: '2026-11-02' }, '2026-12-30')).toBe(1);
+  });
+
+  it('a tap pulls it back together and is remembered; a second tap the same day changes nothing', () => {
+    let s = reducer(start(), { type: 'touchFish', now: at(2026, 11, 10, 12) });
+    expect(s.data.fish.lastTouchDay).toBe('2026-11-10');
+    expect(fishScatter(s.data.fish, '2026-11-10')).toBe(0);
+    const same = reducer(s, { type: 'touchFish', now: at(2026, 11, 10, 20) });
+    expect(same).toBe(s);
+  });
+
+  it('tapping is separate from the bubble and the lifespan', () => {
+    let s = reducer(start(), { type: 'touchFish', now: at(2026, 11, 10, 12) });
+    expect(s.data.fish.pops).toBe(0);
+    expect(pendingBubbles(s.data.fish, '2026-11-10')).toBe(9);
+    // Tapping does not keep it alive: 14 days without a bubble still kills it, and the newborn is whole.
+    s = reducer(s, { type: 'dailyCheck', now: at(2026, 11, 16, 12) });
+    expect(s.data.fish).toMatchObject({ bornDay: '2026-11-16', lastTouchDay: '2026-11-16' });
+    expect(fishScatter(s.data.fish, '2026-11-16')).toBe(0);
+  });
+
+  it('data saved before taps existed counts from the birth day', () => {
+    const f = { ...initialFish(), bornDay: '2026-11-01', lastClaimDay: '2026-11-01' };
+    expect(fishScatter(f, '2026-11-08')).toBeCloseTo(0.5);
   });
 });
 

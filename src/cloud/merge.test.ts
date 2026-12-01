@@ -21,11 +21,19 @@ describe('mergeData', () => {
 
   it('keeps the current fish generation and its furthest progress', () => {
     const base = initialData();
-    const older = { ...base, fish: { pops: 9, bornDay: '2026-11-01', lastPopDay: '2026-11-05', lastClaimDay: '2026-11-05' } };
-    const reborn = { ...base, fish: { pops: 0, bornDay: '2026-11-20', lastPopDay: null, lastClaimDay: '2026-11-19' } };
+    const older = { ...base, fish: { pops: 9, bornDay: '2026-11-01', lastPopDay: '2026-11-05', lastClaimDay: '2026-11-05', lastTouchDay: '2026-11-06' } };
+    const reborn = { ...base, fish: { pops: 0, bornDay: '2026-11-20', lastPopDay: null, lastClaimDay: '2026-11-19', lastTouchDay: '2026-11-20' } };
     expect(mergeData(older, reborn).fish.bornDay).toBe('2026-11-20');
-    const ahead = { ...base, fish: { ...older.fish, pops: 11, lastPopDay: '2026-11-07', lastClaimDay: '2026-11-07' } };
+    const ahead = { ...base, fish: { ...older.fish, pops: 11, lastPopDay: '2026-11-07', lastClaimDay: '2026-11-07', lastTouchDay: '2026-11-04' } };
     expect(mergeData(older, ahead).fish).toMatchObject({ pops: 11, lastPopDay: '2026-11-07' });
+  });
+
+  it('keeps the latest tap, so a tap on any device pulls the fish together everywhere', () => {
+    const fish = { pops: 2, bornDay: '2026-11-01', lastPopDay: '2026-11-02', lastClaimDay: '2026-11-02' };
+    const a = { ...initialData(), fish: { ...fish, lastTouchDay: '2026-11-03' } };
+    const b = { ...initialData(), fish: { ...fish, lastTouchDay: '2026-11-09' } };
+    expect(mergeData(a, b).fish.lastTouchDay).toBe('2026-11-09');
+    expect(mergeData(b, a).fish.lastTouchDay).toBe('2026-11-09');
   });
 
   it('keeps the later reset day', () => {

@@ -18,7 +18,7 @@ export function Welcome({ googleReady, busy, error, onGoogle, onGuest }: Props) 
   }, [night]);
   return (
     <>
-      <Aquarium night={night} fishScale={1} fishLife={null} />
+      <Aquarium night={night} fishScale={1} fishLife={null} fishScatter={0} onFishTap={() => {}} />
       <main className="welcome">
         <h1 className="welcome-title">BLACK WATER</h1>
         <p className="welcome-lead">黒い水槽を眺めながら、今日やることを整える。</p>
