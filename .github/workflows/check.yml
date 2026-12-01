@@ -1,0 +1,66 @@
+# 自動チェック：GitHub に送るたびに、各アプリのテスト・型チェック・ビルドを回す。
+# 1つでも失敗すると GitHub に ✕ が付く。main に入れる前に ✓ を確かめる。
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Vite + React + TypeScript のアプリ
+  vite-app:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [black-water, carnegies-beard]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/${{ matrix.app }}/.node-version
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - name: 部品を入れる
+        run: npm ci
+      - name: 型チェック
+        run: npm run typecheck
+      - name: テスト
+        run: npm test
+      - name: ビルド
+        run: npx vite build
+      - name: 公開用の安全設定があるか
+        run: test -f dist/_headers
+
+  # ビルドなしのアプリと Hub：書き間違い（文法の誤り）がないかだけ確かめる
+  static:
+    name: hub / i-like-it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hub の文法チェック
+        run: node --check hub/dist/apps.js
+      - name: 画像評価帳の文法チェック
+        run: |
+          tmp=$(mktemp -d)
+          for f in apps/i-like-it/public/*.js; do
+            cp "$f" "$tmp/$(basename "$f" .js).mjs"
+            node --check "$tmp/$(basename "$f" .js).mjs"
+          done
+      - name: 公開用の安全設定があるか
+        run: test -f hub/dist/_headers && test -f apps/i-like-it/public/_headers

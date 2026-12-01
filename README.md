@@ -17,3 +17,12 @@ Whimsical Lab の Hub と各アプリをまとめたリポジトリ（モノレ�
   - 例：Hub は `hub/*`
 - 秘密情報（クライアントシークレットや署名鍵）はリポジトリに入れない。リポジトリは公開されている。
 - 各フォルダの詳細は、そのフォルダの README.md を参照する。
+
+## 自動チェック
+
+GitHub に送るたびに `.github/workflows/check.yml` が動き、次を確かめる。結果は GitHub の各コミットの横に ✓／✕ で出る。
+
+- Vite のアプリ（`black-water`・`carnegies-beard`）：型チェック、テスト、ビルド、`_headers` があるか
+- ビルドなしのもの（`hub`・`i-like-it`）：JavaScript の文法の誤りがないか、`_headers` があるか
+
+新しいアプリを足したら、ここにも加える。`main` に入れる前に ✓ を確かめる。
