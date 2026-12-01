@@ -14,10 +14,10 @@
 npm install
 npm run dev      # 開発サーバー http://localhost:5173
 npm test         # 自動テスト
-npm run build    # dist/index.html を作る（サーバーなしでダブルクリックで開ける）
+npm run build    # dist/ に公開用のファイルを作る（Cloudflare Pages で配信）
 ```
 
-BGM の音楽ファイルは含まれていません。用意する場合は [public/bgm/README.md](public/bgm/README.md) を参照。
+BGM は公開版ではなし。手元で鳴らす方法は [docs/bgm.md](docs/bgm.md) を参照。Google ログインの設定は [docs/google-setup.md](docs/google-setup.md)。
 
 ## 構成
 

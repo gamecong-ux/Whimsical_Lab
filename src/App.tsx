@@ -9,6 +9,7 @@ import { useCloudSync, type SyncStatus } from './useCloudSync';
 import type { GoogleSession } from './cloud/google';
 import type { Session } from './session';
 import { useBgm } from './useBgm';
+import { BGM_SRC } from './config';
 import { TaskCard } from './ui/TaskCard';
 import { Panel } from './ui/Panel';
 import { usePhysicsPile, type Zones } from './ui/usePhysicsPile';
@@ -32,7 +33,7 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
   const now = useNow();
   const night = isNight(now, data.settings.mode, data.settings.nightStartHour);
   // Relative, so it resolves next to index.html both on the dev server and from disk.
-  const bgm = useBgm('bgm/luminous-dream.mp3');
+  const bgm = useBgm(BGM_SRC);
   const [panelOpen, setPanelOpen] = useState(false);
   const [ghosts, setGhosts] = useState<Ghost[]>([]);
   const [open, setOpen] = useState(false);
@@ -134,7 +135,7 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
 
       <main className={`tank${open ? '' : ' closed'}`} aria-hidden={!open}>
         <div className="controls">
-          <div className="volume">
+          {BGM_SRC && <div className="volume">
             {/* Slides out on hover/focus; always shown on touch screens (see CSS). */}
             <input
               type="range"
@@ -155,7 +156,7 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
             >
               ♪
             </button>
-          </div>
+          </div>}
           {cloud && <SyncBadge status={sync.status} waiting={sync.waitingForTap} onReconnect={sync.reconnect} />}
           <span className="time-indicator" title={night ? '夜' : '朝'} aria-label={night ? '現在は夜' : '現在は朝'}>{night ? '☾' : '☀'}</span>
           <button className="icon" aria-label="整理画面を開く" title="整理画面" onClick={() => setPanelOpen(true)}>≡</button>

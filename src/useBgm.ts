@@ -20,7 +20,7 @@ const readVolume = () => {
  * Looping background music. Silent until `start()` is first called (the first
  * double tap), then it fades in. Mute and volume are remembered per browser.
  */
-export function useBgm(src: string) {
+export function useBgm(src: string | null) {
   const [muted, setMuted] = useState(readMuted);
   const [volume, setVolumeState] = useState(readVolume);
   const [started, setStarted] = useState(false);
@@ -51,6 +51,7 @@ export function useBgm(src: string) {
   };
 
   useEffect(() => {
+    if (!src) return;
     const a = new Audio(src);
     a.loop = true;
     a.preload = 'none'; // the file is large; stream it only once playback starts
