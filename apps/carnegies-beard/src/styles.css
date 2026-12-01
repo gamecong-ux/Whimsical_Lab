@@ -333,6 +333,8 @@ button.crumb:hover { color: var(--text); background: var(--faint); }
 .account-row { display: flex; align-items: center; gap: 10px; }
 .account-name { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
 .account-note { margin: 0; max-width: 30ch; font-size: 12px; line-height: 1.5; color: var(--dim); text-align: right; }
+.account-link { color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
+.account-link:hover { color: var(--text); }
 
 .sync-badge {
   display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 999px;

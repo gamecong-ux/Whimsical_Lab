@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>プライバシーポリシー｜Carnegie's beard</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(120% 80% at 50% 0%, #1a1712 0%, #07080a 60%, #05070a 100%) fixed;
+        color: #d6d2ca;
+        font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+        line-height: 1.9;
+        font-size: 15px;
+      }
+      main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+      h1 { font-size: 20px; font-weight: 500; letter-spacing: .2em; color: #ece8e0; margin: 0 0 4px; }
+      .sub { color: #8a8f97; font-size: 12px; margin: 0 0 40px; letter-spacing: .08em; }
+      h2 { font-size: 15px; font-weight: 600; color: #ece8e0; margin: 36px 0 8px; }
+      p, li { margin: 0 0 10px; }
+      ul { padding-left: 1.3em; margin: 0 0 10px; }
+      a { color: #e7b56a; }
+      code { font-size: .92em; color: #ece8e0; }
+      .back { display: inline-block; margin-top: 48px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>プライバシーポリシー</h1>
+      <p class="sub">Carnegie's beard（分解樹）／ 2026年12月3日 制定</p>
+
+      <p>Carnegie's beard（以下「本アプリ」）は、大きな課題を小さな問題に分けて整理するための個人向け web アプリです。本アプリが扱う情報と、その扱い方を説明します。</p>
+
+      <h2>1. 運営者のサーバーには保存しません</h2>
+      <p>本アプリは運営者のサーバーを持たず、入力した課題・分解した項目・進み具合などのデータを運営者が受け取ることはありません。データは次のどちらかにだけ保存されます。</p>
+      <ul>
+        <li><strong>ゲストで使う場合</strong>：お使いのブラウザの中（localStorage）にだけ保存します。</li>
+        <li><strong>Google でログインした場合</strong>：ブラウザの中に加えて、ご自身の Google ドライブの「アプリ専用の領域（appDataFolder）」に <code>carnegies-beard.json</code> というファイルとして保存します。この領域は本アプリだけが読み書きでき、ドライブの一覧には表示されません。</li>
+      </ul>
+
+      <h2>2. Google から受け取る情報</h2>
+      <p>Google でログインしたときに、本アプリは次の権限だけを求めます。</p>
+      <ul>
+        <li><strong>名前・メールアドレス・アカウント ID</strong>（<code>openid</code>、<code>email</code>、<code>profile</code>）：画面にログイン中のアカウントを表示し、端末内でアカウントごとにデータを分けるために使います。</li>
+        <li><strong>Google ドライブのアプリ専用領域</strong>（<code>drive.appdata</code>）：上記のデータファイルを保存・読み込みするために使います。ドライブ内のほかのファイルを見たり、変更したりすることはできません。</li>
+      </ul>
+      <p>これらの情報は、お使いのブラウザと Google の間で直接やり取りされ、運営者や第三者に送られることはありません。広告や分析の目的にも使いません。</p>
+      <p>本アプリによる Google API から受け取った情報の利用と他アプリへの転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に従います。</p>
+
+      <h2>3. 解析ツール・広告</h2>
+      <p>本アプリは、アクセス解析ツールや広告、追跡用の Cookie を使用していません。なお、本アプリを配信している Cloudflare Pages が、配信のために通常のアクセス記録（IP アドレスなど）を扱うことがあります。</p>
+
+      <h2>4. データの削除</h2>
+      <ul>
+        <li>ブラウザ内のデータは、ブラウザのサイトデータを消去すると削除されます。</li>
+        <li>「書き出し」で保存した JSON ファイルは、お使いの端末に保存されるだけで、本アプリが送信することはありません。</li>
+        <li>Google ドライブのデータは、Google ドライブの「設定 → アプリの管理」で Carnegie's beard の「アプリデータを削除」を選ぶと削除できます。</li>
+        <li>本アプリへのアクセス許可は、<a href="https://myaccount.google.com/connections" rel="noopener">Google アカウントのサードパーティ接続</a>からいつでも取り消せます。</li>
+      </ul>
+
+      <h2>5. お問い合わせ</h2>
+      <p>本ポリシーや本アプリについてのお問い合わせは、<a href="https://github.com/gamecong-ux/Whimsical_Lab/issues" rel="noopener">GitHub の Issues</a> からお寄せください。</p>
+
+      <h2>6. 改定</h2>
+      <p>内容を変更する場合は、このページを更新してお知らせします。</p>
+
+      <a class="back" href="./">← Carnegie's beard に戻る</a>
+    </main>
+  </body>
+</html>
