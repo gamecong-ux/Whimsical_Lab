@@ -5,6 +5,9 @@ import { fishScale, pendingBubbles } from './domain/fish';
 import { DailyBubble } from './ui/DailyBubble';
 import { TITLE_MAX, pickHalf, type AppEvent, type Bucket, type Task, type Undo } from './domain/tasks';
 import { useBlackWater, newId } from './useBlackWater';
+import { useCloudSync, type SyncStatus } from './useCloudSync';
+import type { GoogleSession } from './cloud/google';
+import type { Session } from './session';
 import { useBgm } from './useBgm';
 import { TaskCard } from './ui/TaskCard';
 import { Panel } from './ui/Panel';
@@ -13,9 +16,19 @@ import { spotStyle, startDrag, useLayout } from './ui/layout';
 
 interface Ghost { key: number; task: Task; rect: DOMRect }
 
-export default function App() {
-  const { state, dispatch, saveFailed } = useBlackWater();
+interface AppProps {
+  storageKey: string;
+  session: Session;
+  cloud: GoogleSession | null;
+  googleReady: boolean;
+  onSignIn: () => void;
+  onSignOut: () => void;
+}
+
+export default function App({ storageKey, session, cloud, googleReady, onSignIn, onSignOut }: AppProps) {
+  const { state, dispatch, saveFailed } = useBlackWater(storageKey);
   const { data } = state;
+  const sync = useCloudSync(cloud, storageKey, data, dispatch);
   const now = useNow();
   const night = isNight(now, data.settings.mode, data.settings.nightStartHour);
   // Relative, so it resolves next to index.html both on the dev server and from disk.
@@ -137,6 +150,7 @@ export default function App() {
               ♪
             </button>
           </div>
+          {cloud && <SyncBadge status={sync.status} onReconnect={sync.reconnect} />}
           <span className="time-indicator" title={night ? '夜' : '朝'} aria-label={night ? '現在は夜' : '現在は朝'}>{night ? '☾' : '☀'}</span>
           <button className="icon" aria-label="整理画面を開く" title="整理画面" onClick={() => setPanelOpen(true)}>≡</button>
         </div>
@@ -233,11 +247,54 @@ export default function App() {
         </div>
       ))}
 
-      {panelOpen && <Panel data={data} dispatch={dispatch} onClose={closePanel} onResetLayout={layout.reset} />}
+      {panelOpen && (
+        <Panel
+          data={data}
+          dispatch={dispatch}
+          onClose={closePanel}
+          onResetLayout={layout.reset}
+          account={session.kind === 'google' ? session.account : null}
+          googleReady={googleReady}
+          onSignIn={onSignIn}
+          onSignOut={onSignOut}
+        />
+      )}
 
       <Toast event={state.event} onUndo={(undo) => dispatch({ type: 'undo', undo, now: Date.now() })} />
       {saveFailed && <div className="save-warning" role="alert">保存できませんでした。ブラウザの保存領域を確認してください。</div>}
+      {cloud && (sync.status === 'needsConnect' || sync.status === 'error') && (
+        <div className="sync-warning" role="alert">
+          <span>
+            {sync.error ?? 'Google ドライブへの接続が切れています。変更はこの端末に保存されていて、再接続するとドライブにも保存されます。'}
+          </span>
+          <button onClick={sync.reconnect}>{sync.status === 'error' ? 'もう一度試す' : '再接続'}</button>
+        </div>
+      )}
     </>
+  );
+}
+
+const SYNC_LABEL: Record<SyncStatus, string> = {
+  connecting: 'Google に接続中',
+  syncing: 'Google ドライブに保存中',
+  saved: 'Google ドライブに保存済み',
+  needsConnect: 'Google ドライブに未接続（押して再接続）',
+  error: '保存できませんでした（押して再試行）',
+};
+
+/** ドライブとの同期の状態。未接続・失敗のときは押すと再接続する。 */
+function SyncBadge({ status, onReconnect }: { status: SyncStatus; onReconnect: () => void }) {
+  const actionable = status === 'needsConnect' || status === 'error';
+  return (
+    <button
+      className={`icon sync sync-${status}`}
+      title={SYNC_LABEL[status]}
+      aria-label={SYNC_LABEL[status]}
+      onClick={actionable ? onReconnect : undefined}
+      aria-disabled={!actionable}
+    >
+      {status === 'saved' ? '☁' : status === 'syncing' || status === 'connecting' ? '⋯' : '!'}
+    </button>
   );
 }
 

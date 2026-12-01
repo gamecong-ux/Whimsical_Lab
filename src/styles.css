@@ -229,3 +229,21 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .card.ghost { animation-duration: .4s; }
 }
+
+/* ── ログイン・同期 ── */
+.welcome { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; }
+.welcome-title { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: .5em; color: var(--text); }
+.welcome-lead { margin: 0; color: var(--dim); font-size: 13px; letter-spacing: .08em; }
+.welcome-actions { display: grid; gap: 10px; width: min(280px, 80vw); margin-top: 10px; }
+.welcome-actions button { padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); font-size: 14px; letter-spacing: .08em; }
+.welcome-actions .welcome-google { border-color: var(--glow); color: var(--accent); box-shadow: 0 0 26px -10px var(--glow); }
+.welcome-actions button:hover:not(:disabled) { background: var(--panel); }
+.welcome-actions button:disabled { opacity: .6; cursor: default; }
+.welcome-error { margin: 0; color: #f0b4b4; font-size: 13px; max-width: 340px; }
+.welcome-note { margin: 8px 0 0; color: var(--dim); font-size: 11px; line-height: 1.8; max-width: 360px; }
+.icon.sync { font-size: 13px; }
+.icon.sync[aria-disabled="true"] { cursor: default; }
+.icon.sync.sync-needsConnect, .icon.sync.sync-error { color: #f0c27a; border-color: rgba(240, 194, 122, .5); }
+.sync-warning { position: fixed; z-index: 21; top: 0; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; background: #2b2412; color: #f0dcb4; text-align: center; padding: 6px 12px; font-size: 13px; }
+.sync-warning button { border-radius: 999px; border: 1px solid rgba(240, 194, 122, .6); background: transparent; padding: 2px 12px; color: #f8dca8; }
+.panel-foot .account .account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; color: var(--text); }

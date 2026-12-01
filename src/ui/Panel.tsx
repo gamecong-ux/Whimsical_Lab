@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { TITLE_MAX, type Action, type Data, type Task } from '../domain/tasks';
+import type { Account } from '../cloud/google';
 
 interface Props {
   data: Data;
   dispatch: (a: Action) => void;
   onClose: () => void;
   onResetLayout: () => void;
+  /** Google でログイン中ならそのアカウント。ゲストなら null。 */
+  account: Account | null;
+  googleReady: boolean;
+  onSignIn: () => void;
+  onSignOut: () => void;
 }
 
-export function Panel({ data, dispatch, onClose, onResetLayout }: Props) {
+export function Panel({ data, dispatch, onClose, onResetLayout, account, googleReady, onSignIn, onSignOut }: Props) {
   const [tab, setTab] = useState<'all' | 'archive'>('all');
   const panel = useRef<HTMLElement>(null);
   const archived = data.tasks.filter((t) => t.archivedAt !== null).sort((a, b) => b.archivedAt! - a.archivedAt!);
@@ -89,6 +95,21 @@ export function Panel({ data, dispatch, onClose, onResetLayout }: Props) {
           <div className="foot-row">
             MUST・MAYBE・＋ の位置
             <button className="reset-layout" onClick={onResetLayout}>元に戻す</button>
+          </div>
+          <div className="foot-row account">
+            {account ? (
+              <>
+                <span className="account-name" title={account.email}>{account.email}</span>
+                <button className="reset-layout" onClick={() => window.confirm('ログアウトしますか？この端末に保存されたデータは残り、次にログインしたときにドライブと同期されます。') && onSignOut()}>ログアウト</button>
+              </>
+            ) : (
+              <>
+                <span>ゲスト（この端末にだけ保存）</span>
+                {googleReady
+                  ? <button className="reset-layout" onClick={onSignIn}>Google でログイン</button>
+                  : <button className="reset-layout" onClick={onSignOut}>最初の画面へ</button>}
+              </>
+            )}
           </div>
         </footer>
       </aside>

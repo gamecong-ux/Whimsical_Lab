@@ -1,11 +1,14 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { load, peek, save, STORAGE_KEY } from './domain/storage';
-import { reducer, type AppState } from './domain/tasks';
+import { load, peek, save } from './domain/storage';
+import { reducer } from './domain/tasks';
 
-const init = (): AppState => reducer({ data: load(), event: null }, { type: 'dailyCheck', now: Date.now() });
-
-export function useBlackWater() {
-  const [state, dispatch] = useReducer(reducer, undefined, init);
+/**
+ * データ本体。この端末の localStorage（storageKey）に変更のたびに保存する。
+ * ゲストは従来どおりの場所、Google アカウントはアカウントごとの場所（ドライブとの同期は useCloudSync）。
+ */
+export function useBlackWater(storageKey: string) {
+  const [state, dispatch] = useReducer(reducer, undefined, () =>
+    reducer({ data: load(localStorage, storageKey), event: null }, { type: 'dailyCheck', now: Date.now() }));
   const [saveFailed, setSaveFailed] = useState(false);
   const lastSaved = useRef<string | null>(null);
 
@@ -13,17 +16,17 @@ export function useBlackWater() {
     const json = JSON.stringify(state.data);
     if (json === lastSaved.current) return;
     lastSaved.current = json;
-    setSaveFailed(!save(state.data));
-  }, [state.data]);
+    setSaveFailed(!save(state.data, localStorage, storageKey));
+  }, [state.data, storageKey]);
 
   useEffect(() => {
-    const check = () => dispatch({ type: 'dailyCheck', now: Date.now(), stored: peek() ?? undefined });
+    const check = () => dispatch({ type: 'dailyCheck', now: Date.now(), stored: peek(localStorage, storageKey) ?? undefined });
     const id = window.setInterval(check, 60_000);
     const onVisible = () => document.visibilityState === 'visible' && check();
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== STORAGE_KEY || e.newValue === null) return;
+      if (e.key !== storageKey || e.newValue === null) return;
       // Ignore data this version can't read rather than wiping what is on screen.
-      const data = peek();
+      const data = peek(localStorage, storageKey);
       if (!data) return;
       lastSaved.current = JSON.stringify(data);
       dispatch({ type: 'replace', data });
@@ -35,7 +38,7 @@ export function useBlackWater() {
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('storage', onStorage);
     };
-  }, []);
+  }, [storageKey]);
 
   return { state, dispatch, saveFailed };
 }

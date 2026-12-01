@@ -61,9 +61,12 @@ function toFish(v: unknown): FishState {
   };
 }
 
-const backup = (storage: Storage, raw: string) => {
+/** Where a Google account's data is cached on this device (the guest keeps STORAGE_KEY). */
+export const accountKey = (accountId: string) => `${STORAGE_KEY}:google:${accountId}`;
+
+const backup = (storage: Storage, raw: string, key: string) => {
   try {
-    storage.setItem(`${STORAGE_KEY}:backup-${Date.now()}`, raw);
+    storage.setItem(`${key}:backup-${Date.now()}`, raw);
   } catch {
     // Nothing more we can do; the original key is left untouched either way.
   }
@@ -73,33 +76,33 @@ const backup = (storage: Storage, raw: string) => {
  * Used once at startup. Never throws. Unreadable data, or data with records that had
  * to be dropped, is copied to a backup key first so the next save can't lose it.
  */
-export function load(storage: Storage = localStorage): Data {
+export function load(storage: Storage = localStorage, key: string = STORAGE_KEY): Data {
   let raw: string | null = null;
   try {
-    raw = storage.getItem(STORAGE_KEY);
+    raw = storage.getItem(key);
     if (raw === null) return initialData();
     const data = parse(raw);
-    if (data.tasks.length < (JSON.parse(raw) as { tasks: unknown[] }).tasks.length) backup(storage, raw);
+    if (data.tasks.length < (JSON.parse(raw) as { tasks: unknown[] }).tasks.length) backup(storage, raw, key);
     return data;
   } catch {
-    if (raw !== null) backup(storage, raw);
+    if (raw !== null) backup(storage, raw, key);
     return initialData();
   }
 }
 
 /** For syncing while running: null when there is nothing usable, with no side effects. */
-export function peek(storage: Storage = localStorage): Data | null {
+export function peek(storage: Storage = localStorage, key: string = STORAGE_KEY): Data | null {
   try {
-    const raw = storage.getItem(STORAGE_KEY);
+    const raw = storage.getItem(key);
     return raw === null ? null : parse(raw);
   } catch {
     return null;
   }
 }
 
-export function save(data: Data, storage: Storage = localStorage): boolean {
+export function save(data: Data, storage: Storage = localStorage, key: string = STORAGE_KEY): boolean {
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(data));
+    storage.setItem(key, JSON.stringify(data));
     return true;
   } catch {
     return false;
