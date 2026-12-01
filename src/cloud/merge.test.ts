@@ -3,7 +3,7 @@ import { mergeData } from './merge';
 import { initialData, type Task } from '../domain/tasks';
 
 const task = (id: string, updatedAt: number, title = id): Task => ({
-  id, title, note: '', bucket: 'inbox', order: 0, createdAt: 1, updatedAt, archivedAt: null,
+  id, title, note: '', bucket: 'inbox', order: 0, createdAt: 1, updatedAt, archivedAt: null, focus: false,
 });
 
 describe('mergeData', () => {

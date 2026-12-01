@@ -38,6 +38,18 @@ describe('add / edit', () => {
   });
 });
 
+describe('focus mark', () => {
+  it('starts off, toggles, and survives a save and load', () => {
+    const on = run([add('a'), { type: 'focus', id: 'a', on: true, now: NOV2_10 }]);
+    expect(run([add('a')]).data.tasks[0].focus).toBe(false);
+    expect(on.data.tasks[0].focus).toBe(true);
+    expect(run([{ type: 'focus', id: 'a', on: false, now: NOV2_10 }], on).data.tasks[0].focus).toBe(false);
+    const mem = new MemoryStorage();
+    save(on.data, mem);
+    expect(load(mem).tasks[0].focus).toBe(true);
+  });
+});
+
 describe('classification', () => {
   it('moves tasks between inbox, TODAY and LATER, appending to the end', () => {
     const s = run([add('a'), add('b'), move('b', 'today'), move('a', 'today'), move('b', 'later')]);

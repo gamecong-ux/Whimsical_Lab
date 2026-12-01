@@ -19,6 +19,7 @@ function toTask(v: unknown): Task | null {
     createdAt: typeof t.createdAt === 'number' ? t.createdAt : now,
     updatedAt: typeof t.updatedAt === 'number' ? t.updatedAt : now,
     archivedAt: typeof t.archivedAt === 'number' ? t.archivedAt : null,
+    focus: t.focus === true,
   };
 }
 

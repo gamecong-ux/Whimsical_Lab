@@ -126,6 +126,18 @@ button { cursor: pointer; }
 .card:hover .card-done, .card:focus-within .card-done, .card:focus .card-done { opacity: 1; }
 .card-done:hover { color: var(--accent); border-color: var(--accent); }
 @media (hover: none) { .card-done { opacity: .6; } }
+/* Orange dot inside the top-right corner (inside, so piled cards do not hide it): tasks that need real concentration. Off = a faint ring on hover. */
+.card-focus {
+  position: absolute; top: 1px; right: 1px; width: 14px; height: 14px; padding: 0;
+  border: none; background: none; cursor: pointer;
+}
+.card-focus::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%;
+  border: 1px solid rgba(232, 140, 70, .55); opacity: 0; transition: opacity .2s, background .2s;
+}
+.card:hover .card-focus::after, .card:focus-within .card-focus::after, .card:focus .card-focus::after { opacity: 1; }
+.card-focus.on::after { opacity: 1; background: #e88c46; border-color: #e88c46; box-shadow: 0 0 6px rgba(232, 140, 70, .45); }
+@media (hover: none) { .card-focus:not(.on)::after { opacity: .5; } }
 
 .card-editor { display: flex; flex-direction: column; gap: 6px; min-width: 220px; cursor: auto; }
 .card-editor input, .card-editor textarea {

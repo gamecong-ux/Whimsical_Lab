@@ -189,6 +189,7 @@ export default function App({ storageKey, session, cloud, googleReady, onSignIn,
               task={t}
               onEdit={(title, note) => dispatch({ type: 'edit', id: t.id, title, note, now: Date.now() })}
               onArchive={(rect) => archive(t, rect)}
+              onFocus={(on) => dispatch({ type: 'focus', id: t.id, on, now: Date.now() })}
             />
           ))}
         </div>

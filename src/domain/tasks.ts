@@ -12,6 +12,8 @@ export interface Task {
   createdAt: number;
   updatedAt: number;
   archivedAt: number | null;
+  /** Marked as needing real concentration (the orange dot). */
+  focus: boolean;
 }
 
 export interface Settings {
@@ -61,6 +63,7 @@ export type Action =
   | { type: 'add'; title: string; now: number; id: string }
   | { type: 'edit'; id: string; title: string; note: string; now: number }
   | { type: 'move'; id: string; bucket: Bucket; now: number }
+  | { type: 'focus'; id: string; on: boolean; now: number }
   | { type: 'archive'; id: string; now: number }
   | { type: 'restore'; id: string; now: number }
   | { type: 'remove'; id: string }
@@ -113,6 +116,7 @@ export function reducer(state: AppState, action: Action): AppState {
         createdAt: action.now,
         updatedAt: action.now,
         archivedAt: null,
+        focus: false,
       };
       return set({ ...data, tasks: [...data.tasks, task] });
     }
@@ -132,6 +136,11 @@ export function reducer(state: AppState, action: Action): AppState {
         ...data,
         tasks: update(data.tasks, action.id, (t) => ({ ...t, bucket: action.bucket, order, updatedAt: action.now })),
       });
+    }
+    case 'focus': {
+      const task = data.tasks.find((t) => t.id === action.id);
+      if (!task || task.focus === action.on) return state;
+      return set({ ...data, tasks: update(data.tasks, action.id, (t) => ({ ...t, focus: action.on, updatedAt: action.now })) });
     }
     case 'archive': {
       const task = data.tasks.find((t) => t.id === action.id);

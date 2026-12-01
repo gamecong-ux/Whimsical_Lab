@@ -5,9 +5,10 @@ interface Props {
   task: Task;
   onEdit: (title: string, note: string) => void;
   onArchive: (rect: DOMRect) => void;
+  onFocus: (on: boolean) => void;
 }
 
-export function TaskCard({ task, onEdit, onArchive }: Props) {
+export function TaskCard({ task, onEdit, onArchive, onFocus }: Props) {
   const [editing, setEditing] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
@@ -34,6 +35,15 @@ export function TaskCard({ task, onEdit, onArchive }: Props) {
         />
       ) : (
         <>
+          <button
+            className={`card-focus${task.focus ? ' on' : ''}`}
+            aria-label="集中が必要"
+            aria-pressed={task.focus}
+            onPointerDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            onDoubleClick={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); onFocus(!task.focus); }}
+          />
           <span className="card-title">{task.title}</span>
           {task.note && <span className="card-note-dot" title={task.note} aria-label="メモあり" />}
           <button
