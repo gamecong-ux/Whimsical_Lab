@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [black-water, carnegies-beard]
+        app: [black-water, carnegies-beard, verb-box]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
