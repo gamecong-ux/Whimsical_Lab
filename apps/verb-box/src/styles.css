@@ -103,6 +103,11 @@ body::after {
 .lead-box { flex: 1; min-width: 220px; display: flex; flex-direction: column; }
 .lead-box p { margin: 0; padding: 10px 12px; font-size: 14px; letter-spacing: .06em; line-height: 1.6; }
 .head-bar .btn-block { align-self: stretch; }
+/* Debug-only controls and marks: dashed outline so they never look like part of the real UI. */
+.btn-block.debug { border-style: dashed; color: var(--dim); }
+.btn-block.debug[aria-pressed="true"] { color: var(--w-ink); background: var(--w-face); }
+.verb.on.dev { outline: 2px dashed rgba(228, 228, 224, 0.7); outline-offset: 2px; }
+.empty { margin: 18px 0 0; padding: 14px; font-size: 14px; letter-spacing: .06em; color: var(--dim); }
 
 .group { margin-top: 18px; }
 .group-title { margin: 0; }

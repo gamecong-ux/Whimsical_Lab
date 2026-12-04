@@ -74,3 +74,19 @@ export function offscreen(w: number, h: number, dpr: number) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { cv, g };
 }
+
+/** A UI-style block: flat face, light top-left edge, dark bottom-right edge, dark outline. */
+export function drawBlock(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, tone: 'white' | 'dark' = 'white', bevel = 3) {
+  const [face, hi, lo] = tone === 'white' ? ['#e8e8e4', '#ffffff', '#b4b4b0'] : ['#3a3a3d', '#505054', '#232325'];
+  g.fillStyle = '#141416';
+  g.fillRect(x, y, w, h);
+  const b = Math.min(bevel, w / 4, h / 4);
+  g.fillStyle = face;
+  g.fillRect(x + 2, y + 2, w - 4, h - 4);
+  g.fillStyle = hi;
+  g.fillRect(x + 2, y + 2, w - 4, b);
+  g.fillRect(x + 2, y + 2, b, h - 4);
+  g.fillStyle = lo;
+  g.fillRect(x + 2, y + h - 2 - b, w - 4, b);
+  g.fillRect(x + w - 2 - b, y + 2, b, h - 4);
+}

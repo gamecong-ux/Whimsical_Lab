@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TOYS } from './index';
+import { IN_DEV, TOYS } from './index';
 import { VERB_BY_ID } from '../data/verbs';
 import { Sound } from '../engine/sound';
 import type { Ctx, Pointer } from '../engine/types';
@@ -7,6 +7,10 @@ import type { Ctx, Pointer } from '../engine/types';
 describe('toys', () => {
   it('every toy belongs to a verb in the list', () => {
     for (const id of Object.keys(TOYS)) expect(VERB_BY_ID.has(id), id).toBe(true);
+  });
+
+  it('every toy marked as in development exists', () => {
+    for (const id of IN_DEV) expect(TOYS[id], id).toBeDefined();
   });
 
   it('every hint ends with its verb ("たたいて割る", "つかんで伸ばす")', () => {
