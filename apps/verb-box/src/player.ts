@@ -18,6 +18,14 @@ export interface PlayNav {
   next: Verb;
 }
 
+const WHEEL_STEP = 60; // how much scrolling (px) moves to the next toy
+const WHEEL_COOLDOWN_MS = 450; // pause after a switch
+const WHEEL_IDLE_MS = 250; // scrolling stopped this long: start counting again
+// Kept outside the play screen, because each switch builds a new one and the pause must carry over.
+let wheelAcc = 0;
+let wheelLast = 0;
+let wheelLock = 0;
+
 export function showPlay(root: HTMLElement, verb: Verb, def: ToyDef, nav: PlayNav): () => void {
   root.replaceChildren();
   const stage = el('div', 'stage');
@@ -135,6 +143,24 @@ export function showPlay(root: HTMLElement, verb: Verb, def: ToyDef, nav: PlayNa
   });
   resetBtn.addEventListener('click', reset);
 
+  // Mouse wheel: down = next toy, up = previous. Small scrolls add up, and after a switch there is a
+  // short pause so one flick of a trackpad doesn't skip several toys.
+  const onWheel = (e: WheelEvent) => {
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) return;
+    if (now - wheelLast > WHEEL_IDLE_MS) wheelAcc = 0;
+    wheelLast = now;
+    wheelAcc += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    if (Math.abs(wheelAcc) < WHEEL_STEP) return;
+    const to = wheelAcc > 0 ? nav.next : nav.prev;
+    wheelAcc = 0;
+    wheelLock = now + WHEEL_COOLDOWN_MS;
+    location.hash = `#/${encodeURIComponent(to.id)}`;
+  };
+  window.addEventListener('wheel', onWheel, { passive: false });
+
   const ro = new ResizeObserver(() => {
     measure();
     toy.resize?.(ctx);
@@ -167,5 +193,6 @@ export function showPlay(root: HTMLElement, verb: Verb, def: ToyDef, nav: PlayNa
   return () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
+    window.removeEventListener('wheel', onWheel);
   };
 }

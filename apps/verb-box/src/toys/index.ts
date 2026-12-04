@@ -48,6 +48,22 @@ import { tataku } from './tataku';
 import { kudaku } from './kudaku';
 import { shiboru } from './shiboru';
 import { tokeru } from './tokeru';
+import { oyogu } from './oyogu';
+import { tadayou } from './tadayou';
+import { hineru } from './hineru';
+import { hiraku } from './hiraku';
+import { hirogeru } from './hirogeru';
+import { hasamu } from './hasamu';
+import { mageru } from './mageru';
+import { nuku } from './nuku';
+import { kiru } from './kiru';
+import { egaku } from './egaku';
+import { tarasu } from './tarasu';
+import { moeru } from './moeru';
+import { sodatsu } from './sodatsu';
+import { fukitobasu } from './fukitobasu';
+import { hikiyoseru } from './hikiyoseru';
+import { anaakeru } from './anaakeru';
 
 export const TOYS: Record<string, ToyDef> = {
   跳ぶ: tobu,
@@ -66,7 +82,7 @@ export const TOYS: Record<string, ToyDef> = {
   割る: waru,
   掘る: horu,
   照らす: terasu,
-  // 2nd batch (in development)
+  // 2nd batch
   転がる: korogaru,
   引く: hiku,
   落とす: otosu,
@@ -83,7 +99,7 @@ export const TOYS: Record<string, ToyDef> = {
   注ぐ: sosogu,
   混ぜる: mazeru,
   凍る: kooru,
-  // 3rd batch (in development)
+  // 3rd batch
   滑る: suberu,
   浮かせる: ukaseru,
   沈める: shizumeru,
@@ -100,15 +116,27 @@ export const TOYS: Record<string, ToyDef> = {
   砕く: kudaku,
   絞る: shiboru,
   溶ける: tokeru,
+  // 4th batch
+  泳ぐ: oyogu,
+  漂う: tadayou,
+  ひねる: hineru,
+  開く: hiraku,
+  広げる: hirogeru,
+  挟む: hasamu,
+  曲げる: mageru,
+  抜く: nuku,
+  切る: kiru,
+  描く: egaku,
+  垂らす: tarasu,
+  燃える: moeru,
+  育つ: sodatsu,
+  吹き飛ばす: fukitobasu,
+  引き寄せる: hikiyoseru,
+  穴を開ける: anaakeru,
 };
 
 /**
  * Toys still being worked on (verb ids). They are hidden from the public list and only show in
  * debug mode (local dev server, or the page opened with ?debug). Remove an id once it is approved.
  */
-export const IN_DEV = new Set<string>([
-  '転がる', '引く', '落とす', '振る', '弾ませる', '震わせる', '折る', '潰す',
-  '剥がす', '投げる', '集める', '巻き取る', '積む', '注ぐ', '混ぜる', '凍る',
-  '滑る', '浮かせる', '沈める', '裏返す', 'はためく', '畳む', 'くすぐる', '突く',
-  '握る', '散らす', '釣る', 'すくう', '叩く', '砕く', '絞る', '溶ける',
-]);
+export const IN_DEV = new Set<string>([]);
