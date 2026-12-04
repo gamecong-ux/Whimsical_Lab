@@ -7,7 +7,7 @@ const works = [
   { name: '画像評価帳', nameEn: 'I like it', description: '気に入った画像を集めて、見比べて、残すための小さな道具。', url: 'https://i-like-it-dul.pages.dev/', symbol: '♡', color: '#f3b4c7', image: 'previews/i-like-it.png', icon: 'previews/i-like-it-icon.svg' },
   { name: '黒水', nameEn: 'BLACK WATER', description: '黒い水槽を眺めながら、今日やることを整える。魚は少しずつ育つ。', url: 'https://black-water-2gb.pages.dev/', symbol: 'fish', color: '#8fd3d6', image: 'previews/black-water.png', icon: 'previews/black-water-icon.svg' },
   { name: '分解樹', nameEn: "Carnegie's beard", description: '大きな悩みは、枝分かれした小さな問題。', url: 'https://carnegies-beard.pages.dev/', symbol: 'tree', color: '#d9c9a8', image: 'previews/carnegies-beard.png', icon: 'previews/carnegies-beard-icon.svg' },
-  { name: 'アプリ 03', description: '新しい作品を準備中です。', url: '', symbol: '♫', color: '#c2b0fa' },
+  { name: '動詞玩具', nameEn: 'Verb Box', description: '動詞をひとつ選んで、さわって遊ぶ小さなおもちゃ箱。', url: 'https://verb-box.pages.dev/', symbol: 'box', color: '#e4e4e0', image: 'previews/verb-box.png', icon: 'previews/verb-box-icon.svg' },
   { name: 'アプリ 04', description: '新しい作品を準備中です。', url: '', symbol: '☀', color: '#e9ca82' },
   { name: 'アプリ 05', description: '新しい作品を準備中です。', url: '', symbol: '✿', color: '#a8d8bc' },
   { name: 'アプリ 06', description: '新しい作品を準備中です。', url: '', symbol: '☁', color: '#a9cad9' },
@@ -40,6 +40,8 @@ let selected = -1;
 const SYMBOL_SVGS = {
   // 2本の弧が尾で交差する、線だけの魚（黒水）
   fish: '<svg class="dial-svg" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 12C12 2.5 27 1 44 20.5"/><path d="M3 12C12 21.5 27 23 44 3.5"/></svg>',
+  // ふたの開いた箱と、跳ね出す四角いブロック（動詞玩具）
+  box: '<svg class="dial-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 16h22v11H5z"/><path d="M5 16l6-6"/><rect x="16" y="3" width="9" height="9" transform="rotate(14 20.5 7.5)" fill="currentColor"/></svg>',
   tree: '<svg class="dial-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5v8M16 13l-8 7M16 13l8 7M8 20v7M24 20l-3.5 7M24 20l3.5 7"/><circle cx="16" cy="5" r="2.6" fill="currentColor"/></svg>',
 };
 const buttons = works.map((entry, index) => {
