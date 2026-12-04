@@ -3,6 +3,11 @@
 import type { ToyDef } from '../engine/types';
 import { COLORS, TAU, clamp, rgba } from '../engine/lib';
 
+// The handle turns the spool through a gear: one turn of the handle winds only this much of one spool turn,
+// so it takes many turns to lift the weight all the way.
+const GEAR = 0.2;
+const UNWIND = 20; // how fast the weight pulls it back out
+
 export const makitoru: ToyDef = {
   hint: '回して巻き取る',
   create(c) {
@@ -23,11 +28,11 @@ export const makitoru: ToyDef = {
       // Positive = clockwise = winding up.
       const r = spoolR();
       const before = wound;
-      wound = clamp(wound + da * r, 0, maxLen() - minLen());
-      const real = (wound - before) / r;
+      wound = clamp(wound + da * r * GEAR, 0, maxLen() - minLen());
+      const real = (wound - before) / (r * GEAR);
       angle += real;
       clickAcc += Math.abs(real);
-      if (clickAcc > 0.35) {
+      if (clickAcc > 0.5) {
         clickAcc = 0;
         const k = wound / (maxLen() - minLen());
         c.sound.noise({ freq: 2500 + k * 2000, q: 6, dur: 0.025, vol: 0.08, type: 'bandpass', attack: 0.001 });
@@ -56,7 +61,7 @@ export const makitoru: ToyDef = {
       update(dt) {
         if (!held && wound > 0) {
           // The weight unwinds it, slowly, held back by friction.
-          omega += (-6 - omega * 2.5) * dt;
+          omega += (-UNWIND - omega * 2.5) * dt;
           turn(omega * dt);
           if (wound <= 0) omega = 0;
         }

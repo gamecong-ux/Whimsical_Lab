@@ -4,7 +4,11 @@ import type { ToyDef } from '../engine/types';
 import { TAU, clamp, damp, easeOut, rgba } from '../engine/lib';
 import { clipHalfPlane, reflect, type Vec } from '../engine/geom';
 
-const PEEL_OFF = 0.62; // how far along the diagonal you must peel before it comes off
+// How far the grabbed corner must travel along the diagonal (1 = to the opposite corner) before it comes off.
+// The fold sits halfway between, so 2 would be peeled completely; 1.8 leaves only a sliver stuck.
+const PEEL_OFF = 1.8;
+const GAIN = 1.8; // the corner moves this much faster than your finger, so a full peel fits on screen
+const LIFT_SQUEEZE = 0.55; // how long the lifted flap looks (1 = lying flat)
 
 export const hagasu: ToyDef = {
   hint: '角をつかんで剥がす',
@@ -90,13 +94,13 @@ export const hagasu: ToyDef = {
           C = best;
           P = { ...best };
         }
-        start = { x: p.x - (P.x - C.x), y: p.y - (P.y - C.y) };
+        start = { x: p.x - (P.x - C.x) / GAIN, y: p.y - (P.y - C.y) / GAIN };
         held = true;
         back = false;
       },
       move(p) {
         if (!held || !C) return;
-        const np = { x: C.x + (p.x - start.x), y: C.y + (p.y - start.y) };
+        const np = { x: C.x + (p.x - start.x) * GAIN, y: C.y + (p.y - start.y) * GAIN };
         moved += Math.hypot(np.x - P.x, np.y - P.y);
         P = np;
         if (moved > c.s * 0.012 && c.sound.throttle('hagasu-peel', 45)) {
@@ -105,9 +109,9 @@ export const hagasu: ToyDef = {
         }
         if (progress() > PEEL_OFF) {
           held = false;
-          falling = { t: 0, vx: (P.x - C.x) * 0.8, vr: P.x > C.x ? 2 : -2 };
-          c.sound.noise({ freq: 2500, q: 1, dur: 0.18, vol: 0.12, type: 'bandpass', attack: 0.002 });
-          c.sound.tone({ freq: 520, to: 780, dur: 0.12, vol: 0.05, type: 'triangle' });
+          falling = { t: 0, vx: (P.x - C.x) * 0.4, vr: P.x > C.x ? 2 : -2 };
+          // coming off: just a soft, airy release instead of a sharp snap
+          c.sound.noise({ freq: 900, to: 500, q: 0.7, dur: 0.35, vol: 0.035, type: 'lowpass', attack: 0.06 });
         }
       },
       up() {
@@ -177,7 +181,12 @@ export const hagasu: ToyDef = {
         const M = { x: (C.x + P.x) / 2, y: (C.y + P.y) / 2 };
         const poly = corners();
         const stuck = clipHalfPlane(poly, M, n, 1);
-        const flap = clipHalfPlane(poly, M, n, -1).map((q) => reflect(q, M, n));
+        // The peeled part is lifted toward you, so it looks shorter than it is: squeeze it toward the fold line.
+        const flap = clipHalfPlane(poly, M, n, -1).map((q) => {
+          const r = reflect(q, M, n);
+          const d = (r.x - M.x) * n.x + (r.y - M.y) * n.y;
+          return { x: r.x - n.x * d * (1 - LIFT_SQUEEZE), y: r.y - n.y * d * (1 - LIFT_SQUEEZE) };
+        });
         const path = (pts: Vec[]) => {
           g.beginPath();
           pts.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
@@ -197,7 +206,7 @@ export const hagasu: ToyDef = {
           g.shadowBlur = 14;
           g.shadowOffsetY = 4;
           path(flap);
-          const gr = g.createLinearGradient(M.x, M.y, M.x - n.x * len * 0.5, M.y - n.y * len * 0.5);
+          const gr = g.createLinearGradient(M.x, M.y, M.x + n.x * len * 0.5 * LIFT_SQUEEZE, M.y + n.y * len * 0.5 * LIFT_SQUEEZE);
           gr.addColorStop(0, '#9a9a96');
           gr.addColorStop(1, '#c8c8c4');
           g.fillStyle = gr;

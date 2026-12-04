@@ -32,6 +32,22 @@ import { tsumu } from './tsumu';
 import { sosogu } from './sosogu';
 import { mazeru } from './mazeru';
 import { kooru } from './kooru';
+import { suberu } from './suberu';
+import { ukaseru } from './ukaseru';
+import { shizumeru } from './shizumeru';
+import { uragaesu } from './uragaesu';
+import { hatameku } from './hatameku';
+import { tatamu } from './tatamu';
+import { kusuguru } from './kusuguru';
+import { tsuku } from './tsuku';
+import { nigiru } from './nigiru';
+import { chirasu } from './chirasu';
+import { tsuru } from './tsuru';
+import { sukuu } from './sukuu';
+import { tataku } from './tataku';
+import { kudaku } from './kudaku';
+import { shiboru } from './shiboru';
+import { tokeru } from './tokeru';
 
 export const TOYS: Record<string, ToyDef> = {
   跳ぶ: tobu,
@@ -67,6 +83,23 @@ export const TOYS: Record<string, ToyDef> = {
   注ぐ: sosogu,
   混ぜる: mazeru,
   凍る: kooru,
+  // 3rd batch (in development)
+  滑る: suberu,
+  浮かせる: ukaseru,
+  沈める: shizumeru,
+  裏返す: uragaesu,
+  はためく: hatameku,
+  畳む: tatamu,
+  くすぐる: kusuguru,
+  突く: tsuku,
+  握る: nigiru,
+  散らす: chirasu,
+  釣る: tsuru,
+  すくう: sukuu,
+  叩く: tataku,
+  砕く: kudaku,
+  絞る: shiboru,
+  溶ける: tokeru,
 };
 
 /**
@@ -76,4 +109,6 @@ export const TOYS: Record<string, ToyDef> = {
 export const IN_DEV = new Set<string>([
   '転がる', '引く', '落とす', '振る', '弾ませる', '震わせる', '折る', '潰す',
   '剥がす', '投げる', '集める', '巻き取る', '積む', '注ぐ', '混ぜる', '凍る',
+  '滑る', '浮かせる', '沈める', '裏返す', 'はためく', '畳む', 'くすぐる', '突く',
+  '握る', '散らす', '釣る', 'すくう', '叩く', '砕く', '絞る', '溶ける',
 ]);
