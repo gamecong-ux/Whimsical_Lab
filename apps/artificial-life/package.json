@@ -1,0 +1,23 @@
+{
+  "name": "artificial-life",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "league": "node --experimental-strip-types --no-warnings scripts/league.ts",
+    "sweep": "node --experimental-strip-types --no-warnings scripts/sweep.ts",
+    "ecology": "node --experimental-strip-types --no-warnings scripts/ecology.ts",
+    "explore": "node --experimental-strip-types --no-warnings scripts/explore.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
