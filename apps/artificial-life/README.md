@@ -1,6 +1,14 @@
-# 人工生命の繁殖競争（仮称・試作）
+# 人工生命（仮称・試作）
 
-細胞を組み合わせて人工生物を設計し、2チームを同じ世界で繁殖競争させる実験環境。
+生命を設計し、自らのDNAを世界に繁栄させるゲームの試作。画面は2つある。
+
+| 画面 | アドレス | 内容 |
+| --- | --- | --- |
+| **生命圏**（ゲームデモ） | http://localhost:5196/ | 植物・草食・肉食・分解者が暮らす広い世界へ、自分で設計した生命を放して見守る。[ルール](docs/rules-life.md)・[報告書](docs/report-07.md) |
+| 実験室 | http://localhost:5196/lab.html | 2チームを同じ世界で繁殖競争させる、これまでの実験環境（Ver.1〜4、実験A〜I） |
+
+2つはルールも保存データも別。実験室の設計は、生命圏の設計画面から写して使える。
+
 「少数の共通ルールと細胞の配置だけで、異なる生存戦略が生まれるか」を確かめるためのもの。
 
 ## 起動（PC のブラウザ）
@@ -10,10 +18,11 @@ npm install
 npm run dev
 ```
 
-http://localhost:5196 を開く。
+http://localhost:5196/ を開く。
 
 | コマンド | 内容 |
 | --- | --- |
+| `npm run life -- --world showcase --seeds 7,8 --steps 6000 --every 1000 sun=0.2` | 生命圏を画面なしで進め、DNAごとの個体数を出す。`--detail` で死因・獲得量・エネルギー収支も出す |
 | `npm test` | 自動テスト |
 | `npm run typecheck`／`npm run build` | 型チェック／ビルド |
 | `npm run league -- --rule v3 --seeds 10 foodEnergy=3` | 描画なしの総当たり戦（両側入れ替え）。`--rule` は `v1`〜`v4` と実験用の `a`〜`i`・`hi`（`ab` は `v2` の旧名）、`設定名=値` で上書き、`--from` で開始シード、`--all` で第2回の6種、`--v3` で第3回の4種、`--f` で実験Fの3種、`--g` で実験Gの1種を追加、`--extra` でファイルの設計を追加、`--sides` でA・B別の表、`--spec` は仕様書の仮値、`--brief` は集計だけ |
@@ -26,7 +35,10 @@ http://localhost:5196 を開く。
 
 | 変えたいもの | 場所 |
 | --- | --- |
-| ルールの版 | `src/sim/presets.ts`（下の「ルールの版を足すとき」を守る） |
+| 生命圏の細胞・設定・サンプル・世界 | `src/life/` の `cells.ts`・`params.ts`・`samples.ts`・`scenarios.ts` |
+| 生命圏の法則／画面 | `src/life/world.ts`／`src/life-ui/` |
+| （以下は実験室）ルールの版 | `src/sim/presets.ts`（下の「ルールの版を足すとき」を守る） |
+| ルールの系統 | `src/sim/lineages.ts` |
 | 数値 | `src/sim/params.ts`（1行足すと設定画面にも出る） |
 | ルール | `src/sim/rules/`（維持・捕食・移動・繁殖・餌で1ファイルずつ） |
 | 負けた理由の判定 | `src/sim/review.ts` |
@@ -36,6 +48,15 @@ http://localhost:5196 を開く。
 | 画面 | `src/ui/`、`src/main.ts` |
 
 乱数は `World.rng` だけを使う（`Math.random` を使うと、同じシードで同じ結果にならなくなる）。
+
+## ルールの系統と版
+
+- **系統**は、食べる細胞の種類が同じルールのまとまり。今は「基本」（口1種類）と「生態系」（採餌と捕食に分離）の2つ。
+- 数値や動きの変更は、同じ系統の中で**版**を進める。設計を作り直さないと使えなくなる変更のときだけ、系統を足す。防御のように「足すだけ」の細胞では系統を分けない。
+- 版の番号は系統をまたいで通しにする。Ver.5が生態系から出ても、名前はVer.5。
+- 系統は `splitMouth` から決まる（`lineageOf`）。`splitMouth` は設定画面に出さない。片方の系統だけで意味を持つ設定には、`params.ts` で `only` を付ける。
+- 設計・設定・ルールは系統ごとに保存する。開いている系統は従来と同じ場所、ほかの系統は `shelf` に入る。分ける前の保存データにルールと合わない設計があれば、初回の読み込みで合う系統へ移す。
+- 役目を終えた実験は `presets.ts` の `PAST` に入れると、一覧でふだん隠れる。消しはしない。
 
 ## ルールの版を足すとき
 
@@ -113,4 +134,4 @@ http://localhost:5196 を開く。
 - 狩猟型がほぼ一強。無作為な設計400体のうち、強豪2種に再試合でも通用したのは1体だけ（狩猟型に33%、全方位型に92%）。
 - 運動細胞を増やしても速さは変わらない（1ステップ1マスの規則のため）。
 
-第5回（実験H・I）のまとめは [docs/report-05.md](docs/report-05.md)、第4回（実験F・G）は [docs/report-04.md](docs/report-04.md)、第3回の計測は [docs/report-03.md](docs/report-03.md)、第2回は [docs/report-02.md](docs/report-02.md)、第1回の詳細は [docs/report.md](docs/report.md) にある。
+第9回（感覚と生殖は体の外側へ）のまとめは [docs/report-09.md](docs/report-09.md)、第8回（ルールの案内と餓死の見通し）は [docs/report-08.md](docs/report-08.md)、第7回（生命圏）は [docs/report-07.md](docs/report-07.md)、第6回（系統分け）は [docs/report-06.md](docs/report-06.md)、第5回（実験H・I）は [docs/report-05.md](docs/report-05.md)、第4回（実験F・G）は [docs/report-04.md](docs/report-04.md)、第3回の計測は [docs/report-03.md](docs/report-03.md)、第2回は [docs/report-02.md](docs/report-02.md)、第1回の詳細は [docs/report.md](docs/report.md) にある。

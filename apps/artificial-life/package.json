@@ -12,6 +12,7 @@
     "league": "node --experimental-strip-types --no-warnings scripts/league.ts",
     "sweep": "node --experimental-strip-types --no-warnings scripts/sweep.ts",
     "ecology": "node --experimental-strip-types --no-warnings scripts/ecology.ts",
+    "life": "node --experimental-strip-types --no-warnings scripts/life.ts",
     "explore": "node --experimental-strip-types --no-warnings scripts/explore.ts"
   },
   "devDependencies": {

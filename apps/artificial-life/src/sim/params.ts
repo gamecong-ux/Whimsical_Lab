@@ -1,3 +1,5 @@
+import type { LineageId } from './lineages.ts';
+
 /**
  * 調整できる値はここだけに置く。PARAM_SPECS に1行足せば、設定画面にも自動で出る。
  * spec は仕様書の仮値、initial は起動直後の値。
@@ -16,15 +18,19 @@ export interface ParamSpec {
   step: number;
   /** 数値ではなく選択肢で選ぶ設定。値は並び順の番号。 */
   options?: readonly string[];
+  /** この系統だけで意味を持つ設定。ほかの系統の設定画面には出さない。 */
+  only?: LineageId;
+  /** 系統を決める設定。設定画面には出さず、系統の選択で変える。 */
+  fixed?: true;
 }
 
 const define = <K extends string>(list: (Omit<ParamSpec, 'key'> & { key: K })[]) => list;
 
 export const PARAM_SPECS = define([
   { key: 'upkeepPerCell', group: 'エネルギー', label: '維持コスト／細胞', spec: 0.05, initial: 0.05, min: 0, max: 1, step: 0.005 },
-  { key: 'mouthUpkeepFactor', group: 'エネルギー', label: '捕食細胞の維持コスト倍率', spec: 1, initial: 1, min: 0, max: 20, step: 0.25 },
-  { key: 'grazeUpkeepFactor', group: 'エネルギー', label: '採餌細胞の維持コスト倍率', spec: 2.5, initial: 2.5, min: 0, max: 20, step: 0.25 },
-  { key: 'fangUpkeepFactor', group: 'エネルギー', label: '捕食細胞（分離後）の維持コスト倍率', spec: 2.5, initial: 2.5, min: 0, max: 20, step: 0.25 },
+  { key: 'mouthUpkeepFactor', group: 'エネルギー', label: '捕食細胞の維持コスト倍率', spec: 1, initial: 1, min: 0, max: 20, step: 0.25, only: 'basic' },
+  { key: 'grazeUpkeepFactor', group: 'エネルギー', label: '採餌細胞の維持コスト倍率', spec: 2.5, initial: 2.5, min: 0, max: 20, step: 0.25, only: 'ecology' },
+  { key: 'fangUpkeepFactor', group: 'エネルギー', label: '捕食細胞の維持コスト倍率', spec: 2.5, initial: 2.5, min: 0, max: 20, step: 0.25, only: 'ecology' },
   { key: 'guardUpkeepFactor', group: 'エネルギー', label: '防御細胞の維持コスト倍率', spec: 1, initial: 1, min: 0, max: 20, step: 0.25 },
   { key: 'capacityPerCell', group: 'エネルギー', label: '容量／細胞', spec: 5, initial: 5, min: 0.5, max: 50, step: 0.5 },
   { key: 'foodEnergy', group: 'エネルギー', label: '餌1個の獲得量', spec: 2, initial: 4, min: 0, max: 50, step: 0.5 },
@@ -38,7 +44,7 @@ export const PARAM_SPECS = define([
   { key: 'unlimitedSpeed', group: '移動', label: '速度の上限', spec: 0, initial: 0, min: 0, max: 1, step: 1, options: ['100%（1マス）まで', 'なし'] },
   { key: 'moveCostPerCell', group: '移動', label: '移動コスト／細胞・マス', spec: 0, initial: 0, min: 0, max: 1, step: 0.005 },
   { key: 'turnChance', group: '移動', label: '自発的に回る確率', spec: 0.05, initial: 0.05, min: 0, max: 1, step: 0.01 },
-  { key: 'splitMouth', group: '細胞の種類', label: '餌と敵の食べ方', spec: 0, initial: 0, min: 0, max: 1, step: 1, options: ['1つの口で両方', '採餌と捕食に分ける'] },
+  { key: 'splitMouth', group: '細胞の種類', label: '餌と敵の食べ方', spec: 0, initial: 0, min: 0, max: 1, step: 1, options: ['1つの口で両方', '採餌と捕食に分ける'], fixed: true },
   { key: 'guardHits', group: '細胞の種類', label: '防御細胞の耐久値（0は使わない）', spec: 0, initial: 0, min: 0, max: 20, step: 1 },
   { key: 'digestSteps', group: '捕食', label: '消化時間（ステップ）', spec: 0, initial: 0, min: 0, max: 100, step: 1 },
   { key: 'omniMouth', group: '捕食・生殖の向き', label: '捕食の向き', spec: 0, initial: 0, min: 0, max: 1, step: 1, options: ['矢印の1方向', '上下左右'] },

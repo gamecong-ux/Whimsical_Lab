@@ -70,7 +70,10 @@ button[aria-pressed='true'] { border-color: var(--text); background: #343b45; }
 .summary { white-space: pre-line; font-variant-numeric: tabular-nums; font-size: 12px; }
 /* このルールでは使えない細胞 */
 .square.banned { opacity: 0.45; outline: 2px dashed #ff9a9a; outline-offset: -3px; }
-.convert:empty { display: none; }
+.import { font-size: 12px; }
+.import summary { cursor: pointer; color: var(--muted); }
+.import > :not(summary) { margin-top: 6px; }
+.import > select { width: 100%; }
 .messages { list-style: none; padding: 0; font-size: 12px; display: grid; gap: 2px; }
 .error { color: #ff9a9a; }
 .warning { color: #f0c36a; }
@@ -78,7 +81,7 @@ button[aria-pressed='true'] { border-color: var(--text); background: #343b45; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .controls label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .controls select, .controls input { color: var(--text); }
-.controls input { width: 76px; }
+.controls input:not([type='checkbox']) { width: 76px; }
 .controls .rules { width: 156px; padding-right: 0; }
 .state > :first-child { margin-right: auto; }
 .review { display: grid; gap: 6px; font-size: 13px; }

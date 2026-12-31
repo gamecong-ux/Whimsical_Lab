@@ -291,7 +291,7 @@ describe('保存と復元', () => {
     const old = { designs: [parseDesign(['m^', 'v^', 'g>']), parseDesign(['m<', 'v^', 'gv'])], rule: 'g', seed: 7,
       params: Object.fromEntries(Object.entries(findPreset('g')!.params).filter(([k]) => !/^(splitMouth|guardHits|graze|fang|guardUp)/.test(k))) };
     store(old);
-    expect(loadSettings()).toEqual({ ...old, params: findPreset('g')!.params, kept: [] });
+    expect(loadSettings()).toEqual({ ...old, params: findPreset('g')!.params, kept: [], shelf: {} });
   });
 
   it('壊れた控えは読み飛ばす', () => {

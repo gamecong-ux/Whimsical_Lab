@@ -1,4 +1,5 @@
-import { CELL_SPECS, cellLabel, isUsable, usableSpecs, type CellType } from '../sim/cells.ts';
+import { CELL_SPECS, cellLabel, isEater, isUsable, usableSpecs, type CellType } from '../sim/cells.ts';
+import { findLineage, fitsLineage, LINEAGES, lineageOf } from '../sim/lineages.ts';
 import type { Params } from '../sim/params.ts';
 import { moveCostOf, theoreticalSpeed, thrustPower } from '../sim/rules/movement.ts';
 import { upkeepFactor, upkeepOf } from '../sim/rules/upkeep.ts';
@@ -84,9 +85,10 @@ export function createEditor(options: {
   get: () => DesignCell[];
   set: (cells: DesignCell[]) => void;
   params: () => Readonly<Params>;
-  /** 置きかえる前の設計の控え。両チームで共用する */
-  kept: () => readonly Kept[];
-  keep: (cells: DesignCell[]) => void;
+  /** 以前に取った控え */
+  kept: readonly Kept[];
+  /** ほかの系統で編集中の設計 */
+  others: () => readonly Kept[];
 }): Editor {
   const { team, tool, get } = options;
   const change = (cells: DesignCell[]) => { options.set(cells); refresh(); };
@@ -111,31 +113,66 @@ export function createEditor(options: {
       oncontextmenu: (e) => { e.preventDefault(); remove(x, y); },
     }, h('span', { className: 'arrow' }, '▲'));
   });
-  const keptGroup = h('optgroup', { label: '置きかえる前の設計' });
+  const lineage = () => lineageOf(options.params());
+  const load = (cells: readonly DesignCell[]) => change(cells.map((c) => ({ ...c })));
+  /** 選択肢と、選んだときに読み込む設計。番号で対応させる */
+  type Source = { label: string; items: readonly { label: string; cells: readonly DesignCell[] }[] };
+  const fill = (select: HTMLSelectElement, prompt: string, sources: readonly Source[]) => {
+    const shown = sources.filter((s) => s.items.length);
+    let index = 0;
+    select.replaceChildren(h('option', { value: '' }, prompt), ...shown.map(({ label, items }) =>
+      h('optgroup', { label }, ...items.map((i) => h('option', { value: String(index++) }, i.label)))));
+    return shown.flatMap((s) => s.items.map((i) => i.cells));
+  };
+  const samplesWhere = (ok: (cells: readonly DesignCell[]) => boolean): Source[] => SAMPLE_GROUPS.map(({ label, samples }) => ({
+    label, items: samples.filter((s) => ok(s.cells)).map((s) => ({ label: `${s.name}：${s.note}`, cells: s.cells })),
+  }));
+  const named = (list: readonly Kept[]) => list.map((k) => ({ label: k.name, cells: k.cells }));
+
+  /** このルールでそのまま使えるもの */
+  let ready: (readonly DesignCell[])[] = [];
   const picker = h('select', {
     aria: { label: `${TEAM_NAME[team]}のサンプル` },
+    onchange: () => { if (picker.value) load(ready[Number(picker.value)]); },
+  });
+  /** 別の系統のもの。食べる細胞を置きかえた写しを読み込み、元は変えない */
+  let foreign: (readonly DesignCell[])[] = [];
+  const conversion = h('select', { aria: { label: '口の置きかえ方' } },
+    ...([['mix', '採餌と捕食を交互に'], ['graze', 'すべて採餌に'], ['fang', 'すべて捕食に']] as const)
+      .map(([value, label]) => h('option', { value }, label)));
+  const importer = h('select', {
+    aria: { label: `${TEAM_NAME[team]}へ変換して読み込む設計` },
     onchange: () => {
-      const found = picker.value.startsWith('kept:') ? options.kept()[Number(picker.value.slice(5))]
-        : SAMPLE_GROUPS.flatMap((g) => g.samples).find((s) => s.id === picker.value);
-      if (found) change(found.cells.map((c) => ({ ...c })));
+      if (!importer.value) return;
+      const to = lineage() === 'basic' ? 'mouth' : conversion.value as Conversion;
+      load(convertEaters(foreign[Number(importer.value)], to));
     },
-  }, h('option', { value: '' }, 'サンプルを読み込む…'),
-    keptGroup,
-    ...SAMPLE_GROUPS.map(({ label, samples }) => h('optgroup', { label },
-      ...samples.map((s) => h('option', { value: s.id }, `${s.name}：${s.note}`)))));
+  });
+  const importLabel = h('summary');
+  const conversionRow = h('label', {}, '口は', conversion);
+  const imports = h('details', { className: 'import' }, importLabel, conversionRow, importer);
+
+  const refreshPickers = () => {
+    const params = options.params();
+    const id = lineage();
+    const from = LINEAGES.filter((l) => l.id !== id).map((l) => `「${l.name}」`).join('');
+    ready = fill(picker, 'サンプルを読み込む…', [
+      ...samplesWhere((cells) => cells.every((c) => isUsable(c.type, params))),
+      { label: '以前の控え', items: named(options.kept.filter((k) => fitsLineage(k.cells, id))) },
+    ]);
+    foreign = fill(importer, '設計を選ぶ…', [
+      { label: '編集中の設計', items: named(options.others()) },
+      ...samplesWhere((cells) => !fitsLineage(cells, id) && cells.every((c) => isEater(c.type) || isUsable(c.type, params))),
+      { label: '以前の控え', items: named(options.kept.filter((k) => !fitsLineage(k.cells, id))) },
+    ]);
+    importLabel.textContent = `${from}の設計を変換して読み込む`;
+    importLabel.title = `形は変えずに、食べる細胞だけを「${findLineage(id).name}」のものに置きかえます。元の設計は変わりません`;
+    conversionRow.hidden = id === 'basic';
+  };
   const summary = h('p', {
     className: 'summary',
     title: '100%は1ステップに1マス。理論速度は、壁や生物に当たらないときの速さです。実際に進んだ速さは統計に出ます',
   });
-  /** このルールで使えない口があるときだけ出る、置きかえのボタン */
-  const convert = h('div', { className: 'row convert' });
-  const converter = (to: Conversion, label: string, title: string) => h('button', {
-    type: 'button', title, onclick: () => {
-      const before = get();
-      options.keep(before);
-      change(convertEaters(before, to));
-    },
-  }, label);
   const messages = h('ul', { className: 'messages' });
 
   const refresh = () => {
@@ -152,9 +189,7 @@ export function createEditor(options: {
       el.firstElementChild!.textContent = faced ? '▲' : CELL_MARK[c?.type ?? 'mouth'];
       el.setAttribute('aria-label', `${x + 1}列${y + 1}行 ${c ? `${cellLabel(c.type, params)}${faced ? ` ${DIR_NAME[c.dir]}向き` : ''}` : '空き'}`);
     });
-    keptGroup.replaceChildren(...options.kept().map((k, i) => h('option', { value: `kept:${i}` }, k.name)));
-    keptGroup.hidden = !options.kept().length;
-    picker.value = '';
+    refreshPickers();
     const counts = CELL_SPECS.filter((s) => s.usable(params) || countType(cells, s.type))
       .map((s) => `${cellLabel(s.type, params)}${countType(cells, s.type)}`).join('・');
     const speed = theoreticalSpeed(cells, params);
@@ -162,12 +197,6 @@ export function createEditor(options: {
       + (params.moveCostPerCell ? `＋移動 最大${tidy(moveCostOf(cells, params) * speed)}` : '')
       + `\n推進力 ${thrustPower(cells)}・理論速度 ${percent(speed)}（${tidy(speed)}マス／ステップ）`;
     const { errors, warnings } = checkDesign(cells, params);
-    const has = (type: CellType) => countType(cells, type) > 0;
-    const note = '形は変えずに口だけを置きかえます。元の設計は「サンプルを読み込む」の「置きかえる前の設計」に残ります';
-    convert.replaceChildren(...(params.splitMouth
-      ? has('mouth') ? [h('span', { className: 'muted' }, '口を置きかえる'),
-        converter('graze', '採餌に', note), converter('fang', '捕食に', note), converter('mix', '交互に', note)] : []
-      : has('graze') || has('fang') ? [converter('mouth', '採餌と捕食を、1つの口に戻す', note)] : []));
     messages.replaceChildren(
       ...errors.map((t) => h('li', { className: 'error' }, `✕ 投入できません：${t}`)),
       ...warnings.map((t) => h('li', { className: 'warning' }, `△ ${t}`)),
@@ -177,7 +206,7 @@ export function createEditor(options: {
   const element = h('section', { className: 'panel editor', data: { team: String(team) } },
     h('header', {}, h('h2', {}, h('span', { className: 'team-mark' }), `${TEAM_NAME[team]}の設計`),
       h('button', { type: 'button', onclick: () => change([]) }, '全部消す')),
-    picker, h('div', { className: 'squares' }, ...squares), summary, convert, messages);
+    picker, h('div', { className: 'squares' }, ...squares), summary, messages, imports);
   refresh();
   return { element, refresh };
 }

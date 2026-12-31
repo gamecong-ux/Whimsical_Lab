@@ -2,7 +2,8 @@ import './styles.css';
 import { CELL_SPECS, isEater, usableSpecs } from './sim/cells.ts';
 import { createMatch, isFinished, populations, step, winner } from './sim/match.ts';
 import type { Design } from './sim/design.ts';
-import { EXPERIMENTS, findPreset, labelOf, matchPreset, ruleName, VERSIONS, type RulePreset } from './sim/presets.ts';
+import { findLineage, LINEAGES, lineageOf, type LineageId } from './sim/lineages.ts';
+import { EXPERIMENTS, findPreset, isPast, labelOf, matchPreset, ruleName, VERSIONS, type RulePreset } from './sim/presets.ts';
 import { theoreticalSpeed } from './sim/rules/movement.ts';
 import { isReady } from './sim/rules/predation.ts';
 import { upkeepOf } from './sim/rules/upkeep.ts';
@@ -15,7 +16,7 @@ import { createParamsPanel } from './ui/params-panel.ts';
 import { Player, SPEEDS } from './ui/player.ts';
 import { createReviewPanel } from './ui/review-panel.ts';
 import { createStatsPanel } from './ui/stats-panel.ts';
-import { loadSettings, saveSettings } from './ui/storage.ts';
+import { loadSettings, openLineage, saveSettings } from './ui/storage.ts';
 import { CELL_COLOR, FIELD_COLOR, TEAM_COLOR, TEAM_NAME } from './ui/theme.ts';
 
 const root = document.documentElement.style;
@@ -76,15 +77,9 @@ const editors: Editor[] = ([0, 1] as const).map((team) => createEditor({
   get: () => settings.designs[team],
   set: (cells) => { settings.designs[team] = cells; settingsChanged(); },
   params: () => settings.params,
-  kept: () => settings.kept,
-  keep: (cells) => {
-    if (!settings.kept.some((k) => JSON.stringify(k.cells) === JSON.stringify(cells))) {
-      const number = 1 + Math.max(0, ...settings.kept.map((k) => Number(/^控え(\d+)/.exec(k.name)?.[1] ?? 0)));
-      settings.kept.push({ name: `控え${number}（${cells.length}細胞）`, cells: cells.map((c) => ({ ...c })) });
-      saveSettings(settings);
-    }
-    editors.forEach((e) => e.refresh());
-  },
+  kept: settings.kept,
+  others: () => LINEAGES.flatMap(({ id, name }) => (settings.shelf[id]?.designs ?? [])
+    .map((cells, i) => ({ name: `「${name}」の${TEAM_NAME[i]}`, cells })).filter((d) => d.cells.length)),
 }));
 const toolbox = createToolbox(tool, () => settings.params);
 const paramsPanel = createParamsPanel(settings.params, base, () => {
@@ -94,20 +89,40 @@ const paramsPanel = createParamsPanel(settings.params, base, () => {
   settingsChanged();
 });
 
+const lineageSelect = h('select', { onchange: () => {
+  openLineage(settings, lineageSelect.value as LineageId);
+  paramsPanel.load(settings.params);
+} }, ...LINEAGES.map((l) => h('option', { value: l.id, title: l.note }, l.name)));
 const rulesSelect = h('select', { className: 'rules', onchange: () => {
   const found = findPreset(rulesSelect.value);
   if (!found) return;
   settings.rule = found.id;
   paramsPanel.load(found.params);
 } });
+/** 過去の実験は、ふだん一覧に出さない。いま使っているときは、チェックがなくても出す。 */
+const showPast = h('input', { type: 'checkbox', onchange: () => syncRules() });
+const pastLabel = h('label', { title: '結論の出た実験（A〜G）も、ルールの一覧に出す' }, showPast, '過去の実験');
 const ruleGroup = (label: string, list: readonly RulePreset[]) =>
   h('optgroup', { label }, ...list.map((p) => h('option', { value: p.id, title: p.note }, labelOf(p))));
 const customRule = h('option', { value: '', disabled: true });
-rulesSelect.append(ruleGroup('版', VERSIONS), ruleGroup('比較用の実験', EXPERIMENTS), customRule);
+function listRules(): void {
+  const lineage = lineageOf(settings.params);
+  const mine = (list: readonly RulePreset[]) => list.filter((p) => lineageOf(p.params) === lineage);
+  const past = mine(EXPERIMENTS).filter(isPast);
+  const groups: [string, RulePreset[]][] = [
+    ['版', mine(VERSIONS)], ['実験', mine(EXPERIMENTS).filter((p) => !isPast(p))],
+    ['過去の実験', showPast.checked || isPast(base()) ? past : []],
+  ];
+  rulesSelect.replaceChildren(...groups.filter(([, list]) => list.length).map(([label, list]) => ruleGroup(label, list)), customRule);
+  pastLabel.hidden = !past.length;
+  lineageSelect.value = lineage;
+  lineageSelect.title = findLineage(lineage).note;
+}
 function syncRules(): void {
   const found = matchPreset(settings.params, base());
   // 手で直した結果がほかの版と同じになったら、その版として扱う
   if (found) settings.rule = found.id;
+  listRules();
   customRule.textContent = ruleName(settings.params, base());
   customRule.hidden = found !== undefined;
   rulesSelect.value = found?.id ?? '';
@@ -197,10 +212,11 @@ document.querySelector('#app')!.append(
   h('main', {},
     h('div', { className: 'side' }, toolbox.element, ...editors.map((e) => e.element)),
     h('div', { className: 'stage' },
-      h('h1', {}, '人工生命の繁殖競争'),
+      h('h1', {}, '人工生命の繁殖競争 ', h('a', { href: './', className: 'muted' }, '生命圏へ戻る')),
       h('div', { className: 'panel controls' },
         playButton, stepButton, resetButton,
-        h('label', {}, 'ルール', rulesSelect),
+        h('label', {}, '系統', lineageSelect),
+        h('label', {}, 'ルール', rulesSelect), pastLabel,
         h('label', { title: '1秒あたりのステップ数' }, '速度', speedSelect),
         h('label', {}, 'シード', seedInput), diceButton),
       h('div', { className: 'state' }, status, playedRule, h('span', { className: 'time' }, 'ステップ ', clock)),

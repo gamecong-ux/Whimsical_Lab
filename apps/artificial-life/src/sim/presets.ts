@@ -1,3 +1,4 @@
+import { lineageOf } from './lineages.ts';
 import { PARAM_SPECS, sanitizeParams, type ParamKey, type Params } from './params.ts';
 
 /**
@@ -56,7 +57,7 @@ export const VERSIONS: readonly RulePreset[] = [
   }),
 ];
 
-/** 起動直後に使う版。 */
+/** 版を指定しないときに使う版。 */
 export const DEFAULT_VERSION = VERSIONS[0];
 
 const get = (id: string) => VERSIONS.find((v) => v.id === id)!;
@@ -78,6 +79,10 @@ export const EXPERIMENTS: readonly RulePreset[] = [
   trial('hi11', 'H+I・捕食の利益11（検証用）', 'H+Iで、敵の細胞から得るエネルギーだけを2から11に上げる。相性の循環を見るための設定', 'v4', { splitMouth: 1, guardHits: 2, preyEnergy: 11 }),
 ];
 
+/** 役目を終えた実験。消さずに残すが、画面ではふだん隠しておく。 */
+const PAST: ReadonlySet<string> = new Set(['a', 'b', 'c', 'd', 'e', 'f', 'g']);
+export const isPast = (p: RulePreset): boolean => PAST.has(p.id);
+
 export const RULE_PRESETS: readonly RulePreset[] = [...VERSIONS, ...EXPERIMENTS];
 
 /** 以前の呼び名。保存データや計測コマンドで使われていたもの。 */
@@ -96,9 +101,11 @@ export function matchPreset(params: Readonly<Params>, prefer?: RulePreset): Rule
   return RULE_PRESETS.find((p) => differences(p.params, params) === 0);
 }
 
-/** 土台の記録がない設定に、いちばん近い版を当てる。同じ近さなら古い版。 */
+/** 土台の記録がない設定に、同じ系統でいちばん近い版を当てる。版がまだない系統では、実験から選ぶ。同じ近さなら古いほう。 */
 export function nearestVersion(params: Readonly<Params>): RulePreset {
-  return VERSIONS.reduce((best, v) => (differences(v.params, params) < differences(best.params, params) ? v : best));
+  const same = (p: RulePreset) => lineageOf(p.params) === lineageOf(params);
+  const candidates = VERSIONS.some(same) ? VERSIONS.filter(same) : EXPERIMENTS.filter(same);
+  return candidates.reduce((best, v) => (differences(v.params, params) < differences(best.params, params) ? v : best));
 }
 
 /** 一覧に出す名前。試遊中の版には「暫定」と添える。 */
