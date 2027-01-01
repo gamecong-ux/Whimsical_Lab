@@ -63,7 +63,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory public
 
 Cloudflare Pages に GitHub 連携で公開している。`main` に送ると自動で再公開される。
 
-公開 URL：<https://i-like-it-dul.pages.dev>
+公開 URL：<https://i-like-it.webconga.com>（<https://i-like-it-dul.pages.dev> も使える）
 
 | 設定 | 値 |
 |---|---|
@@ -75,7 +75,7 @@ Cloudflare Pages に GitHub 連携で公開している。`main` に送ると自
 | ビルド出力ディレクトリ | `public` |
 | ビルド監視パス（含める） | `apps/i-like-it/*` |
 
-公開 URL のオリジン `https://i-like-it-dul.pages.dev` を、手順 4 の「承認済みの JavaScript 生成元」に追加すること。
+公開 URL のオリジン `https://i-like-it.webconga.com` と `https://i-like-it-dul.pages.dev` を、手順 4 の「承認済みの JavaScript 生成元」に追加すること。
 `file://` で直接開くと Google ログインが動かないため、必ず HTTP(S) で配信する。
 
 ## 企画書 13 章の仮決定事項

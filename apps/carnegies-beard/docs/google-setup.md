@@ -4,7 +4,7 @@ Google でログインすると、データ（すべてのプロジェクト）�
 
 設定が終わるまでは、ログインのボタンは出ず、ゲスト（この端末に保存）だけで使えます。
 
-**現在の設定**：Google Cloud プロジェクト `carnegies-beard` に作成済み（ウェブ クライアント「Carnegie's beard Web」、生成元 `http://localhost:5185` と `https://carnegies-beard.pages.dev`、テストモード）。クライアント ID は `src/config.ts` に設定済み。
+**現在の設定**：Google Cloud プロジェクト `carnegies-beard` に作成済み（ウェブ クライアント「Carnegie's beard Web」、生成元 `http://localhost:5185`・`https://carnegies-beard.webconga.com`・`https://carnegies-beard.pages.dev`、テストモード）。クライアント ID は `src/config.ts` に設定済み。
 
 ## 1. Google Cloud プロジェクトを作る
 
@@ -25,7 +25,7 @@ Google でログインすると、データ（すべてのプロジェクト）�
 
 - 承認済みの JavaScript 生成元に、アプリを開く URL のオリジンを追加する
   - 開発：`http://localhost:5185`
-  - 公開先：Cloudflare Pages の URL（例 `https://carnegies-beard.pages.dev`）。公開 URL が決まったら追加する
+  - 公開先：`https://carnegies-beard.webconga.com` と `https://carnegies-beard.pages.dev`
 - リダイレクト URI は不要。
 - **クライアント シークレットは使わない**（リポジトリにも入れない）。
 

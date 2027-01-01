@@ -32,7 +32,7 @@ GitHub連携で公開しています。`main` に送信すると、自動で再�
 
 | 設定 | 値 |
 | --- | --- |
-| プロジェクト名 | `whimsical-lab`（URL：`https://whimsical-lab-8oa.pages.dev`） |
+| プロジェクト名 | `whimsical-lab`（URL：`https://hub.webconga.com`。`https://whimsical-lab-8oa.pages.dev` も使える） |
 | プロダクションブランチ | `main` |
 | フレームワークプリセット | なし |
 | ビルドコマンド | 空欄 |
@@ -41,4 +41,4 @@ GitHub連携で公開しています。`main` に送信すると、自動で再�
 | ビルド監視パス（含める） | `hub/*` |
 
 公開されるのは `hub/dist` の中身だけです。`SPEC.md` や `drafts/` は公開されません。
-Hubは静的ファイルだけで動作します。各アプリのホスティングや利用料は、それぞれの公開先によります。独自ドメインの取得費用は別途必要です。
+Hubは静的ファイルだけで動作します。各アプリのホスティングや利用料は、それぞれの公開先によります。独自ドメイン `webconga.com` は Cloudflare で登録していて、更新費が毎年かかります。

@@ -172,8 +172,8 @@ D:\MakeApp\Whimsical Lab\     リポジトリのルート
 - GitHub：<https://github.com/gamecong-ux/Whimsical_Lab>（モノレポ。Hubと各アプリを同じリポジトリに置く）
 - ブランチ：`main`
 - 公開：Cloudflare Pages の無料枠で、GitHub連携による自動公開。設定は `hub/README.md` を参照（ルートディレクトリ `hub`、ビルド出力 `dist`）。
-- 公開URL：`https://whimsical-lab-8oa.pages.dev`
-- 独自ドメイン＋サブドメイン構成にする方針。ドメイン名は未確定（`docs/CONNECT-IMAGE-APP.md` を参照）。
+- 公開URL：`https://hub.webconga.com`（`https://whimsical-lab-8oa.pages.dev` も使える）
+- 独自ドメイン＋サブドメイン構成にする方針。ドメインは `webconga.com`（2027-01-01 取得）。Hub は `hub.`、各アプリは `<アプリ名>.` を付ける。
 - 各アプリは同じリポジトリの別フォルダに置き、別の Pages プロジェクトとして公開する。
 
 ### GitHubとローカルの同期状況

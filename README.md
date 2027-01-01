@@ -5,9 +5,9 @@ Whimsical Lab の Hub と各アプリをまとめたリポジトリ（モノレ�
 
 | フォルダ | 内容 | 公開先 | Cloudflare の設定 |
 | --- | --- | --- | --- |
-| `hub/` | アプリ一覧（Hub） | `whimsical-lab-8oa.pages.dev`（独自ドメイン取得後は `<DOMAIN>`） | Pages：ルートディレクトリ `hub`、ビルド出力 `dist` |
-| `auth/` | 共通ログイン（予定） | `auth.<DOMAIN>` | Workers |
-| `apps/<アプリ名>/` | 各アプリ（予定） | `<サブドメイン>.<DOMAIN>` | Pages：ルートディレクトリ `apps/<アプリ名>` |
+| `hub/` | アプリ一覧（Hub） | `hub.webconga.com`（`whimsical-lab-8oa.pages.dev` も使える） | Pages：ルートディレクトリ `hub`、ビルド出力 `dist` |
+| `auth/` | 共通ログイン（予定） | `auth.webconga.com` | Workers |
+| `apps/<アプリ名>/` | 各アプリ（予定） | `<アプリ名>.webconga.com` | Pages：ルートディレクトリ `apps/<アプリ名>` |
 | `docs/` | 複数フォルダにまたがる作業指示 | 公開しない | — |
 
 ## ルール
