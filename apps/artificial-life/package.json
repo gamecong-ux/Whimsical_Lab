@@ -13,6 +13,16 @@
     "sweep": "node --experimental-strip-types --no-warnings scripts/sweep.ts",
     "ecology": "node --experimental-strip-types --no-warnings scripts/ecology.ts",
     "life": "node --experimental-strip-types --no-warnings scripts/life.ts",
+    "survey": "node --experimental-strip-types --no-warnings scripts/survey.ts",
+    "hunt": "node --experimental-strip-types --no-warnings scripts/hunt.ts",
+    "hunt-report": "node --experimental-strip-types --no-warnings --max-old-space-size=6000 scripts/hunt-report.ts",
+    "carnivore": "node --experimental-strip-types --no-warnings scripts/carnivore.ts",
+    "carnivore-report": "node --experimental-strip-types --no-warnings --max-old-space-size=6000 scripts/carnivore-report.ts",
+    "starter": "node --experimental-strip-types --no-warnings scripts/starter.ts",
+    "starter-report": "node --experimental-strip-types --no-warnings --max-old-space-size=6000 scripts/starter-report.ts",
+    "brood": "node --experimental-strip-types --no-warnings scripts/brood.ts",
+    "brood-report": "node --experimental-strip-types --no-warnings scripts/brood-report.ts",
+    "survey-report": "node --experimental-strip-types --no-warnings scripts/survey-report.ts",
     "explore": "node --experimental-strip-types --no-warnings scripts/explore.ts"
   },
   "devDependencies": {

@@ -26,12 +26,13 @@ export function portrait(cells: readonly DnaCell[], color: string, size: number,
 }
 
 /** 折れ線。最大値を上端に合わせる。 */
-export function spark(values: readonly number[], color: string, width: number, height: number, fill = false): HTMLCanvasElement {
+export function spark(values: readonly number[], color: string, width: number, height: number, fill = false, title = ''): HTMLCanvasElement {
   const dpr = Math.min(2, window.devicePixelRatio || 1), c = h('canvas', { width: width * dpr, height: height * dpr }), g = c.getContext('2d')!;
   c.style.width = `${width}px`;
   c.style.height = `${height}px`;
+  c.title = title;
   if (values.length < 2) return c;
-  const max = Math.max(1, ...values), n = values.length, every = Math.max(1, Math.floor(n / width));
+  const max = Math.max(...values) || 1, n = values.length, every = Math.max(1, Math.floor(n / width));
   g.scale(dpr, dpr);
   g.beginPath();
   for (let i = 0; i < n; i += every) g.lineTo(i / (n - 1) * width, height - 1.5 - values[i] / max * (height - 3));
@@ -48,11 +49,15 @@ export const CAUSE: Record<DeathCause, string> = { eaten: '食べられた', sta
 export const SOURCE: Record<Source, string> = { sun: '光', plant: '植物', meat: '動物', carrion: '死骸' };
 export const top = (m: Map<number, number>, n: number) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n);
 
+/** DNA量の表示。丸めるのは、ここだけ */
+export const amount = (v: number): string => v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2);
+export const percent = (v: number): string => (v > 0 && v < 0.1 ? '0.1%未満' : `${v.toFixed(1)}%`);
+
 /** 記録した数だけから、いまの様子を1〜2文で言う。原因を決めつけず、事実として書く。 */
 export function story(w: LifeWorld, s: Species): string {
   const dead = s.deaths.eaten + s.deaths.starved + s.deaths.aged;
   const parts: string[] = [];
-  if (!s.pop) parts.push(`${s.lastTick}ステップで絶滅した。`);
+  if (!s.pop) parts.push(s.eggs ? `今は卵だけが${s.eggs}個残っている。` : `${s.lastTick}ステップで絶滅した。`);
   if (dead) {
     const [cause, n] = (Object.entries(s.deaths) as [DeathCause, number][]).sort((a, b) => b[1] - a[1])[0];
     parts.push(`死因の${Math.round(n / dead * 100)}%は${cause === 'eaten' ? '食べられたこと' : cause === 'starved' ? '餓死' : '寿命'}。`);
@@ -63,7 +68,8 @@ export function story(w: LifeWorld, s: Species): string {
       parts.push(`1体が一生に得たのは平均${got.toFixed(0)}。`);
     }
   }
-  if (!s.births && s.placed && w.tick - s.firstTick > 100) parts.push('まだ1体も子を産んでいない。');
+  if (!s.births && s.brood.laid + s.brood.conceived) parts.push('まだ1体も、かえって（生まれて）いない。');
+  else if (!s.births && s.placed && w.tick - s.firstTick > 100) parts.push('まだ1体も子を産んでいない。');
   else if (s.placed) parts.push(`投入${s.placed}体から、のべ${s.births}体が生まれた。`);
   return parts.join('');
 }

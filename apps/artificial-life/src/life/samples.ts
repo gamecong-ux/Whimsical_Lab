@@ -3,11 +3,11 @@ import type { CellKind } from './cells.ts';
 import { DNA_SIZE, type Dna, type DnaCell } from './dna.ts';
 
 const LETTERS: Record<string, CellKind> = {
-  p: 'photo', g: 'graze', f: 'fang', r: 'rot', s: 'sense', o: 'gonad', b: 'store', h: 'shell',
+  p: 'photo', g: 'graze', f: 'fang', r: 'rot', s: 'sense', o: 'gonad', b: 'store', h: 'shell', e: 'egg', w: 'womb',
 };
 const ARROWS: Record<string, Dir> = { '^': 0, '>': 1, v: 2, '<': 3 };
 
-/** 1文字1マスで形を書く。p光合成 g採餌 f捕食 r分解 s感覚 o生殖 b貯蔵 h殻、^>v< は運動、. は空き。 */
+/** 1文字1マスで形を書く。p光合成 g採餌 f捕食 r分解 s感覚 o生殖 b貯蔵 h殻 e卵 w胎盤、^>v< は運動、. は空き。 */
 export function draw(...rows: string[]): DnaCell[] {
   const w = Math.max(...rows.map((r) => r.length));
   const left = Math.floor((DNA_SIZE - w) / 2), top = Math.floor((DNA_SIZE - rows.length) / 2);
@@ -31,5 +31,14 @@ export const SAMPLES: readonly Sample[] = [
   sample('trap', 'ハエトリ', '#19c3a5', '根を張ったまま、近づく虫を食べる植物', 'f.f', 'pop', 'fpf'),
   sample('beetle', 'シデムシ', '#a98bff', '死骸を探して歩く分解者', 'rsr', '^o^'),
   sample('bear', 'ザッショク', '#e8e4da', '草も肉も死骸も食べる', 'gsf', '^b^', 'ro^'),
+  sample('mushroom', 'ツキヨタケ', '#4f7dff', '地面に生え、光と落ち葉の両方で育つ', 'rhr', '.h.', 'pop', 'h.h'),
+  sample('antlion', 'アリジゴク', '#b5653a', '根を張ったまま動かず、触れた虫を食べる', 'bf.fb', '.fof.', '.hfh.', '.fof.'),
+  sample('scarab', 'センチコガネ', '#d85be8', '足の速い分解者。死骸へ急ぐ', '^o^', '^s^', 'r.r'),
 ];
-export const findSample = (id: string): Sample => SAMPLES.find((s) => s.id === id)!;
+/** 繁殖のしかたを比べるための、同じ原型の肉食。違うのは、生殖細胞の左どなりの1マスだけ */
+export const BREED_SAMPLES: readonly Sample[] = [
+  sample('fox-direct', '直生ギツネ', '#f5a3c7', '直接出生。小さな子が、生まれてすぐ自分で食べる', 'fsf', '^^^', '.o.'),
+  sample('fox-egg', '卵生ギツネ', '#59d8e6', '卵生。産むときにまとめて払い、少し育った子がかえる', 'fsf', '^^^', 'eo.'),
+  sample('fox-womb', '胎生ギツネ', '#8f5be8', '胎生。妊娠中に少しずつ払い、大人の体で産む', 'fsf', '^^^', 'wo.'),
+];
+export const findSample = (id: string): Sample => [...SAMPLES, ...BREED_SAMPLES].find((s) => s.id === id)!;

@@ -1,3 +1,5 @@
 node_modules
 dist
 .vite
+survey-out
+archive/**/*.tar.gz

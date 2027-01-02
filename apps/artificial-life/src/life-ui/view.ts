@@ -1,9 +1,9 @@
-import { CELLS, GONAD, MOTOR } from '../life/cells.ts';
-import type { Life, LifeWorld } from '../life/world.ts';
+import { CELLS, GONAD, MOTOR, WOMB } from '../life/cells.ts';
+import type { Egg, Life, LifeWorld } from '../life/world.ts';
 
 /** 世界の見せ方。計算の結果だけを描き、起きていないことは足さない。 */
 export type Paint = 'dna' | 'cell';
-export interface ViewOptions { paint: Paint; focus: number | null; followId: number | null; ghost: { x: number; y: number; r: number } | null; alpha: number }
+export interface ViewOptions { paint: Paint; focus: number | null; followId: number | null; /** 選んでいる卵 */ eggId: number | null; /** 追いかける個体に合わせて、見る位置も動かす */ chase: boolean; ghost: { x: number; y: number; r: number } | null; alpha: number }
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const pack = (r: number, g: number, b: number, a = 255) => ((a << 24) | (b << 16) | (g << 8) | r) >>> 0;
@@ -91,11 +91,19 @@ export class View {
         const x = Math.floor(p.x) + dx, y = Math.floor(p.y) + dy;
         if (x < 0 || y < 0 || x >= w.width || y >= w.height) continue;
         const s = grid[y * w.width + x], d = dx * dx + dy * dy;
-        if (s && d < bestD) { best = w.slots[s - 1]; bestD = d; }
+        if (s > 0 && d < bestD) { best = w.slots[s - 1]; bestD = d; }
       }
       if (best) return best;
     }
     return null;
+  }
+
+  /** その場所にある卵。個体より先に調べる */
+  eggAt(px: number, py: number): Egg | null {
+    const w = this.world!, p = this.toWorld(px, py), slack = Math.max(0, Math.ceil(4 / this.scale - 0.5));
+    let best: Egg | null = null, near = slack + 0.8;
+    for (const e of w.eggs.values()) { const d = Math.max(Math.abs(e.x + 0.5 - p.x), Math.abs(e.y + 0.5 - p.y)); if (d < near && d <= slack + 0.5) { best = e; near = d; } }
+    return best;
   }
 
   draw(o: ViewOptions): void {
@@ -103,7 +111,7 @@ export class View {
     const cw = Math.round(canvas.clientWidth * dpr), ch = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     const followed = o.followId === null ? null : w.list.find((l) => l.id === o.followId) ?? null;
-    if (followed) {
+    if (followed && o.chase) {
       const to = { x: followed.x + 0.5, y: followed.y + 0.5 };
       this.x += (to.x - this.x) * 0.08; this.y += (to.y - this.y) * 0.08;
       if (this.goal) this.goal = { ...this.goal, ...to };
@@ -158,7 +166,11 @@ export class View {
       }
       if (!detail) {
         const s = w.surface[i], u = s || w.ground[i];
-        if (u) {
+        if (u < 0) { // 卵は、親のDNAの色を白く明るくした1点
+          const egg = w.eggs.get(-u)!, f = o.focus === null || o.focus === egg.dna ? 1 : 0.28;
+          v = tone(byDna[egg.dna].map((c) => c + (255 - c) * 0.55), f);
+          if (s) glowPixels[i] = v;
+        } else if (u) {
           const life = w.slots[u - 1]!;
           v = (s ? high : low)[life.dna][(s ? w.surfaceCell : w.groundCell)[i]];
           if (s) glowPixels[i] = v;
@@ -182,6 +194,7 @@ export class View {
     for (const l of w.list) if (l.x > x0 && l.y > y0 && l.x < x0 + vw + 28 && l.y < y0 + vh + 28 && !seen.has(l.id)) { seen.add(l.id); order.push(l); }
     order.sort((a, b) => Number(w.species[b.dna].body.rooted) - Number(w.species[a.dna].body.rooted));
     const marks = this.scale >= 13;
+    this.paintEggs(w, o, x0, y0, vw + 28, vh + 28);
     for (const l of order) {
       const sp = w.species[l.dna], b = sp.body, t = l.moved === w.tick ? o.alpha : 1;
       const x = l.px + (l.x - l.px) * t, y = l.py + (l.y - l.py) * t;
@@ -206,7 +219,46 @@ export class View {
         ctx.fillStyle = o.paint === 'dna' ? sp.color : spec.color;
         ctx.fillRect(cx - half, cy - half, half * 2, half * 2);
         if (spec.hits > 1 && l.hp[i] < spec.hits) { ctx.fillStyle = `rgba(0,0,0,${0.2 * (spec.hits - l.hp[i])})`; ctx.fillRect(cx - half, cy - half, half * 2, half * 2); }
-        if (marks) drawMark(ctx, kind, cx, cy, b.dir[i]);
+        const child = kind === WOMB ? l.wombs?.find((f) => f.organ === i) : undefined;
+        if (child) { // 妊娠中の胎盤：明るい丸が、育った割合だけ満ちる
+          ctx.fillStyle = 'rgba(255,240,214,.35)';
+          ctx.beginPath(); ctx.arc(cx, cy, 0.38, 0, 7); ctx.fill();
+          ctx.fillStyle = '#fff0d6';
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 0.38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (child.count / b.n)); ctx.closePath(); ctx.fill();
+        } else if (marks) drawMark(ctx, kind, cx, cy, b.dir[i]);
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /** 卵：DNAの色の縁の殻と、中で育つ体。1回攻撃されると、ひびが入る。 */
+  private paintEggs(w: LifeWorld, o: ViewOptions, x0: number, y0: number, vw: number, vh: number): void {
+    const { ctx } = this;
+    for (const e of w.eggs.values()) {
+      if (e.x < x0 || e.y < y0 || e.x > x0 + vw || e.y > y0 + vh) continue;
+      const sp = w.species[e.dna], b = sp.body;
+      ctx.save();
+      ctx.translate(e.x + 0.5, e.y + 0.5);
+      ctx.globalAlpha = o.focus !== null && o.focus !== e.dna ? 0.25 : 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 0.6, 0.74, 0, 0, 7);
+      ctx.fillStyle = '#f6efdd';
+      ctx.fill();
+      ctx.strokeStyle = sp.color;
+      ctx.lineWidth = 0.13;
+      ctx.stroke();
+      // 中の体は、かえるときの形を殻に収まる大きさで描く
+      const part = b.order.subarray(0, b.hatch), xs = [...part].map((i) => b.rx[0][i]), ys = [...part].map((i) => b.ry[0][i]);
+      const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2, k = 0.78 / (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) + 1);
+      for (let j = 0; j < e.count; j++) {
+        ctx.fillStyle = o.paint === 'dna' ? sp.color : CELLS[b.kind[part[j]]].color;
+        ctx.fillRect((xs[j] - mx - 0.44) * k, (ys[j] - my - 0.44) * k, 0.88 * k, 0.88 * k);
+      }
+      if (e.hits < w.params.eggHits) {
+        ctx.strokeStyle = '#20262a';
+        ctx.lineWidth = 0.07;
+        ctx.beginPath(); ctx.moveTo(-0.5, -0.2); ctx.lineTo(-0.2, -0.36); ctx.lineTo(0.02, -0.14); ctx.lineTo(0.24, -0.38); ctx.lineTo(0.5, -0.2); ctx.stroke();
       }
       ctx.restore();
     }
@@ -225,6 +277,8 @@ export class View {
     const mine = w.list.filter((l) => w.species[l.dna].mine);
     if (mine.length <= 150 && !detail) for (const l of mine) ring(l, 'rgba(255,255,255,.75)', Math.max(w.species[l.dna].body.reach + 1.6, 5 / this.scale), 1.2);
     if (followed) ring(followed, '#ffffff', w.species[followed.dna].body.reach * 1.42 + 1.4, 1.6);
+    const egg = o.eggId === null ? undefined : w.eggs.get(o.eggId);
+    if (egg) ring({ x: egg.x, y: egg.y } as Life, '#ffffff', 1.5, 1.6);
     if (o.ghost) {
       ctx.setLineDash([5 / this.scale, 4 / this.scale]);
       ctx.strokeStyle = '#ffffff';
@@ -254,6 +308,8 @@ export function drawMark(ctx: CanvasRenderingContext2D, kind: number, x: number,
     case 'rot': line(-0.22, 0.06, -0.08, -0.1, 0.08, 0.1, 0.22, -0.06); break;
     case 'sense': ctx.arc(0, 0, 0.2, 0, 7); break;
     case 'store': line(-0.2, -0.1, 0.2, -0.1); line(-0.2, 0.1, 0.2, 0.1); break;
+    case 'egg': ctx.ellipse(0, 0, 0.16, 0.22, 0, 0, 7); break;
+    case 'womb': ctx.arc(0, 0, 0.24, 0.6, 5.7); ctx.moveTo(0.07, 0); ctx.arc(0, 0, 0.07, 0, 7); break;
     case 'shell': ctx.rect(-0.2, -0.2, 0.4, 0.4); break;
   }
   ctx.stroke();

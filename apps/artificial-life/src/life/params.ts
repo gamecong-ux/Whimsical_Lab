@@ -1,3 +1,4 @@
+import { FEATURES } from './features.ts';
 /** 生命圏の世界の設定。実験室（src/sim）の設定とは別もの。値はすべて暫定。 */
 export interface LifeSpec {
   key: string;
@@ -35,10 +36,20 @@ export const LIFE_SPECS = define([
   { key: 'birthRest', group: '繁殖', label: '産んだあとの休み', value: 245, min: 1, max: 500, step: 1, hint: '10細胞の体の場合。小さい体ほど短く、外に面した生殖細胞の数で割る' },
   { key: 'kin', group: '繁殖', label: '同じDNAの混み合い', value: 40, min: 0, max: 400, step: 5, hint: '同じDNAが密集するほど、次に産むまでが長くなる。0なら影響なし' },
   { key: 'seedEnergy', group: '繁殖', label: '子に持たせる量', value: 0.17, min: 0.05, max: 1, step: 0.01, hint: '子の体の容量に対する割合' },
+  { key: 'eggTime', group: '卵と胎児', label: '卵が1細胞育つ時間', value: 30, min: 1, max: 300, step: 1, hint: '最後の細胞ができてから、かえるまでも同じ長さ' },
+  { key: 'eggShell', group: '卵と胎児', label: '卵殻の費用', value: 2, min: 0, max: 20, step: 0.5, hint: '産むときに親が払う。かえるか割れると失われ、栄養にはならない' },
+  { key: 'eggHits', group: '卵と胎児', label: '卵が割れる攻撃の回数', value: 2, min: 1, max: 8, step: 1, hint: 'これから産む卵に効く' },
+  { key: 'wombTime', group: '卵と胎児', label: '胎児が1細胞育つ時間', value: 20, min: 1, max: 300, step: 1, hint: '親にゆとりがあるときの、いちばん速い場合' },
+  { key: 'embryo', group: '卵と胎児', label: '育つ間の維持費', value: 0.5, min: 0, max: 2, step: 0.05, hint: '卵の中や胎内の体の維持費。生まれた体に対する割合' },
+  { key: 'broodKeep', group: '卵と胎児', label: '産卵で親に残す量', value: 0.2, min: 0, max: 0.9, step: 0.05, hint: '産卵の支払いのあと、親に残す量。ためられる量に対する割合' },
+  { key: 'wombKeep', group: '卵と胎児', label: '妊娠で親に残す量', value: 0.5, min: 0, max: 0.9, step: 0.05, hint: '親の残りがこの割合を超えた分からだけ、妊娠を始め、胎児に払う' },
   { key: 'width', group: '世界', label: '世界の幅', value: 360, min: 64, max: 640, step: 8, restart: true },
   { key: 'height', group: '世界', label: '世界の高さ', value: 224, min: 64, max: 480, step: 8, restart: true },
   { key: 'maxLives', group: '世界', label: '個体数の上限', value: 12000, min: 100, max: 30000, step: 100, hint: '動作を守るための上限。届いたら画面に知らせ、出産だけを止める' },
 ]);
+
+/** 画面で変えられる設定。卵と胎児の群は、使える版だけ */
+export const shownSpecs = () => LIFE_SPECS.filter((s) => FEATURES.brood || s.group !== '卵と胎児');
 
 export type LifeKey = (typeof LIFE_SPECS)[number]['key'];
 export type LifeParams = Record<LifeKey, number>;

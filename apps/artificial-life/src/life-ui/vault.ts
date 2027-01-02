@@ -1,4 +1,7 @@
-/** 世界の保存場所。localStorage には大きすぎるので IndexedDB に1つだけ置く。 */
+/**
+ * 世界の保存場所。localStorage には大きすぎるので IndexedDB に置く。
+ * 'one' は第11回までの保存で、読むだけ。第12回からは 'two' に書くので、前の世界は上書きされない。
+ */
 const open = () => new Promise<IDBDatabase>((ok, no) => {
   const r = indexedDB.open('artificial-life-biosphere', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('world');
@@ -15,5 +18,5 @@ async function run<T>(mode: IDBTransactionMode, job: (s: IDBObjectStore) => IDBR
     });
   } finally { db.close(); }
 }
-export const putWorld = (value: unknown) => run('readwrite', (s) => s.put(value, 'one'));
-export const getWorld = () => run<unknown>('readonly', (s) => s.get('one'));
+export const putWorld = (value: unknown) => run('readwrite', (s) => s.put(value, 'two'));
+export const getWorld = async () => (await run<unknown>('readonly', (s) => s.get('two'))) ?? run<unknown>('readonly', (s) => s.get('one'));

@@ -1,14 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CELLS, KINDS } from '../src/life/cells.ts';
-import { compile, DNA_SIZE, eyesOf, fromLab, traitsOf, type Dna } from '../src/life/dna.ts';
+import { KINDS, shownCells } from '../src/life/cells.ts';
+import { compile, DNA_SIZE, eyesOf, fromLab, traitsOf, type Dna, designErrors } from '../src/life/dna.ts';
 import { forecast, larderOf, TRIAL, tryOut } from '../src/life/forecast.ts';
 import { cleanParams, LIFE_DEFAULTS } from '../src/life/params.ts';
-import { draw, findSample, SAMPLES } from '../src/life/samples.ts';
-import { buildWorld, findScenario, SCENARIOS } from '../src/life/scenarios.ts';
+import { BREED_SAMPLES, draw, findSample, SAMPLES } from '../src/life/samples.ts';
+import { buildWorld, findScenario, SCENARIOS, starterOf } from '../src/life/scenarios.ts';
 import { openSnapshot, takeSnapshot } from '../src/life/snapshot.ts';
 import { createWorld, place, stepWorld, storedEnergy, type LifeWorld } from '../src/life/world.ts';
 import { advice, birthRest, lifespan, rules, TOPICS } from '../src/life-ui/rules.ts';
+import { freeColor, sameColor } from '../src/life-ui/colors.ts';
 import { loadSaved, save } from '../src/life-ui/store.ts';
 
 const dna = (name: string, ...rows: string[]): Dna => ({ name, color: '#ffffff', cells: draw(...rows) });
@@ -135,7 +136,7 @@ describe('世界の法則', () => {
 describe('設計', () => {
   it('サンプルはどれも投入でき、警告がない', () => {
     for (const s of SAMPLES) expect({ name: s.name, ...pickNotes(traitsOf(s.cells, LIFE_DEFAULTS)) }).toEqual({ name: s.name, errors: [], warnings: [] });
-    for (const c of SCENARIOS) for (const h of [...c.herds, ...(c.lead?.herds ?? [])]) expect(SAMPLES.some((s) => s.id === h.id)).toBe(true);
+    for (const c of SCENARIOS) for (const h of [...c.herds, ...(c.lead?.herds ?? [])]) expect(designErrors(starterOf(c)(h.id).cells)).toEqual([]);
   });
   it('子は、親が持つ種類の細胞をすべて持って生まれる', () => {
     for (const s of SAMPLES) { const b = compile(s.cells); expect(new Set([...b.order.slice(0, b.seed)].map((i) => b.kind[i])).size).toBe(new Set(b.kind).size); }
@@ -262,7 +263,7 @@ describe('ルールとコツ', () => {
   });
   it('ルール文書の数字が、実際の初期設定と合っている', () => {
     const doc = readFileSync('docs/rules-life.md', 'utf8'), p = LIFE_DEFAULTS;
-    for (const c of CELLS) expect(doc).toMatch(new RegExp(`\\| ${c.label} \\|.*\\| ${c.cost} \\| ${(c.upkeep * p.upkeep).toFixed(3)} \\| ${c.capacity} \\|`));
+    for (const c of shownCells()) expect(doc).toMatch(new RegExp(`\\| ${c.label} \\|.*\\| ${c.cost} \\| ${(c.upkeep * p.upkeep).toFixed(3)} \\| ${c.capacity} \\|`));
     for (const n of [5, 10, 20]) expect(doc).toContain(`${n}細胞で約${birthRest(n, 1, p)}`);
     expect(doc).toContain(`10細胞で${lifespan(10, p)}`);
     for (const v of [`最大${p.sun}`, `採餌で${p.grazeRest}ステップ、捕食で${p.fangRest}ステップ`, `「${p.thrust}×`, `${p.moveCost}の`, `${p.sight}マス先`, `${p.maxLives}体`]) expect(doc).toContain(v);
@@ -283,6 +284,16 @@ describe('ルールとコツ', () => {
   });
 });
 
+describe('色', () => {
+  it('ほぼ同じ色を見つけ、使われていない色を選ぶ。サンプルどうしは重ならない', () => {
+    expect(sameColor('#ffffff', '#FAFAFA')).toBe(true);
+    expect(sameColor('#ffffff', '#ff0000')).toBe(false);
+    const used = [...SAMPLES, ...BREED_SAMPLES].map((s) => s.color);
+    used.forEach((a, i) => used.slice(i + 1).forEach((b) => expect(sameColor(a, b)).toBe(false)));
+    for (let i = 0; i < 8; i++) { const c = freeColor(used); expect(used.some((u) => sameColor(u, c))).toBe(false); used.push(c); }
+  });
+});
+
 describe('保存', () => {
   afterEach(() => vi.unstubAllGlobals());
   it('設計と設定を読み直せる。実験室のデータには触れず、壊れたデータは読み飛ばす', () => {
@@ -290,14 +301,15 @@ describe('保存', () => {
     vi.stubGlobal('localStorage', { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => { data.set(k, v); } });
     const first = { ...findSample('mite'), mine: true }, s = loadSaved(first);
     expect(s.seed).toBe(SCENARIOS[0].seed);
-    s.mine.push({ name: '自作', color: '#123456', cells: findSample('fox').cells, mine: true, best: 3.2 });
+    expect(s.skip).toBe(500);
+    s.mine.push({ name: '自作', color: '#123456', cells: findSample('fox').cells, mine: true, bests: { D0: 3.2, D2: 1.5 } });
     s.params.sun = 0.3;
     expect(save(s)).toBe(true);
     const again = loadSaved(first);
     expect(again.mine).toEqual(s.mine);
     expect(again.params.sun).toBe(0.3);
     expect(data.get('artificial-life:v1')).toBe('{"seed":4}');
-    data.set('artificial-life:biosphere:v1', JSON.stringify({ mine: [1, { name: 'x', cells: [{ x: 99 }] }], params: { sun: 'a' }, seed: -1.5 }));
+    data.set('artificial-life:biosphere:v2', JSON.stringify({ mine: [1, { name: 'x', cells: [{ x: 99 }] }], params: { sun: 'a' }, seed: -1.5 }));
     expect(loadSaved(first)).toMatchObject({ mine: [], params: LIFE_DEFAULTS, seed: SCENARIOS[0].seed });
   });
 });

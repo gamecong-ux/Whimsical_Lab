@@ -4,7 +4,7 @@
 
 | 画面 | アドレス | 内容 |
 | --- | --- | --- |
-| **生命圏**（ゲームデモ） | http://localhost:5196/ | 植物・草食・肉食・分解者が暮らす広い世界へ、自分で設計した生命を放して見守る。[ルール](docs/rules-life.md)・[報告書](docs/report-07.md) |
+| **生命圏**（ゲームデモ） | http://localhost:5196/ | 植物・草食・肉食・分解者が暮らす広い世界へ、自分で設計した生命を放して見守る。[ルール](docs/rules-life.md)・[報告書](docs/report-17.md)。6面の「ソロゲーム」もここから始める |
 | 実験室 | http://localhost:5196/lab.html | 2チームを同じ世界で繁殖競争させる、これまでの実験環境（Ver.1〜4、実験A〜I） |
 
 2つはルールも保存データも別。実験室の設計は、生命圏の設計画面から写して使える。
@@ -23,6 +23,15 @@ http://localhost:5196/ を開く。
 | コマンド | 内容 |
 | --- | --- |
 | `npm run life -- --world showcase --seeds 7,8 --steps 6000 --every 1000 sun=0.2` | 生命圏を画面なしで進め、DNAごとの個体数を出す。`--detail` で死因・獲得量・エネルギー収支も出す |
+| `npm run survey -- density`／`world`／`laws 11-16` | 生命圏の比較実験（DNA量の数え方、長期の世界、殻と肉食の案）。途中で止めても、同じコマンドで続きから再開する。集計は `npm run survey-report` |
+| `npm run hunt -- run`／`check` | 肉食2種の狩り・収支・絶滅前後の計測（24世界・30,000ステップ）と、計測が世界を変えないことの確認。続きから再開でき、集計は `npm run hunt-report` |
+| `npm run starter -- run 組の名前`／`plain` | 「はじまりの大地」の初期生物の比較（第14回）と、計測が世界を変えないことの確認。組の一覧は `scripts/starter-plan.ts`（書き出し先は `docs/data/report-14-jobs.json`）。続きから再開でき、集計は `npm run starter-report`、同じシードどうしの比較は `scripts/starter-pair.ts A E` |
+| `ROUND=15 npm run starter -- run 組の名前` | 第15回の比較。組の一覧は `scripts/pride-plan.ts`（書き出し先は `docs/data/report-15-jobs.json`） |
+| `ROUND=16 npm run starter -- run A B` | 第16回の比較（第15回のままと、全種が常時移動）。組の一覧は `scripts/move-plan.ts`、集計は `scripts/move-stat.ts` |
+| `node --experimental-strip-types scripts/solo.ts base 6`／`run 出力.jsonl` | ソロゲームの検証（第17回）。`base` は放さずに進めた移り変わり、`run` は `scripts/solo-plan.ts` の一覧を並列で測る（`JOBS` で数を指定。途中から再開できる）。集計は `scripts/solo-table.ts` |
+| `node --experimental-strip-types scripts/order-check.ts` | 細胞を置く順番を変えても、子の予測・実際の子・世界の進み方が同じかを調べる |
+| `npm run carnivore -- run 組の名前`／`plain` | 純肉食の設計探索・世界の広さ・ハエトリの有無（第13回）と、計測が世界を変えないことの確認。組の一覧は `docs/data/report-13-jobs.json`。続きから再開でき、集計は `npm run carnivore-report` |
+| `npm run brood -- run base,even`／`trap,scarce,move` | 生命圏の比較実験（第11回の産み方と、いつ動くか）。卵・胎盤は、この実験とテストだけで使える。組の一覧は `scripts/brood.ts` の先頭。続きから再開でき、集計は `npm run brood-report` |
 | `npm test` | 自動テスト |
 | `npm run typecheck`／`npm run build` | 型チェック／ビルド |
 | `npm run league -- --rule v3 --seeds 10 foodEnergy=3` | 描画なしの総当たり戦（両側入れ替え）。`--rule` は `v1`〜`v4` と実験用の `a`〜`i`・`hi`（`ab` は `v2` の旧名）、`設定名=値` で上書き、`--from` で開始シード、`--all` で第2回の6種、`--v3` で第3回の4種、`--f` で実験Fの3種、`--g` で実験Gの1種を追加、`--extra` でファイルの設計を追加、`--sides` でA・B別の表、`--spec` は仕様書の仮値、`--brief` は集計だけ |
@@ -36,6 +45,10 @@ http://localhost:5196/ を開く。
 | 変えたいもの | 場所 |
 | --- | --- |
 | 生命圏の細胞・設定・サンプル・世界 | `src/life/` の `cells.ts`・`params.ts`・`samples.ts`・`scenarios.ts` |
+| ソロの6面（環境・生物の数・場所） | `src/life/stages.ts` |
+| ソロの勝敗の判定／画面 | `src/life/solo.ts`／`src/life-ui/solo.ts`（記録は `solo-store.ts`） |
+| DNA量の点（D0〜D3） | `src/life/score.ts`（表示だけに使い、法則からは読まない） |
+| 比較実験だけの法則 | `scripts/laws.ts` |
 | 生命圏の法則／画面 | `src/life/world.ts`／`src/life-ui/` |
 | （以下は実験室）ルールの版 | `src/sim/presets.ts`（下の「ルールの版を足すとき」を守る） |
 | ルールの系統 | `src/sim/lineages.ts` |
@@ -134,4 +147,4 @@ http://localhost:5196/ を開く。
 - 狩猟型がほぼ一強。無作為な設計400体のうち、強豪2種に再試合でも通用したのは1体だけ（狩猟型に33%、全方位型に92%）。
 - 運動細胞を増やしても速さは変わらない（1ステップ1マスの規則のため）。
 
-第9回（感覚と生殖は体の外側へ）のまとめは [docs/report-09.md](docs/report-09.md)、第8回（ルールの案内と餓死の見通し）は [docs/report-08.md](docs/report-08.md)、第7回（生命圏）は [docs/report-07.md](docs/report-07.md)、第6回（系統分け）は [docs/report-06.md](docs/report-06.md)、第5回（実験H・I）は [docs/report-05.md](docs/report-05.md)、第4回（実験F・G）は [docs/report-04.md](docs/report-04.md)、第3回の計測は [docs/report-03.md](docs/report-03.md)、第2回は [docs/report-02.md](docs/report-02.md)、第1回の詳細は [docs/report.md](docs/report.md) にある。
+第16回（設計画面を3つの欄に・全種を常時移動に）のまとめは [docs/report-16.md](docs/report-16.md)、第15回（配置順の統一・カケギツネの復元・オオトラの描き直し・ヒツジの追加）は [docs/report-15.md](docs/report-15.md)、第14回（はじまりの大地の初期生物の見直し）は [docs/report-14.md](docs/report-14.md)、第13回（純肉食の設計探索・世界の広さ・ハエトリの有無）は [docs/report-13.md](docs/report-13.md)、第12回（直接出生への復帰と、純肉食が絶滅する原因）は [docs/report-12.md](docs/report-12.md)、第11回（卵生・胎生と、いつ動くか。卵生・胎生は第12回で外した。[戻し方](archive/round-11/README.md)）は [docs/report-11.md](docs/report-11.md)、第10回（DNA量とランキング、比較実験）は [docs/report-10.md](docs/report-10.md)、第9回（感覚と生殖は体の外側へ）は [docs/report-09.md](docs/report-09.md)、第8回（ルールの案内と餓死の見通し）は [docs/report-08.md](docs/report-08.md)、第7回（生命圏）は [docs/report-07.md](docs/report-07.md)、第6回（系統分け）は [docs/report-06.md](docs/report-06.md)、第5回（実験H・I）は [docs/report-05.md](docs/report-05.md)、第4回（実験F・G）は [docs/report-04.md](docs/report-04.md)、第3回の計測は [docs/report-03.md](docs/report-03.md)、第2回は [docs/report-02.md](docs/report-02.md)、第1回の詳細は [docs/report.md](docs/report.md) にある。

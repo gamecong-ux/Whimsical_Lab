@@ -1,0 +1,3706 @@
+{
+ "note": "文字は f捕食 s感覚 ^運動（上向き） o生殖 b貯蔵 h殻 .空き。行は / で区切る。cells は編集画面のマス（12×12、左上が0）",
+ "picks": {
+  "second": [
+   {
+    "rows": "sof/^^f",
+    "why": "小型の1位。口が前と横に1つずつ、生殖が前寄り"
+   },
+   {
+    "rows": ".s./f^f/.^./.o.",
+    "why": "小型の2位。口が両わき、縦長"
+   },
+   {
+    "rows": ".s./f^o/.^./.f.",
+    "why": "小型の上位。口が前後に分かれる"
+   },
+   {
+    "rows": "f./^s/o.",
+    "why": "4細胞の最上位。生まれた時から成体"
+   },
+   {
+    "rows": "f/s/^/o",
+    "why": "4細胞の縦1列。3世界とも約30体で安定"
+   },
+   {
+    "rows": ".^./sbf/.^./.o.",
+    "why": "小型で貯蔵を持つ案の最上位"
+   },
+   {
+    "rows": "fsf./^^^^/.o..",
+    "why": "中型の1位。カケギツネに運動を1つ足した形"
+   },
+   {
+    "rows": "fs^/f^o/.^.",
+    "why": "中型の2位。左右非対称"
+   },
+   {
+    "rows": ".f./f^f/^^s/.o.",
+    "why": "中型の3位。口3つを前と両わきに"
+   },
+   {
+    "rows": "ffsf/.^b^/..o.",
+    "why": "中型で貯蔵を持つ案の最上位"
+   },
+   {
+    "rows": "fsf/^^^/o.o",
+    "why": "カケギツネの生殖を2つにした形。子が最多級"
+   },
+   {
+    "rows": "fsf/^h^/^o^",
+    "why": "中型のハエトリ対策の殻の最上位"
+   },
+   {
+    "rows": "ffsff/bb^bh/^^^^^/.o.o.",
+    "why": "全体の1位。口4・運動6・貯蔵3・殻1"
+   },
+   {
+    "rows": "ffsff/hb^bh/^^^^^/.o.o.",
+    "why": "上の案の左右対称形。殻2"
+   },
+   {
+    "rows": "ffsff/^^^^^/^^o^^",
+    "why": "貯蔵も殻もない、運動重視の大型"
+   },
+   {
+    "rows": "ffsff/^^^^^/bobob",
+    "why": "貯蔵を後ろに置いた大型。生殖2"
+   },
+   {
+    "rows": "f.o.f/f^b^f/^^b^^/.fsf.",
+    "why": "オオトラと同じ細胞で位置だけ変えた案の最上位"
+   },
+   {
+    "rows": "f.s.f/ff^ff/b^b^^/.^o^.",
+    "why": "オオトラの2か所を入れかえた案。位置だけの差を見る"
+   }
+  ],
+  "added": [
+   {
+    "rows": "ffsff/hb^bb/^^^^^/.o.o.",
+    "why": "1位の左右を裏返しただけ。子は17細胞中7細胞で生まれる"
+   },
+   {
+    "rows": "ffsff/bb^bb/^^^^^/.o.o.",
+    "why": "1位の殻を貯蔵に。子は7細胞"
+   },
+   {
+    "rows": "f.f.f/sff^f/^^^^^/.bbo.",
+    "why": "オオトラと同じ細胞の並べかえ。口を前に集め、子は16細胞中14細胞"
+   },
+   {
+    "rows": "s.f.f/^ffbf/^^f^o/.b^^.",
+    "why": "オオトラと同じ細胞の並べかえ。子は生まれた時から16細胞"
+   },
+   {
+    "rows": "bfsf/.^^^/.^o^",
+    "why": "中型。貯蔵を遠くに置き、子は生まれた時から10細胞"
+   },
+   {
+    "rows": "hfsf/.^^^/.^o.",
+    "why": "中型。殻を遠くに置き、子は生まれた時から9細胞"
+   },
+   {
+    "rows": "bbfsf/..^^^/..^o^",
+    "why": "中型。貯蔵2、子は11細胞中10細胞"
+   },
+   {
+    "rows": "hf/s^/^o",
+    "why": "小型。殻を遠くに置き、子は6細胞中5細胞"
+   },
+   {
+    "rows": "s.f/f^f/.^./.o.",
+    "why": "中型。感覚を遠くに置き、子は7細胞中6細胞"
+   }
+  ],
+  "moves": [
+   "sof/^^f",
+   "fsf./^^^^/.o..",
+   "ffsff/bb^bh/^^^^^/.o.o.",
+   "fs/^^/^o",
+   "fsf/^^^/^^^/.o.",
+   "ffsff/^^f^^/.^^^./..o.."
+  ],
+  "final": [
+   {
+    "id": "S1",
+    "rows": "sof/^^f",
+    "move": "food",
+    "why": "小型で二次の最上位（世代交代5/6）"
+   },
+   {
+    "id": "S2",
+    "rows": ".s./f^f/.^./.o.",
+    "move": "always",
+    "why": "小型の別の形で最上位（4/6）。口が両わき"
+   },
+   {
+    "id": "M1",
+    "rows": "s.f/f^f/.^./.o.",
+    "move": "always",
+    "why": "中型の最上位（6/6）"
+   },
+   {
+    "id": "M2",
+    "rows": "bbfsf/..^^^/..^o^",
+    "move": "always",
+    "why": "中型の2位（6/6）。貯蔵2"
+   },
+   {
+    "id": "L1",
+    "rows": "ffsff/bb^bh/^^^^^/.o.o.",
+    "move": "food",
+    "why": "大型の最上位（6/6）"
+   },
+   {
+    "id": "L2",
+    "rows": "s.f.f/^ffbf/^^f^o/.b^^.",
+    "move": "always",
+    "why": "オオトラと同じ細胞で位置だけ違う案の最上位（6/6）"
+   }
+  ]
+ },
+ "designs": [
+  {
+   "rows": "fsf/^^^/.o.",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f.s.f/ffbff/^^b^^/.^o^.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "sof/^^f",
+   "cells": [
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "fang",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": ".s./f^f/.^./.o.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "s.f/f^f/.^./.o.",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "bbfsf/..^^^/..^o^",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/bb^bh/^^^^^/.o.o.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "s.f.f/^ffbf/^^f^o/.b^^.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": ".s./f^o/.^./.f.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "fang",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f./^s/o.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f/s/^/o",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": ".^./sbf/.^./.o.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "fsf./^^^^/.o..",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "fs^/f^o/.^.",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": ".f./f^f/^^s/.o.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsf/.^b^/..o.",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "fsf/^^^/o.o",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "fsf/^h^/^o^",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/hb^bh/^^^^^/.o.o.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/^^^^^/^^o^^",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/^^^^^/bobob",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f.o.f/f^b^f/^^b^^/.fsf.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "fang",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f.s.f/ff^ff/b^b^^/.^o^.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/hb^bb/^^^^^/.o.o.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "ffsff/bb^bb/^^^^^/.o.o.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "f.f.f/sff^f/^^^^^/.bbo.",
+   "cells": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "bfsf/.^^^/.^o^",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "store",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "hfsf/.^^^/.^o.",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "hf/s^/^o",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "shell",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": "fsf/^^^/^o^",
+   "cells": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "gonad",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "rows": ".sf/f^f/.^./.o.",
+   "cells": [
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "sense",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "kind": "fang",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "motor",
+     "dir": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "kind": "gonad",
+     "dir": 0
+    }
+   ]
+  }
+ ],
+ "pool": [
+  {
+   "rows": "fsf/^^^/.o.",
+   "from": "既存",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "f.s.f/ffbff/^^b^^/.^o^.",
+   "from": "既存",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f/^/o",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "f^o",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "^f/o.",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "f^/o.",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "f/o/^",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "^/f/o",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "of/.^",
+   "from": "最小構成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "fs/^o",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "f/s/^/o",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": ".f./s^o",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "f./s^/o.",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "s/f/^/o",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "^f/os",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "fso/.^.",
+   "from": "感覚つきの最小",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "f.f/^^^/.o.",
+   "from": "感覚なし",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "f/^/^/o",
+   "from": "感覚なし",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "ff/^^/o.",
+   "from": "感覚なし",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "ff/^o",
+   "from": "感覚なし",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "fff/^o^",
+   "from": "感覚なし",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "ffff/^^^^/.oo.",
+   "from": "感覚なし",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "ff/^^/^^/oo",
+   "from": "感覚なし",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "ff/s^/^o",
+   "from": "口を前に集める",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fsf/^o^",
+   "from": "口を前に集める",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "ffs/^^^/.o.",
+   "from": "口を前に集める",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fff/^s^/.o.",
+   "from": "口を前に集める",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".f./fsf/^^^/.o.",
+   "from": "口を前に集める",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "ffff/^s^^/.oo.",
+   "from": "口を前に集める",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": ".s./f^f/^o^",
+   "from": "口を側面に",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".s./f^f/.^./.o.",
+   "from": "口を側面に",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".s./f^f/f^f/.o.",
+   "from": "口を側面に",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "f^f/fsf/^o^",
+   "from": "口を側面に",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": ".s./^^^/fof",
+   "from": "口を側面に",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fs/^^/^o",
+   "from": "運動を多く",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fsf/^^^/^o^",
+   "from": "運動を多く",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": ".f./^s^/^o^",
+   "from": "運動を多く",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fsf/^^^/^^^/.o.",
+   "from": "運動を多く",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "fs/^^/^^/.o",
+   "from": "運動を多く",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".fsf./^^^^^/.^o^.",
+   "from": "運動を多く",
+   "band": "中",
+   "n": 11
+  },
+  {
+   "rows": "fs/^b/o.",
+   "from": "貯蔵あり",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "fsf/^b^/.o.",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fsf/^^^/bob",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fsf/b^b/^o^",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fsf/^b^/^o^",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fsbf/^^^^/.oo.",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "fsf/bbb/^^^/.o.",
+   "from": "貯蔵あり",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "fsf/h^h/^o^",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fsf/^^^/hoh",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": ".h./fsf/^^^/.o.",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "hsh/f^f/^o^",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fs/^h/o.",
+   "from": "ハエトリ対策の殻",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "hfsfh/.^^^./..o..",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "fsf/^h^/^o^",
+   "from": "ハエトリ対策の殻",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "sof/^^f",
+   "from": "生殖の近くを変える",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fof/^s^",
+   "from": "生殖の近くを変える",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fo/s^",
+   "from": "生殖の近くを変える",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "fos/^^^/f..",
+   "from": "生殖の近くを変える",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "sfo/^^^/..f",
+   "from": "生殖の近くを変える",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "f^o/sf^",
+   "from": "生殖の近くを変える",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fs/o^/.o",
+   "from": "生殖を増やす",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "fsf/^^^/o.o",
+   "from": "生殖を増やす",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "osf/^^o",
+   "from": "生殖を増やす",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fsf/o^o",
+   "from": "生殖を増やす",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fsf/^^^/ooo",
+   "from": "生殖を増やす",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "f./^./oo",
+   "from": "生殖を増やす",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "ofo/.^.",
+   "from": "生殖を増やす",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "ffsff/^^^^^/bobob",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "ffsff/^^^^^/^^o^^",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "fsfsf/^^^^^/.^o^.",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 13
+  },
+  {
+   "rows": "ffsff/hb^bh/^^^^^/.o.o.",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": ".fsf./f^^^f/.^^^./.ooo.",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "hfsfh/h^^^h/.^^^./..o..",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "ffsff/^^f^^/.^^^./..o..",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "fssf/f^^f/^^^^/^oo^",
+   "from": "大型の手作り",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "fso/^^^/.f.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "f^f/^^s/.o.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fsf/^^^/^o.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf./^^^^/.o..",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fs./^^^/.o.",
+   "from": "カケギツネの1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fs^/^f^/.o.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "..^/fsf/^^^/.o.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf/^^^/.o./.s.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf/^^./.o.",
+   "from": "カケギツネの1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fsf/^^o/.^.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fsf/^^^/fo.",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf^/^^^./.o..",
+   "from": "カケギツネの1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "f.s.f/ffbff/^^b^^/.^o..",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "..s.f/ffbff/^^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "f.s.f/ffb.f/^^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": ".f.s.f/.ffbff/f^^b^^/..^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "f^s.f/ffbff/^^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "f.s.f/ff^ff/b^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.s.f/ffbff/^^b^^/.^o^s",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "f.s.f/ffbff/^^.^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "f.s.f/^fbff/^^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.s.f/ff^ff/^^bb^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.s.f/f^bff/f^b^^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.s.f/ffbff/^^^b^/.^o^.",
+   "from": "オオトラの1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.b.^/^^s^^/ffbff/.fof.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.o.^/^^b^^/ffsff/.fbf.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.o.^/ffbff/^^b^^/.fsf.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.b.^/ffbff/^fsf^/.^o^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.b.^/ffsff/^fbf^/.^o^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.o.^/ffbff/^fsf^/.^b^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.o.f/f^b^f/^^b^^/.fsf.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.o.^/ffbff/f^s^f/.^b^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.b.f/f^s^f/^fbf^/.^o^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "^.b.^/ffsff/f^b^f/.^o^.",
+   "from": "オオトラと同じ細胞で位置だけ",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "ho/^./f.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "o^o/.f./.s./.^.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".o/^^/f./f.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "..^../fofof",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "of./.^h/.b.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "o^./.ff/.f.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "^b^/.f./.o.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "^^of/..fs",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "^.o/ff^",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "o./^^/.^/.f",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".^./of./.fo",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "h^/fo/.f",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".b/b^/fo",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "hof^/^...",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".h./oh^/.f.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "..f/o^^/^f.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "o/f/^",
+   "from": "自動生成",
+   "band": "小",
+   "n": 3
+  },
+  {
+   "rows": "f../sso/^..",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".^/^f/^f/o.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "^../s^f/s.o",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "o.o/fff/.^.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "..^/^^f/.ho",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "h../b../o^f",
+   "from": "自動生成",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".^./sbf/.^./.o.",
+   "from": "自動生成",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "fo./^b^/^^o",
+   "from": "自動生成",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "o^^./ffs./^.hf/..h.",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "^o^./^f^^/f^o./.^b.",
+   "from": "自動生成",
+   "band": "中",
+   "n": 12
+  },
+  {
+   "rows": ".f../.f../.f../f^ho/^^.o",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "..o../..^../..f../^s^s^/^^.^^",
+   "from": "自動生成",
+   "band": "中",
+   "n": 12
+  },
+  {
+   "rows": ".f.f./f^.^f/.hoh./..b..",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": ".s^s./of.fo/^^f^^",
+   "from": "自動生成",
+   "band": "中",
+   "n": 12
+  },
+  {
+   "rows": "..^fb/ffof.",
+   "from": "自動生成",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "..^.^../fssossf",
+   "from": "自動生成",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": ".b.b./^f.f^/.^o^./..^..",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "^os.so^/^.^s^.^/...f...",
+   "from": "自動生成",
+   "band": "中",
+   "n": 12
+  },
+  {
+   "rows": "...f/^..^/^..o/sf^b/.^.^",
+   "from": "自動生成",
+   "band": "中",
+   "n": 11
+  },
+  {
+   "rows": "...^/o^of/.f../.f^f/.b..",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": ".f./h^^/ffo",
+   "from": "自動生成",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".^.../.f^^./^f^o./...^^",
+   "from": "自動生成",
+   "band": "中",
+   "n": 10
+  },
+  {
+   "rows": "^.f/b^^/fb./f../o..",
+   "from": "自動生成",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": "....f/.o^^f/^f^..",
+   "from": "自動生成",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": ".b.f./.osf./.ff^^/^f...",
+   "from": "自動生成",
+   "band": "中",
+   "n": 11
+  },
+  {
+   "rows": ".o.o./^^^^^/.sfs./..f../f^s^f/..f..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": ".^.^.^./bf^^^fb/.sf.fs./..f.f../..o.o../..^.^..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": "..^./..o./.^f^/o^f^/f.^b/f.f./..f.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "^.bh../hf^f^./^.fb^^/..o...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "s...../^.o.hh/o^f^^./fb..ff/.fo...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": ".^.^./.f^f./.o^o./.fff./.^b^./fo.of/.^.^.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": "^.^f./^^^o./.h.^f/.h^^^/...^^",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "...^.^.../...s.s.../^^s^o^s^^/.ff.^.ff./....^....",
+   "from": "自動生成",
+   "band": "大",
+   "n": 19
+  },
+  {
+   "rows": "...o../...ff./..hf.f/..^s^^/^f^^../.^..../.f....",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "..fhf../..fof../ffo^off/.ob.bo./..^f^..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": ".f^.....^f./b^osf.fso^b/...^^s^^.../.....b.....",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": ".f...f/^sf^^^/.h.ffh/...o^./...h..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "^of../.^.^./sffbf/.o.f./b^.../f^...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": ".....^./.^^..s./..b.^^^/..b^ff^/..fff../ofhf...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": "..f../..^../^f^../..fbo/.sboh/..b..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 13
+  },
+  {
+   "rows": "....^/...oh/.^.^./.obff/^^^fo/..^^./.f^o.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 19
+  },
+  {
+   "rows": "...^./^f.f./ffoff/o.ff^/..ff^",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": ".f.f./.h.h./.^.^./ssoss/..f../.b^b.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": ".....o/..fhsb/f^fhf./.s^.f.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 13
+  },
+  {
+   "rows": "....^./....h^/....^./....f./.b.^f./^b^f^./.^fff./.o.^../...s..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": "f.f/f^f/^f^/^o^/h.h",
+   "from": "自動生成",
+   "band": "大",
+   "n": 13
+  },
+  {
+   "rows": ".o.o./^^.^^/.^h^./^f^f^/..b../..f..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "...^^^.../^^ff^ff^^/...^h^.../...^o^.../...^.^...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 20
+  },
+  {
+   "rows": "..f.fh./..^.ff./.f^ff^./^fff.bo/.f^....",
+   "from": "自動生成",
+   "band": "大",
+   "n": 19
+  },
+  {
+   "rows": "...^of/f.^^fh/^fff^./..f^^./...^../...f^.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 19
+  },
+  {
+   "rows": "b.....b/f^f^f^f/.^h^h^./...^.../..obo..",
+   "from": "自動生成",
+   "band": "大",
+   "n": 18
+  },
+  {
+   "rows": "..b^b../fo^f^of/..^o^../...f...",
+   "from": "自動生成",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": ".o^o./^^^^^/f.f.f/fofof/^...^",
+   "from": "自動生成",
+   "band": "大",
+   "n": 18
+  },
+  {
+   "rows": ".o^o./.^^^./o^s^o/..^../.hfh./.s^s.",
+   "from": "自動生成",
+   "band": "大",
+   "n": 18
+  },
+  {
+   "rows": "sof/^f^",
+   "from": "sof/^^f の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "sfo/^^f",
+   "from": "sof/^^f の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".of/^^f",
+   "from": "sof/^^f の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "sof/f^^",
+   "from": "sof/^^f の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": "^of/^^f",
+   "from": "sof/^^f の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".s./f^f/.o.",
+   "from": ".s./f^f/.^./.o. の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".s./f^o/.^./.f.",
+   "from": ".s./f^f/.^./.o. の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".s./^^f/.^./.o.",
+   "from": ".s./f^f/.^./.o. の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".s/f^/.^/.o",
+   "from": ".s./f^f/.^./.o. の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": ".^./fsf/.^./.o.",
+   "from": ".s./f^f/.^./.o. の1か所違い",
+   "band": "小",
+   "n": 6
+  },
+  {
+   "rows": ".f/.s/.^/^o",
+   "from": "f/s/^/o の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "f/^/s/o",
+   "from": "f/s/^/o の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "o/s/^/f",
+   "from": "f/s/^/o の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": ".f/.s/.^/bo",
+   "from": "f/s/^/o の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "f/o/^/s",
+   "from": "f/s/^/o の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "f./^s/o.",
+   "from": "f./s^/o. の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "h./f./s^/o.",
+   "from": "f./s^/o. の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "s./f^/o.",
+   "from": "f./s^/o. の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "f./s^/os",
+   "from": "f./s^/o. の1か所違い",
+   "band": "小",
+   "n": 5
+  },
+  {
+   "rows": "f./so/^.",
+   "from": "f./s^/o. の1か所違い",
+   "band": "小",
+   "n": 4
+  },
+  {
+   "rows": "fsf./o^^^/.^..",
+   "from": "fsf./^^^^/.o.. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "ssf./^^^^/.o..",
+   "from": "fsf./^^^^/.o.. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fs^./^f^^/.o..",
+   "from": "fsf./^^^^/.o.. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf./.^^^/.o..",
+   "from": "fsf./^^^^/.o.. の1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".fsf./f^^^^/..o..",
+   "from": "fsf./^^^^/.o.. の1か所違い",
+   "band": "中",
+   "n": 9
+  },
+  {
+   "rows": ".f./f^f/^^s/.o.",
+   "from": "f^f/^^s/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "f^f/b^s/.o.",
+   "from": "f^f/^^s/.o. の1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "f^f/^^s/.o^",
+   "from": "f^f/^^s/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "s../f^f/^^s/.o.",
+   "from": "f^f/^^s/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "f^f/^^s/^o.",
+   "from": "f^f/^^s/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fs^/^fo/.^.",
+   "from": "fsf/^^o/.^. の1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "fs^/f^o/.^.",
+   "from": "fsf/^^o/.^. の1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": ".o./fsf/^^o/.^.",
+   "from": "fsf/^^o/.^. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "^fsf/.^^o/..^.",
+   "from": "fsf/^^o/.^. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf/^^o/h^.",
+   "from": "fsf/^^o/.^. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "f^f/^bs/.o.",
+   "from": "fsf/^b^/.o. の1か所違い",
+   "band": "中",
+   "n": 7
+  },
+  {
+   "rows": "..^/fsf/^b^/.o.",
+   "from": "fsf/^b^/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "fsf./^b^^/.o..",
+   "from": "fsf/^b^/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "ffsf/.^b^/..o.",
+   "from": "fsf/^b^/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "^fsf/.^b^/..o.",
+   "from": "fsf/^b^/.o. の1か所違い",
+   "band": "中",
+   "n": 8
+  },
+  {
+   "rows": "ffsff/^^^^^/^.o^^",
+   "from": "ffsff/^^^^^/^^o^^ の1か所違い",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "^fsff/^f^^^/^^o^^",
+   "from": "ffsff/^^^^^/^^o^^ の1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "ffsff./^^^^^^/^^o^^.",
+   "from": "ffsff/^^^^^/^^o^^ の1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "ff.ff/^^^^^/^^o^^",
+   "from": "ffsff/^^^^^/^^o^^ の1か所違い",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "ffsff/^^^^^/f^o^^",
+   "from": "ffsff/^^^^^/^^o^^ の1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "ffsff/hb^bh/^^^^./.o.o.",
+   "from": "ffsff/hb^bh/^^^^^/.o.o. の1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "ffsff./hb^bh^/^^^^^./.o.o..",
+   "from": "ffsff/hb^bh/^^^^^/.o.o. の1か所違い",
+   "band": "大",
+   "n": 18
+  },
+  {
+   "rows": "ffsff/hb^bh/^^.^^/.o.o.",
+   "from": "ffsff/hb^bh/^^^^^/.o.o. の1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "ffsff/bb^bh/^^^^^/.o.o.",
+   "from": "ffsff/hb^bh/^^^^^/.o.o. の1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "ffsff/ho^bh/^^^^^/.b.o.",
+   "from": "ffsff/hb^bh/^^^^^/.o.o. の1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "ffsff/^^^^^/bobo^",
+   "from": "ffsff/^^^^^/bobob の1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "ffsff/^^^^^/bobob/...f.",
+   "from": "ffsff/^^^^^/bobob の1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": ".fsff/^^^^^/bobob",
+   "from": "ffsff/^^^^^/bobob の1か所違い",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "ffsff/^^^^^/bob^b",
+   "from": "ffsff/^^^^^/bobob の1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "ffsff/^^^^^/b.bob",
+   "from": "ffsff/^^^^^/bobob の1か所違い",
+   "band": "大",
+   "n": 14
+  },
+  {
+   "rows": "f.o.f./f^b^ff/^^b^^./.fsf..",
+   "from": "f.o.f/f^b^f/^^b^^/.fsf. の1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "f.o.f/f^b^f/^^b^^/..sf.",
+   "from": "f.o.f/f^b^f/^^b^^/.fsf. の1か所違い",
+   "band": "大",
+   "n": 15
+  },
+  {
+   "rows": "sf.o.f/.f^b^f/.^^b^^/..fsf.",
+   "from": "f.o.f/f^b^f/^^b^^/.fsf. の1か所違い",
+   "band": "大",
+   "n": 17
+  },
+  {
+   "rows": "f.o.f/f^b^f/^^bf^/.^sf.",
+   "from": "f.o.f/f^b^f/^^b^^/.fsf. の1か所違い",
+   "band": "大",
+   "n": 16
+  },
+  {
+   "rows": "f.o.f/f^bff/^^b^^/.^sf.",
+   "from": "f.o.f/f^b^f/^^b^^/.fsf. の1か所違い",
+   "band": "大",
+   "n": 16
+  }
+ ]
+}
