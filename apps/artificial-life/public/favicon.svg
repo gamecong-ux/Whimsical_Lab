@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#14171b"/><path fill="#e66767" d="M12 4h8v8h-8z"/><path fill="#3987e5" d="M12 12h8v8h-8z"/><path fill="#c98500" d="M12 20h8v8h-8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>BIOSPHERE</title>
+  <!-- 生命圏：コケの生えた暗い世界に立つ、細胞を並べて作った生き物 -->
+  <defs><radialGradient id="w" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#16261f"/><stop offset="1" stop-color="#05070a"/></radialGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#w)"/>
+  <g fill="#2f7d46" fill-opacity=".75"><rect x="10" y="53" width="4" height="4" rx=".8"/><rect x="14" y="53" width="4" height="4" rx=".8"/><rect x="14" y="57" width="4" height="4" rx=".8"/><rect x="46" y="8" width="4" height="4" rx=".8"/><rect x="50" y="8" width="4" height="4" rx=".8"/><rect x="50" y="12" width="4" height="4" rx=".8"/><rect x="10" y="10" width="4" height="4" rx=".8"/><rect x="48" y="54" width="4" height="4" rx=".8"/></g>
+  <rect x="11.5" y="16.7" width="7.4" height="7.4" rx="1.5" fill="#b5cf3f"/>
+  <rect x="28.3" y="16.7" width="7.4" height="7.4" rx="1.5" fill="#eef3ee"/>
+  <rect x="45.1" y="16.7" width="7.4" height="7.4" rx="1.5" fill="#b5cf3f"/>
+  <rect x="11.5" y="25.1" width="7.4" height="7.4" rx="1.5" fill="#b5cf3f"/>
+  <rect x="19.9" y="25.1" width="7.4" height="7.4" rx="1.5" fill="#7f8da3"/>
+  <rect x="28.3" y="25.1" width="7.4" height="7.4" rx="1.5" fill="#e58fb5"/>
+  <rect x="36.7" y="25.1" width="7.4" height="7.4" rx="1.5" fill="#7f8da3"/>
+  <rect x="45.1" y="25.1" width="7.4" height="7.4" rx="1.5" fill="#b5cf3f"/>
+  <rect x="19.9" y="33.5" width="7.4" height="7.4" rx="1.5" fill="#7f8da3"/>
+  <rect x="28.3" y="33.5" width="7.4" height="7.4" rx="1.5" fill="#efa23a"/>
+  <rect x="36.7" y="33.5" width="7.4" height="7.4" rx="1.5" fill="#7f8da3"/>
+  <rect x="11.5" y="41.9" width="7.4" height="7.4" rx="1.5" fill="#3f8ff0"/>
+  <rect x="28.3" y="41.9" width="7.4" height="7.4" rx="1.5" fill="#b5cf3f"/>
+  <rect x="45.1" y="41.9" width="7.4" height="7.4" rx="1.5" fill="#3f8ff0"/>
+</svg>

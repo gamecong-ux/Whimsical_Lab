@@ -686,7 +686,7 @@ function frame(now: number): void {
 
 // ---- はじまり
 const intro = h('div', { className: 'intro' }, h('div', {},
-  h('h1', {}, '生命圏'), h('p', { className: 'lead' }, '生命を設計し、自らのDNAを世界に繁栄させる。'),
+  h('h1', {}, '生命圏', h('small', {}, 'BIOSPHERE')), h('p', { className: 'lead' }, '生命を設計し、自らのDNAを世界に繁栄させる。'),
   h('p', {}, '細胞を並べて生き物を作り、すでに動いている生態系へ放します。放したあとは、見守るだけです。'),
   h('div', { className: 'line' }, button('世界を見る', () => intro.remove(), 'main'), button('ソロゲーム', () => showStages()), button('生命を設計する', () => { intro.remove(); toggleEditor(true); }), button('ルールを見る', () => openRules()))));
 
